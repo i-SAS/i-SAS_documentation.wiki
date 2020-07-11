@@ -26,7 +26,7 @@ TODO: Write Introduction of i-SAS
 
 ### Sub Packages
 #### SensorSimulator
-- [i-SAS_SensorSimulator-template](https://github.com/i-SAS/i-SAS_SensorSimulator-template)[template]
+- [i-SAS_SensorSimulator-template](https://github.com/i-SAS/i-SAS_SensorSimulator-template) [template]
 
 ## Project
 ### Template for Project
