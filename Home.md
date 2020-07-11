@@ -19,12 +19,12 @@ TODO: Write Introduction of i-SAS
 [Class Diagram](https://whimsical.com/9tAkwDHgTVGgFjyuFr64Uj)
 
 # Contents
-## Package
-### Interface
+## Packages
+### Interface Package
 - [i-SAS_Interface](https://github.com/i-SAS/i-SAS_Interface)
-### Template
+### Template for Sub Packages
 
-### SubPackages
+### Sub Packages
 
 ## Project
-### Template
+### Template for Project
