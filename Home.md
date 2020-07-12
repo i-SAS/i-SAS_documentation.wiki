@@ -13,6 +13,7 @@ TODO: Write Introduction of i-SAS
 ## Manuals
 - [Building Environment](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment) 
 - [Development](https://github.com/i-SAS/i-SAS_documentation/wiki/Developement)
+- Usage
 - Data format
 
 ## Figures
@@ -22,14 +23,11 @@ TODO: Write Introduction of i-SAS
 ## Packages
 ### Interface Package
 - [i-SAS_Interface](https://github.com/i-SAS/i-SAS_Interface)
-### Template for Sub Packages
-
 ### Sub Packages
 #### SensorSimulator
 - [i-SAS_SensorSimulator-template](https://github.com/i-SAS/i-SAS_SensorSimulator-template) [template]
 
 ## Project
-### Template for Project
 
 ## DataStrage
 GoogleDrive
