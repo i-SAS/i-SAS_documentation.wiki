@@ -28,6 +28,10 @@ TODO: Write Introduction of i-SAS
 - [i-SAS_SensorModeler-template](https://github.com/i-SAS/i-SAS_SensorModeler-template) [template]
 #### SensorSimulator
 - [i-SAS_SensorSimulator-template](https://github.com/i-SAS/i-SAS_SensorSimulator-template) [template]
+#### StructuralModeler
+- [i-SAS_StructuralModeler-template](https://github.com/i-SAS/i-SAS_StructuralModeler-template) [template]
+#### StructuralAnalysisSolver
+- [i-SAS_StructuralAnalysisSolver-template](https://github.com/i-SAS/i-SAS_StructuralAnalysisSolver-template) [template]
 
 ## Project
 
