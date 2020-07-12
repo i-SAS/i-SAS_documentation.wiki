@@ -11,8 +11,8 @@ TODO: Write Introduction of i-SAS
 - [i-SAS_documentation](https://i-sas.github.io/i-SAS_documentation/)
 
 ## Manuals
-- Building Environment 
-- Development
+- [Building Environment](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment) 
+- [Development](https://github.com/i-SAS/i-SAS_documentation/wiki/Developement)
 - Data format
 
 ## Figures
