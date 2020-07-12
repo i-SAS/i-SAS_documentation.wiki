@@ -17,7 +17,7 @@ TODO: Write Introduction of i-SAS
 - Data format
 
 ## Figures
-[Class Diagram](https://whimsical.com/9tAkwDHgTVGgFjyuFr64Uj)
+- [Class Diagram](https://whimsical.com/9tAkwDHgTVGgFjyuFr64Uj)
 
 # Contents
 ## Packages
