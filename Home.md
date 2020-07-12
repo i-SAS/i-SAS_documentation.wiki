@@ -24,6 +24,8 @@ TODO: Write Introduction of i-SAS
 ### Interface Package
 - [i-SAS_Interface](https://github.com/i-SAS/i-SAS_Interface)
 ### Sub Packages
+#### SensorModeler
+- [i-SAS_SensorModeler-template](https://github.com/i-SAS/i-SAS_SensorModeler-template) [template]
 #### SensorSimulator
 - [i-SAS_SensorSimulator-template](https://github.com/i-SAS/i-SAS_SensorSimulator-template) [template]
 
