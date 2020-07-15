@@ -2,19 +2,19 @@
 ### Interface Package
 - [i-SAS_Interface](https://github.com/i-SAS/i-SAS_Interface)
 ### Sub Packages
-#### SensorModeler
+#### - SensorModeler
 - [i-SAS_SensorModeler-template](https://github.com/i-SAS/i-SAS_SensorModeler-template) [template]
 - [i-SAS_BasicSensorModeler](https://github.com/i-SAS/i-SAS_BasicSensorModeler)
-#### SensorSimulator
+#### - SensorSimulator
 - [i-SAS_SensorSimulator-template](https://github.com/i-SAS/i-SAS_SensorSimulator-template) [template]
 - [i-SAS_PointSensor](https://github.com/i-SAS/i-SAS_PointSensor)
-#### StructuralModeler
-- [i-SAS_StructuralModeler-template](https://github.com/i-SAS/i-SAS_StructuralModeler-template)i-SAS_Visualizer-template
+#### - StructuralModeler
+- [i-SAS_StructuralModeler-template](https://github.com/i-SAS/i-SAS_StructuralModeler-template) [template]
 - [i-SAS_FiniteElementModeler](https://github.com/i-SAS/i-SAS_FiniteElementModeler)
-#### StructuralAnalysisSolver
+#### - StructuralAnalysisSolver
 - [i-SAS_StructuralAnalysisSolver-template](https://github.com/i-SAS/i-SAS_StructuralAnalysisSolver-template) [template]
 - [i-SAS_iFEM-matlab](https://github.com/i-SAS/i-SAS_iFEM-matlab)
-#### Visualizer
+#### - Visualizer
 - [i-SAS_Visualizer-template](https://github.com/i-SAS/i-SAS_Visualizer-template) [template]
 - [i-SAS_BasicVisualizer](https://github.com/i-SAS/i-SAS_BasicVisualizer)
 - [i-SAS_ShipVisualizer](https://github.com/i-SAS/i-SAS_ShipVisualizer)
