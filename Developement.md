@@ -2,12 +2,12 @@
 
 # Customize Template Repository
 
-## docker
+### docker
 
-## poetry lock
+### poetry lock
 
-## flake8
+### flake8
 
-## test cord
+### test code
 
-## documentation
+### documentation
