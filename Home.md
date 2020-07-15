@@ -5,7 +5,7 @@ TODO: Write Introduction of i-SAS
 - What is i-SAS?
     ```
     i-SAS (integrated-Structural Analysis System) is a system to connect sensing, structural analysis to visualization seamlessly.
-    Estimating state quantities of a structure in present and future based on sensors installed on, 
+    The objectives of i-SAS are estimating state quantities of a structure in present and future based on sensors installed on, 
     and providing information contributing to design, operation, and maintenance.
     ```
 - How to Join
