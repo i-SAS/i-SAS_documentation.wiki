@@ -17,6 +17,6 @@ TODO: Write Introduction of i-SAS
 
 ## Figures
 - [Class Diagram](https://whimsical.com/9tAkwDHgTVGgFjyuFr64Uj)
-
+- [Flow Chart](https://whimsical.com/VdHj6zhPsAJvoctcBcm3xT)
 ## Repositories
 - [Repositories](https://github.com/i-SAS/i-SAS_documentation/wiki/Repositories)
