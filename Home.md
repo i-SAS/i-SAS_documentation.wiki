@@ -1,12 +1,11 @@
 Welcome to the i-SAS_documentation wiki!
 
-# Introduction
+## Introduction
 TODO: Write Introduction of i-SAS
 - What is i-SAS
 - How to Join
 - i-SAS Organization
 
-# Documentation
 ## API Documentation
 - [i-SAS_documentation](https://i-sas.github.io/i-SAS_documentation/)
 
