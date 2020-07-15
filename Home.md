@@ -13,7 +13,7 @@ TODO: Write Introduction of i-SAS
 - [Building Environment](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment) 
 - [Development](https://github.com/i-SAS/i-SAS_documentation/wiki/Developement)
 - Usage
-- Data format
+- [Data format](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-format)
 
 ## Figures
 - [Class Diagram](https://whimsical.com/9tAkwDHgTVGgFjyuFr64Uj)
