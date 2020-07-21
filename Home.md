@@ -8,7 +8,7 @@ TODO: Write Introduction of i-SAS
     The objectives of i-SAS are estimating state quantities of a structure in present and future based on sensors installed on, 
     and providing information contributing to design, operation, and maintenance.
     ```
-- i-SAS Organization
+- [i-SAS Organization](https://github.com/i-SAS/i-SAS_documentation/wiki/i-SAS-Organization)
 - How to Join
 
 ## API Documentation
