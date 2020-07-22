@@ -3,7 +3,7 @@ i-SAS (integrated-Structural Analysis System) is a system to connect sensing, st
 
 ## Introduction
 TODO: Write Introduction of i-SAS
-- What is i-SAS?
+- [What is i-SAS?](https://github.com/i-SAS/i-SAS_documentation/wiki/What-is-i-SAS%3F)
 - [i-SAS Organization](https://github.com/i-SAS/i-SAS_documentation/wiki/i-SAS-Organization)
 - How to Join
 
