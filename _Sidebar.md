@@ -2,3 +2,20 @@
 * [What is i-SAS?](https://github.com/i-SAS/i-SAS_documentation/wiki/What-is-i-SAS%3F)  
 * [i-SAS organization](https://github.com/i-SAS/i-SAS_documentation/wiki/i-SAS-Organization)
 * How to join
+
+# API Documentation
+* [i-SAS_documentation](https://i-sas.github.io/i-SAS_documentation/)
+
+# Manuals
+* [Building Environment](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment)
+* [Development](https://github.com/i-SAS/i-SAS_documentation/wiki/Developement)
+* Usage
+* [Data format](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-format)
+
+# Figures
+* [Repositories](https://whimsical.com/UGsubtPwKimKZ7MdpbXfGm)
+* [Class Diagram](https://whimsical.com/9tAkwDHgTVGgFjyuFr64Uj)
+* [Flow Chart](https://whimsical.com/VdHj6zhPsAJvoctcBcm3xT)
+
+# Repositories
+* [Repositories](https://github.com/i-SAS/i-SAS_documentation/wiki/Repositories)
