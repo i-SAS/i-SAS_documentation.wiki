@@ -8,6 +8,8 @@ If you want to get a copy of an existing Git repository the command you need i
 For example, if you want to clone i-SAS_documentation repository, you can do so like this:
 
 ```$ git clone https://github.com/i-SAS/i-SAS_documentation.git```
+
+![cloning](image/Building_Environment/cloning.png)
 ## 新しいブランチの作成
 ## 変更の反映
 
