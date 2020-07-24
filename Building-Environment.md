@@ -9,7 +9,7 @@ For example, if you want to clone i-SAS_documentation repository, you can do so 
 
 ```$ git clone https://github.com/i-SAS/i-SAS_documentation.git```
 
-![cloning](image/Building_Environment/cloning.png)
+![cloning](wiki/image/Building_Environment/clone.png)
 ## 新しいブランチの作成
 ## 変更の反映
 
