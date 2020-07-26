@@ -1,17 +1,17 @@
 ## Get Template Repository
 Before you develop i-SAS subpackage, you can get template repositories.
 After cloning a repository, you can rewrite its code.
-The procedure to clone a repository is written [here](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment) 
+The procedure to clone a repository is written [here](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment).
 
 ## Customize Template Repository
 
 ### Docker
 We use docker to construct same development environment when we develop i-SAS.
-You have to launch docker before develop i-SAS. How to use docker is written [here](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment)
+You have to launch docker before develop i-SAS. How to use docker is written [here](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment).
 
 ### Poetry 
-We use poetry to manage packages of python. The dependency among the packages is written in the `pyproject.toml` file.
-After finish developing i-SAS subpackage, you can use `poetry lock` command in a terminal to rewrite `pyproject.toml` file.
+We use poetry to manage packages of python. The dependency among the packages is written in the `pyproject.toml`.
+After finish developing i-SAS subpackage, you can use `poetry lock` command in a terminal to rewrite `pyproject.toml`.
 ```
 $ poetry lock
 ```
