@@ -26,6 +26,11 @@ If your code is wrong, the error message is displayed in terminal.
 And if your code is correct, nothing is displayed.
  
 ### test code
-You have to write test codes to check whether your program operate correctly.
+You have to write test codes to check whether your programs operate correctly.
+You can modify test codes in template. And to check them, you can use `python -m unittest`command in terminal.
+``` 
+$python -m unittest
+```
+If programs operate correctly, the message is displayed as in the image below.
 
 ### documentation
