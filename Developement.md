@@ -17,8 +17,14 @@ $ poetry lock
 ```
 
 ### flake8
-
-
+To unify code convention, we follow flake8.
+To check whether your code is compliant the code convention, you can use `flake8` command in a terminal.
+```
+$ flake8
+```
+If your code is wrong, the error message is displayed in terminal.
+And if your code is correct, nothing is displayed
+ 
 ### test code
 
 ### documentation
