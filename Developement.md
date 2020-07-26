@@ -11,8 +11,10 @@ You have to launch docker before develop i-SAS. How to use docker is written [he
 
 ### Poetry Lock
 We use poetry lock to manage packages of python.
-After finish developing i-SAS subpackage, you can use `poetry lock` command in a terminal to manage package of python. 
+After finish developing i-SAS subpackage, you can use `poetry lock` command in a terminal to manage package of python. :
+```
 $ poetry lock
+```
 
 ### flake8
 
