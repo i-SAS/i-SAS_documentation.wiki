@@ -31,6 +31,6 @@ You can use `exit` command to leave this virtual environment.
 ## Python on Docker
 When you're in virtual environment, you can use python which is defined in `Dockerfile`.
 You can run python file like this:
-'''
+```
 $ python {file_name}.py
-'''
+```
