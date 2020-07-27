@@ -18,4 +18,4 @@
 * [Flow Chart](https://whimsical.com/VdHj6zhPsAJvoctcBcm3xT)
 
 # Repositories
-* [Repositories link](https://github.com/i-SAS/i-SAS_documentation/wiki/Repositories)
+* [Repository links](https://github.com/i-SAS/i-SAS_documentation/wiki/Repositories)
