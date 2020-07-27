@@ -24,7 +24,7 @@ $ flake8
 ```
 If your code is wrong, the error message is displayed in terminal.
 And if your code is correct, nothing is displayed.
-![flake8](flake8.png)
+![flake8]()
  
 ### test code
 You have to write test codes to check whether your programs operate correctly.
