@@ -11,7 +11,7 @@ You have to launch docker before develop i-SAS. How to use docker is written [he
 
 ### Poetry 
 We use poetry to manage packages of python. The dependency among the packages is written in the `pyproject.toml`.
-After finish developing i-SAS subpackage, you can use `poetry lock` command in a terminal to rewrite `pyproject.toml`.
+After finish developing i-SAS subpackage, you can use `poetry lock` command in terminal to rewrite `pyproject.toml`.
 ```
 $ poetry lock
 ```
