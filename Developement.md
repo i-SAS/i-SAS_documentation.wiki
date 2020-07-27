@@ -35,3 +35,5 @@ $python -m unittest
 If programs operate correctly, the message is displayed as in the image below.
 
 ### documentation
+We document an simple explanation of every packages we develop.
+We use sphinx which is a tool of documentation and follow google style.
