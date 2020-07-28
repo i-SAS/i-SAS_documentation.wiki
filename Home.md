@@ -8,7 +8,7 @@ i-SAS (integrated-Structural Analysis System) is a system to connect sensing, st
 - How to Join
 
 ## API Documentation
-- [i-SAS_documentation](https://i-sas.github.io/i-SAS_documentation/)
+- [Documentation](https://i-sas.github.io/i-SAS_documentation/)
 
 ## Manuals
 - [Building Environment](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment) 
