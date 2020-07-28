@@ -1,3 +1,7 @@
+Currently, the repositories included in i-SAS are private.  
+Members of i-SAS organization are permitted to use / develop all sub-packages. Contrary, Interface package is only developed by i-SAS steering committee.  
+Only the relevant individual or multiple members are allowed access to the project and can build a structural analysis system with i-SAS without exposing it to other members.
+
 i-SAS is developing by following contributors.
 
 ---
