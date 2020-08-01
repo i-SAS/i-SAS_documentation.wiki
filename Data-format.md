@@ -3,13 +3,16 @@
 # Overview
 ## Range of Data
 We define "data" as information which is retained on i-SAS project repository or database, and read and exported by i-SAS programs when the project is executed.
+
 ここでは、i-SASのプロジェクトレポジトリ、またはi-SASのデータベース上に保持され、プロジェクト実行時にi-SASプログラムによって読み書きされる情報をデータとする。
 
 example of information included data
+
 -measured value by sensor
 -infinite element model
 -time series data
 -package configuration file
+
 データに含まれる情報の例
 - センサの測定値
 - 有限要素モデル
@@ -17,11 +20,13 @@ example of information included data
 - パッケージの設定ファイル
 
 example of information NOT included data
+
 -source code
 -mysql configuration file
 -python package management file
 -documentation file
 -outputs of function which don't export to database or file
+
 データに含まれない情報の例
 - ソースコード
 - mysqlの設定ファイル
