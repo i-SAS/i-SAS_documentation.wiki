@@ -48,5 +48,12 @@ We use sphinx which is a tool of documentation and follow google style.
 And documents are managed in [API-documentation](https://i-sas.github.io/i-SAS_documentation/)
 
 ### Sharing Developed Package
-When you finish developing package, you have to make new repository on github and send pull request to other member to share the package.
+When you finish developing package, you have to reflect the changes of your repository and send pull request to other member to share the package.
+You can use commands as shown below:
+'''
+$ git branch develop #creating develop branch (you should avoid reflecting master branch immediately)
+$ git checkout develop #moving develop branch
+$ git push origin develop #reflecting changes on remote develop repository
+'''
+
 
