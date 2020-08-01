@@ -53,6 +53,8 @@ You can use commands as shown below:
 ```
 $ git branch develop #creating develop branch (you should avoid reflecting master branch immediately)
 $ git checkout develop #moving develop branch
+$ git add . # targeting to commit all changed file
+$ git commit -m "message" # commit to local repository
 $ git push origin develop #reflecting changes on remote develop repository
 ```
 
