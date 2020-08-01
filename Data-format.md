@@ -45,7 +45,7 @@ used to share data among systems or to prediction and analyze past data
 migration 2 to 3 is done by wired environment on ground fundamentally 
 
 
-### Input and Output of each module
+### Input and Output of Each Module
 module | input | output
 -- | -- | --
 SS | - | 1 and 2
