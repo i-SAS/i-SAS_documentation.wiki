@@ -1,7 +1,9 @@
-## Get Template Repository
-Before you develop i-SAS subpackage, you can get template repositories.
-After cloning a repository, you can rewrite its code.
-The procedure to clone a repository is written [here](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment).
+## Create New Repository on Github
+Before you develop i-SAS subpackage, you have to create a new repositories.
+You can create it from top-right + button on github.
+![create repositry](https://user-images.githubusercontent.com/63538609/89092775-be34d780-d3ef-11ea-959c-f2d8180b7a6d.png)
+After create a new repository page is opened, you can input necessary informations as in the image below. Especially you can choose type of template which you want to develop packages.
+![create repositry2](https://user-images.githubusercontent.com/63538609/89092779-c55be580-d3ef-11ea-9c95-6041110114cb.png)
 
 ## Customize Template Repository
 
@@ -43,4 +45,6 @@ We document an simple explanation of every packages we develop.
 We use sphinx which is a tool of documentation and follow google style.
 And documents are managed in [API-documentation](https://i-sas.github.io/i-SAS_documentation/)
 
-### 
+### Sharing Developed Package
+When you finish developing package, you have to make new repository on github and send pull request to other member to share the package.
+
