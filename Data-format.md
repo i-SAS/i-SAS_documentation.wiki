@@ -98,18 +98,18 @@ root/
 ```
 Policy: Do not manage large size data in git.
 
-# データ
-## データ分類
-i-SASに関するデータは以下のいずれかの分類に属する。
+# Data
+## Data Classification
+i-SAS Data belong to either of the classifications below.
 
 - **config**
-i-SASに関する設定ファイル群
+configuration file groups about i-SAS
 - **sensing_system**
-SensingSystemに関するデータ
+SensingSystem Data
     - `output`
     - `output_time`
 - **sensor**
-各センサ情報が記述されたファイル群
+file groups described about each sensor information
     - `{sensor_name}`
     ``` sensor_type
     nonlocational-nondirectional
@@ -118,15 +118,15 @@ SensingSystemに関するデータ
     locational-directional
     ```
 - **sensor_structural_model_connection**
-各センサと構造モデルの関係を記述したデータ
+data described about relationships among each sensor and structure model.
     - `list`
     - `{sensor_name}_{structural_model_name}`
 - **structural_analysis**
-StructuralAnalysisに関するデータ
+data about StructuralAnalysis
     - `output`
     - `output_time`
 - **structural_model**
-構造モデルに関するデータ
+data about structure model
     - `list`
     - `{structural_model_name}_{model_component_type}`
     ``` model_type
@@ -134,21 +134,21 @@ StructuralAnalysisに関するデータ
     fe
     graph
    ```
-- **time_serise**
-時系列に従って生成される全てのデータ
+- **time_series**
+ all generated data following time series
     - `sensing_system_{sensor_name}_{quantity_name}_{time_stamp}`
     - `structural_analysis_{structural_analysis_name}_{quantity_name}_{time_stamp}`
 
 ## データ詳細
 ### config
-- 形態: text file
-- 形式: yaml
+- form: text file
+- format: yaml
 
 #### project.cfg
-project全体に関する設定を記述する。
+describe configuration about the whole project
 - 位置: `/root/{project_name}/data/cfg/project.cfg`
 
-**各プロジェクトのconfigの有無**
+**existence of config of each project**
 
 file | SA | DA | OP | DT
 -- | -- | -- | -- | --
@@ -233,7 +233,7 @@ gui:
 # TBD
 ```
 #### `{package_name}.cfg`
-各Subpackageに関する設定を記述する。
+Describe configuration about each subpackage 
 - 位置: `/root/{project_name}/data/cfg/{package_name}.cfg`
 ``` yaml
 version: 0.0.1
