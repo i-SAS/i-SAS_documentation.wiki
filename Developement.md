@@ -24,7 +24,7 @@ $ flake8
 ```
 If your code is wrong, the error message is displayed in terminal.
 And if your code is correct, nothing is displayed.
-![flake8]()
+![flake8](https://user-images.githubusercontent.com/63538609/89091944-88402500-d3e8-11ea-8cb0-0ae04d53dfd6.png)
  
 ### test code
 You have to write test codes to check whether your programs operate correctly.
@@ -33,6 +33,9 @@ You can modify test codes in template. And to check them, you can use `python -m
 $python -m unittest
 ```
 If programs operate correctly, the message is displayed as in the image below.
+![unittestT](https://user-images.githubusercontent.com/63538609/89091962-b0c81f00-d3e8-11ea-94b6-b421afbe06c0.png)
+If programs don't operate correctly, you can fix them following message as in image below.
+![unittestF](https://user-images.githubusercontent.com/63538609/89091961-ad349800-d3e8-11ea-8cbf-68cef20843e2.png)
 
 ### documentation
 We document an simple explanation of every packages we develop.
