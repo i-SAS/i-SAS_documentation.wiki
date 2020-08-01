@@ -58,6 +58,7 @@ GUI | 2 or 3 | -
 - Index to data which is referenced repeatedly
 - create query examining closely
 - Only small letters can be used in names of database, tables and columns (Available letter: a-z, 0-9, _)
+
 **reference**
 [SQL Anti Pattern Diagonal Reading](https://qiita.com/mizunokura/items/90c11a209b4cdeb56a49)
 
