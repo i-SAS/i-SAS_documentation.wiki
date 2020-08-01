@@ -8,7 +8,7 @@ The procedure to clone a repository is written [here](https://github.com/i-SAS/i
 ### Virtual Environment
 We use `docker` to construct same virtual development environment when we develop i-SAS.
 You have to launch docker before develop i-SAS. How to use docker is written [here](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment).
-Docker 
+Informations about image of docker are written in 'dockerfile' or 'docker-compose.yaml',and you can rewrite them if necessary.
 
 ### Package Management 
 We use `poetry` to manage packages of python. The dependency among the packages is written in the `pyproject.toml`.
