@@ -5,19 +5,20 @@ The procedure to clone a repository is written [here](https://github.com/i-SAS/i
 
 ## Customize Template Repository
 
-### Docker
-We use docker to construct same development environment when we develop i-SAS.
+### Virtual Environment
+We use `docker` to construct same virtual development environment when we develop i-SAS.
 You have to launch docker before develop i-SAS. How to use docker is written [here](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment).
+Docker 
 
-### Poetry 
-We use poetry to manage packages of python. The dependency among the packages is written in the `pyproject.toml`.
+### Package Management 
+We use `poetry` to manage packages of python. The dependency among the packages is written in the `pyproject.toml`.
 After finish developing i-SAS subpackage, you can use `poetry lock` command in terminal to rewrite `pyproject.toml`.
 ```
 $ poetry lock
 ```
 
-### flake8
-To unify code convention, we follow flake8.
+### Code Convention
+To unify code convention, we follow `flake8`.
 To check whether your code is compliant the code convention, you can use `flake8` command in a terminal.
 ```
 $ flake8
