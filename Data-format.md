@@ -45,7 +45,7 @@ used to share data among systems or to prediction and analyze past data
 migration 2 to 3 is done by wired environment on ground fundamentally 
 
 
-### モジュールごとの入出力
+### Input and Output of each module
 module | input | output
 -- | -- | --
 SS | - | 1 and 2
@@ -53,19 +53,18 @@ SA | 1 | 2
 DA | 2 or 3 | 2 or 3
 GUI | 2 or 3 | -
 
-### 運用上の注意点
-- サンプリングレートによって適切な時間でテーブルを切り替える
-- 繰り返し参照されるデータにはインデックスをつける
-- クエリはよく吟味して作成する
-- データベース名、テーブル名、カラム名はすべて小文字で統一(使用可能文字: a-z, 0-9, _)
+### Operational Important Point 
+- Switch a table appropriate time according to sampling rate
+- Index to data which is referenced repeatedly
+- create query examining closely
+- Only small letters can be used in names of database, tables and columns (Available letter: a-z, 0-9, _)
+**referaence**
+[SQL Anti Pattern Diagonal Reading](https://qiita.com/mizunokura/items/90c11a209b4cdeb56a49)
 
-**参考**
-[SQLアンチパターン斜め読み](https://qiita.com/mizunokura/items/90c11a209b4cdeb56a49)
-
-## プロジェクトdocker環境のファイル構成
+## File Composition of Project Docker environment
 ```project
 root/
-├ datadrive/  # drive管理
+├ datadrive/  # drive management
 │ ├ data/
 │ │ ├sensing_system/
 │ │ │ ├ output.csv
@@ -89,14 +88,14 @@ root/
 │ │   ├ structural_analysis_{output_data_name}_{time_stamp}.csv
 │ │   └ ...
 │ └ ...
-└ {project_name}/  # github管理
+└ {project_name}/  # github management
   ├ cfg/
   │ ├ project.cfg
   │ ├ {package_name}.cfg
   │ └ ...
   └ ...
 ```
-方針: 重いファイルはgitで管理しない
+Policy: Do not manage large size data in git.
 
 # データ
 ## データ分類
