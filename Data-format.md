@@ -139,14 +139,14 @@ data about structure model
     - `sensing_system_{sensor_name}_{quantity_name}_{time_stamp}`
     - `structural_analysis_{structural_analysis_name}_{quantity_name}_{time_stamp}`
 
-## データ詳細
+## Data Details
 ### config
 - form: text file
 - format: yaml
 
 #### project.cfg
 describe configuration about the whole project
-- 位置: `/root/{project_name}/data/cfg/project.cfg`
+- position: `/root/{project_name}/data/cfg/project.cfg`
 
 **existence of config of each project**
 
@@ -240,13 +240,13 @@ version: 0.0.1
 
 package_name: {package_name}
 
-# Subpackageによって異なる
+# Different Depend on Subpackages
 ```
 
 ### sensing_system
 
 #### sensing_system_output
-形態 | 形式 | 位置
+Form | Format | Position
 -- | -- | --
 textfile | csv | `/root/datadrive/data/sensing_system/output.csv`
 database | table | `sensing_system_output`
@@ -264,7 +264,7 @@ rosette_strain_xy | rosette | local
 ofdr_strain | ofdr | sensor
 
 #### sensing_system_output_time
-形態 | 形式 | 位置
+Form | Format | Position
 -- | -- | --
 textfile | csv | `/root/datadrive/data/sensing_system/output_time.csv`
 database | table | `sensing_system_output_time`
@@ -277,7 +277,7 @@ table_no | marker_displacement_x | marker_displacement_y | marker_displacement_z
 
 ### sensor
 #### list
-形態 | 形式 | 位置
+Form | Format | Position
 -- | -- | --
 textfile | csv | `/root/datadrive/data/sensor/list.csv`
 database | table | `sensor_list`
@@ -289,7 +289,7 @@ sensor_name | sensor_type
 strain_gauges | locational-directional
 
 #### sensor
-形態 | 形式 | 位置
+Form | Format | Position
 -- | -- | --
 textfile | csv | `/root/datadrive/data/sensor/{sensor_name}.csv`
 database | table | `sensor_{sensor_name}`
@@ -297,7 +297,7 @@ database | table | `sensor_{sensor_name}`
 ---
 
 **nonlocational-nondirectional**
-sensor_infoファイルを持たない
+Don't possess sensor_info file
 
 ---
 
@@ -333,7 +333,7 @@ sensor_id | x | y | z | direction_x | direction_y | direction_z
 
 ### sensor_structural_model_connection
 #### `{sensor_name}_{structural_model_name}`
-形態 | 形式 | 位置
+Form | Format | Position
 -- | -- | --
 textfile | csv | `/root/datadrive/data/sensor_structural_model_connection/{sensor_name}_{structural_model_name}.csv`
 database | table | `sensor_structural_model_connection_{sensor_name}_{structural_model_name}`
@@ -349,7 +349,7 @@ sensor_id | fe_elem_id | r1 | r2 | r3
 ### structural_analysis
 
 #### structural_analysis_output
-形態 | 形式 | 位置
+Form | Format | Position
 -- | -- | --
 textfile | csv | `/root/datadrive/data/structural_analysis/output.csv`
 database | table | `structural_analysis_output`
@@ -366,7 +366,7 @@ ifem_strain_y | plate | fe_elem | local
 ifem_strain_xy | plate | fe_elem | local
 
 #### structural_analysis_output_time
-形態 | 形式 | 位置
+Form | Format | Position
 -- | -- | --
 textfile | csv | `/root/datadrive/data/structural_analysis/output_time.csv`
 database | table | `structural_analysis_output_time`
@@ -380,7 +380,7 @@ table_no | ifem_displacement_x | ifem_displacement_y | ifem_displacement_z | ife
 ### structural_model
 
 #### list
-形態 | 形式 | 位置
+Form | Format | Position
 -- | -- | --
 textfile | csv | `/root/datadrive/data/structural_model/list.csv`
 database | table | `structural_model_list`
@@ -392,7 +392,7 @@ structural_model_name | model_type
 plate | fe
 
 #### structural_model
-形態 | 形式 | 位置
+Form | Format | Position
 -- | -- | --
 textfile | csv | `/root/datadrive/data/structural_model/{structural_model_name}_{model_component_type}.csv`
 database | table | `structural_model_{structural_model_name}_{model_component_type}`
@@ -497,7 +497,7 @@ graph_edge_id | connection1 | connection2 | ...
 ### time_serise
 
 #### `sensing_system_{sensor_name}_{measuring_quantity_name}_{time_stamp}`
-形態 | 形式 | 位置
+Form | Format | Position
 -- | -- | --
 textfile | csv | `/root/datadrive/data/time_serise/sensing_system_{output_data_name}_{time_stamp}.csv`
 database | table | `time_serise_sensing_system_{output_data_name}_{time_stamp}`
@@ -510,7 +510,7 @@ yyyyMMdd_HHmmss | 100 | ...
 yyyyMMdd_HHmmss | 101 | ...
 
 #### `structural_analysis_{sa_name}_{phisical_quantity_name}_{time_stamp}`
-形態 | 形式 | 位置
+Form | Format | Position
 -- | -- | --
 textfile | csv | `/root/datadrive/data/time_serise/structural_analysis_{output_data_name}_{time_stamp}.csv`
 database | table | `time_serise_structural_analysis_{output_data_name}_{time_stamp}`
