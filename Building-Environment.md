@@ -23,18 +23,40 @@ $ docker-compose build
 ```
 Once you have run this command, you don't need to run it a second time.
 Then, run this image as a container and enter the virtual environment with this command:
-<!--
-docker-compose run　{image_name}
---service-ports
--->
-```
+
 $ docker-compose run --service-ports --rm project
 ```
+
+Other options for run command are following:
+```
+Usage:
+    docker-compose run [options] SERVICE
+
+Options:
+    -d, --detach          Detached mode: Run container in the background, print
+                          new container name.
+    --name NAME           Assign a name to the container
+    --entrypoint CMD      Override the entrypoint of the image.
+    -e KEY=VAL            Set an environment variable (can be used multiple times)
+    -l, --label KEY=VAL   Add or override a label (can be used multiple times)
+    -u, --user=""         Run as specified username or uid
+    --no-deps             Don't start linked services.
+    --rm                  Remove container after run. Ignored in detached mode.
+    -p, --publish=[]      Publish a container's port(s) to the host
+    --service-ports       Run command with the service's ports enabled and mapped
+                          to the host.
+    --use-aliases         Use the service's network aliases in the network(s) the
+                          container connects to.
+    -v, --volume=[]       Bind mount a volume (default [])
+    -T                    Disable pseudo-tty allocation. By default `docker-compose run`
+                          allocates a TTY.
+    -w, --workdir=""      Working directory inside the container
+```
+
 You can use `exit` command to leave this virtual environment.
 # Python
-<!--
-about python
--->
+## python
+Python is an interpreted, high-level, general-purpose programming language. 
 ## Python on Docker
 When you're in virtual environment, you can use python which is defined in `Dockerfile`.
 You can run python file like this:
