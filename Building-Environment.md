@@ -23,7 +23,7 @@ $ docker-compose build
 ```
 Once you have run this command, you don't need to run it a second time.
 Then, run this image as a container and enter the virtual environment with this command:
-
+```
 $ docker-compose run --service-ports --rm project
 ```
 
