@@ -12,7 +12,7 @@ i-SAS is developing by following contributors.
 ## Research institute
 * **National Maritime Research Institute**
 
-## Ship company
+## Shipbuilding company
 * **Japan Marine United**
 
 ## University
