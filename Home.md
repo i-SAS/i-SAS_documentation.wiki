@@ -16,7 +16,7 @@ i-SAS (integrated-Structural Analysis System) is a system to connect sensing, st
 - Usage
 - [Data format](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-format)
 
-## Tutorial
+## Tutorials
 - [Development tutorial](https://github.com/i-SAS/i-SAS_documentation/wiki/Tutorial)
 - [Usage tutorial]()
 
