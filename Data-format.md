@@ -65,31 +65,27 @@ GUI | 2 or 3 | -
 ## File Composition of Project Docker environment
 ```project
 root/
-├ datadrive/  # drive management
-│ ├ data/
-│ │ ├sensing_system/
-│ │ │ ├ output.csv
-│ │ │ └ output_time.csv
-│ │ ├ sensor/
-│ │ │ ├ list.csv
-│ │ │ ├ {sensor_name}.csv
-│ │ │ └ ...
-│ │ ├ sensor_structural_model_connection
-│ │ │ ├ {sensor_name}_{structural_model_name}.csv
-│ │ │ └ ...
-│ │ ├ structural_analysis/
-│ │ │ ├ output.csv
-│ │ │ └ output_time.csv
-│ │ ├ structural_model/
-│ │ │ ├ list.csv
-│ │ │ ├ {structural_model_name}_{model_component_type}.csv
-│ │ │ └ ...
-│ │ └ time_series/
-│ │   ├ sensing_system_{output_data_name}_{time_stamp}.csv
-│ │   ├ structural_analysis_{output_data_name}_{time_stamp}.csv
-│ │   └ ...
-│ └ ...
-└ {project_name}/  # github management
+├ datadrive/  # on drive
+│ ├ data/  # corresponding with static database
+│ │ ├ sensing_output_metadata.csv
+│ │ ├ sensors.csv
+│ │ ├ sensor_structural_model_connections.csv
+│ │ ├ sensor_{sensor_name}.csv
+│ │ ├ ...
+│ │ ├ instances.csv
+│ │ ├ instance_data_connections.csv
+│ │ ├ ...
+│ │ ├ analysis_output_metadata.csv
+│ │ ├ structural_models.csv
+│ │ ├ structural_model_{structural_model_name}_{model_component_type}.csv
+│ │ ├ ...
+│ │ ├ sensor_structural_model_connection_{sensor_name}_{structural_model_name}.csv
+│ │ ├ analysis_structural_model_connection_{data_name}_{structural_model_name}.csv
+│ │ └ ...
+│ └ time_series/  # corresponding with dynamic database
+│   ├ {data_name}
+│   └ ...
+└ {project_name}/  # on github
   ├ cfg/
   │ ├ project.cfg
   │ ├ {package_name}.cfg
@@ -102,42 +98,34 @@ Policy: Do not manage large size data in git.
 ## Data Classification
 i-SAS Data belong to either of the classifications below.
 
+### Static data
 - **config**
-configuration file groups about i-SAS
-- **sensing_system**
-SensingSystem Data
-    - `output`
-    - `output_time`
-- **sensor**
-file groups described about each sensor information
-    - `{sensor_name}`
-    ``` sensor_type
-    nonlocational-nondirectional
-    nonlocational-directional
-    locational-nondirectional
-    locational-directional
-    ```
-- **sensor_structural_model_connection**
-data described about relationships among each sensor and structure model.
-    - `list`
-    - `{sensor_name}_{structural_model_name}`
-- **structural_analysis**
-data about StructuralAnalysis
-    - `output`
-    - `output_time`
-- **structural_model**
-data about structure model
-    - `list`
-    - `{structural_model_name}_{model_component_type}`
-    ``` model_type
-    point_cloud
-    fe
-    graph
-   ```
-- **time_series**
- all generated data following time series
-    - `sensing_system_{sensor_name}_{quantity_name}_{time_stamp}`
-    - `structural_analysis_{structural_analysis_name}_{quantity_name}_{time_stamp}`
+configuration file groups about i-SAS which are managed on github
+- **sensing_output_metadata**
+Information about each measurement values(data_name)
+- **sensors**
+Information about each sensor
+- **sensor_structural_model_connections**
+Information about connections between sensors and structural models
+- **sensor_{sensor_name}**
+Locations about each sensor
+- **instances**
+Information about instance and class names which are used on analysis
+- **instance_data_connections**
+Information about connections between instance names and data names
+- **analysis_output_metadata**
+Information about each calculated values(data_name)
+- **structural_models**
+Information about each structural model
+- **sensor_structural_model_connection_{sensor_name}_{structural_model_name}**
+Information about where sensor locations corresponds to a point in each structural model
+- **analysis_structural_model_connection_{data_name}_{structural_model_name}**
+Information about where output locations of calculated values correspond to a point in each structural model
+
+### Dynamic data
+- **{data_name}**
+output of data_name (Sensing System, Structural Analysis, and Database Analysis)
+
 
 ## Data Details
 ### config
@@ -234,7 +222,7 @@ gui:
 ```
 #### `{package_name}.cfg`
 Describe configuration about each subpackage 
-- 位置: `/root/{project_name}/data/cfg/{package_name}.cfg`
+- Path: `/root/{project_name}/data/cfg/{package_name}.cfg`
 ``` yaml
 version: 0.0.1
 
@@ -243,166 +231,128 @@ package_name: {package_name}
 # Different Depend on Subpackages
 ```
 
-### sensing_system
-
-#### sensing_system_output
-Form | Format | Position
+### sensing_output_metadata
+Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/data/sensing_system/output.csv`
-database | table | `sensing_system_output`
-
-**Example**
-
-ouput_data_name | sensor_name | coords_sys 
--- | -- | --
-marker_displacement_x | marker | global
-marker_displacement_y | marker | global
-marker_displacement_z | marker | global
-rosette_strain_x | rosette | local
-rosette_strain_y | rosette | local
-rosette_strain_xy | rosette | local
-ofdr_strain | ofdr | sensor
-
-#### sensing_system_output_time
-Form | Format | Position
--- | -- | --
-textfile | csv | `/root/datadrive/data/sensing_system/output_time.csv`
-database | table | `sensing_system_output_time`
+text file | csv | `/root/datadrive/{project_name}/data/sensing_output_metadata.csv`
+database | table | `sensing_output_metadata`
 
 *Example*
 
-table_no | marker_displacement_x | marker_displacement_y | marker_displacement_z | rosette_strain_x  | rosette_strain_y | rosette_strain_xy | ofdr_strain
--- | -- | -- | -- | -- | -- | -- | -- 
- 1 | yyyyMMdd_HHmmss | yyyyMMdd_HHmmss |  yyyyMMdd_HHmmss |  yyyyMMdd_HHmmss |  yyyyMMdd_HHmmss |  yyyyMMdd_HHmmss |  yyyyMMdd_HHmmss
+data_name | instance_name | sensor_name | coords_sys 
+-- | -- | -- | --
+rosette_strain_x | tank_test | rosette | local
+rosette_strain_y | tank_test | rosette | local
+rosette_strain_xy | tank_test | rosette | local
+acceleration_x | tank_test | accelerometer | global
+acceleration_y | tank_test | accelerometer | global
+acceleration_z | tank_test | accelerometer | global
 
-### sensor
-#### list
-Form | Format | Position
+
+### sensors
+Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/data/sensor/list.csv`
-database | table | `sensor_list`
+textfile | csv | `/root/datadrive/{project_name}/data/sensors.csv`
+database | table | `sensors`
 
 *Example*
 
-sensor_name | sensor_type
+sensor_name | locational | directional
+-- | -- | --
+rosette | True | False
+accelerometer | True | True
+
+
+### sensor_structural_model_connections
+Form | Format | Path
+-- | -- | --
+textfile | csv | `/root/datadrive/{project_name}/data/sensor_structural_model_connections.csv`
+database | table | `sensor_structural_model_connections`
+
+*Example*
+
+sensor_name | structural_model_name
 -- | --
-strain_gauges | locational-directional
+rosette | model_ship
+accelerometer | model_ship
 
-#### sensor
-Form | Format | Position
+
+### sensor_{sensor_name}
+Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/data/sensor/{sensor_name}.csv`
+textfile | csv | `/root/datadrive/{project_name}/data/sensor_{sensor_name}.csv`
 database | table | `sensor_{sensor_name}`
 
----
-
-**nonlocational-nondirectional**
-Don't possess sensor_info file
-
----
-
-**nonlocational-directional**
 *Example*
 
-sensor_id | direction_x | direction_y | direction_z
--- | -- | -- | --
-1 | 1 | 0 | 0
-2 | 0 | 1 | 0
-3 | 0 | 0 | 1 
-
----
-
-**locational-nondirectional**
-*Example*
-
-sensor_id | x | y | z
--- | -- | -- | --
-1 | 0 | 0 | 0
-2 | 1 | 1 | 0
-
----
-
-**locational-directional**
-*Example*
-
-sensor_id | x | y | z | direction_x | direction_y | direction_z
+data_id | x | y | z | directional_x | directional_y | directional_z 
 -- | -- | -- | -- | -- | -- | --
 1 | 0 | 0 | 0 | 1 | 0 | 0
-2 | 0.1 | 0 | 0 | 1 | 0 | 0
-3 | 0.2 | 0 | 0 | 1 | 0 | 0 
+2 | 1 | 0 | 0 | 1 | 1 | 0
 
-### sensor_structural_model_connection
-#### `{sensor_name}_{structural_model_name}`
-Form | Format | Position
+<font color='red'>
+
+※ x, y, z : if locational in sensors.csv is True (if False then this columns are not exist)
+※ directional_x, directional_y, directional_z : if directional in sensors.csv is True (if False then this columns are not exist)
+</font>
+
+### instances
+Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/data/sensor_structural_model_connection/{sensor_name}_{structural_model_name}.csv`
-database | table | `sensor_structural_model_connection_{sensor_name}_{structural_model_name}`
+textfile | csv | `/root/datadrive/{project_name}/data/instances.csv`
+database | table | `instances`
 
 *Example*
 
-sensor_id | fe_elem_id | r1 | r2 | r3
+instance_name | class_name | part_name
+-- | -- | --
+tank_test | point_sensor | SS
+tank_test | point_sensor | SS
+tank_test | ifem_matlab | SA
+
+
+### instance_data_connections
+Form | Format | Path
+-- | -- | --
+textfile | csv | `/root/datadrive/{project_name}/data/instance_data_connections.csv`
+database | table | `instance_data_connections`
+
+*Example*
+
+instance_name | data_name | part_name
+-- | -- | --
+tank_test | rosette_strain_x | SS
+tank_test | ifem_strain_x | SA
+
+
+### analysis_output_metadata
+Form | Format | Path
+-- | -- | --
+textfile | csv | `/root/datadrive/{project_name}/data/analysis_output_metadata.csv`
+database | table | `analysis_output_metadata`
+
+*Example*
+
+data_name | instance_name | structural_model_name | model_component_type | coord_sys 
 -- | -- | -- | -- | --
-1 | 10 | 0 | 0 | 1
-2 | 10 | 0 | 0 | -1
-3 | 11 | 0 | 0 | 1
+ifem_displacement_x | tank_test | model_ship | fe_node | global
+ifem_displacement_y | tank_test | model_ship | fe_node | global
+ifem_displacement_z | tank_test | model_ship | fe_node | global
+ifem_strain_x | tank_test | model_ship | fe_elem | local
+ifem_strain_y | tank_test | model_ship | fe_elem | local
+ifem_strain_xy | tank_test | model_ship | fe_elem | local
 
-### structural_analysis
 
-#### structural_analysis_output
-Form | Format | Position
+### structural_model_{structural_model_name}_{model_component_type}
+Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/data/structural_analysis/output.csv`
-database | table | `structural_analysis_output`
-
-*Example*
-
-output_data_name | structural_model_name | model_component_type | coords_sys 
--- | -- | -- | --
-ifem_displacement_x | plate | fe_node | global
-ifem_displacement_y | plate | fe_node | global
-ifem_displacement_z | plate | fe_node | global
-ifem_strain_x | plate | fe_elem | local
-ifem_strain_y | plate | fe_elem | local
-ifem_strain_xy | plate | fe_elem | local
-
-#### structural_analysis_output_time
-Form | Format | Position
--- | -- | --
-textfile | csv | `/root/datadrive/data/structural_analysis/output_time.csv`
-database | table | `structural_analysis_output_time`
-
-*Example*
-
-table_no | ifem_displacement_x | ifem_displacement_y | ifem_displacement_z | ifem_strain_x  | ifem_strain_y | ifem_strain_xy
--- | -- | -- | -- | -- | -- | -- 
- 1 | yyyyMMdd_HHmmss | yyyyMMdd_HHmmss |  yyyyMMdd_HHmmss |  yyyyMMdd_HHmmss |  yyyyMMdd_HHmmss |  yyyyMMdd_HHmmss
-
-### structural_model
-
-#### list
-Form | Format | Position
--- | -- | --
-textfile | csv | `/root/datadrive/data/structural_model/list.csv`
-database | table | `structural_model_list`
-
-*Example*
-
-structural_model_name | model_type
--- | --
-plate | fe
-
-#### structural_model
-Form | Format | Position
--- | -- | --
-textfile | csv | `/root/datadrive/data/structural_model/{structural_model_name}_{model_component_type}.csv`
+textfile | csv | `/root/datadrive/{project_name}/data/structural_model_{structural_model_name}_{model_component_type}.csv`
 database | table | `structural_model_{structural_model_name}_{model_component_type}`
 
----
-
-**point_cloud**
+#### point_cloud
 *Example*
 
-- model_component_type: **point_cloud**
+**point_cloud**
 
 point_id | x | y | z | ...
 -- | -- | -- | -- | --
@@ -411,12 +361,10 @@ point_id | x | y | z | ...
 3 | 0 | 1 | 0 | ...
 4 | 1 | 1 | 0 | ...
 
-----
-
- **fe**
+#### fe
 *Example*
 
-- model_component_type: **fe_node**
+**fe_node**
 
 fe_node_id | x | y | z | ...
 -- | -- | -- | -- | --
@@ -425,13 +373,13 @@ fe_node_id | x | y | z | ...
 3 | 0 | 1 | 0 | ...
 4 | 1 | 1 | 0 | ...
 
-- model_component_type: **fe_elem**
+**fe_elem**
 
 fe_elem_id | elem_type | node_num | r3 | youngs_modulus | poissons_ratio | density | yield_stress | ...
 -- | -- | -- | -- | -- | -- | -- | -- | -- |
 1 | iQS4 | 4 | 0 | 206000 | 0.3 | 7.85e-9 | 315 |...
 
-- model_component_type: **fe_connection**
+**fe_connection**
 
 fe_connection_id | fe_node_id | fe_elem_id | thickness
 -- | -- | -- | --
@@ -440,7 +388,7 @@ fe_connection_id | fe_node_id | fe_elem_id | thickness
 3 | 3 | 1 | 0.1
 4 | 4 | 1 | 0.1
 
-- model_component_type: **fe_constraint**
+**fe_constraint**
 
 fe_constraint_id | fe_node_id | coord_sys | component | constraint 
 -- | -- | -- | -- | -- 
@@ -457,67 +405,97 @@ fe_constraint_id | fe_node_id | coord_sys | component | constraint
 11 | 2 | global | rotation_y | 0
 12 | 2 | global | rotation_z | 0
 
-- model_component_type: **fe_point_load**
+**fe_point_load**
 
 fe_point_load_id | fe_node_id | coord_sys | load_type | x | y | z | load
 -- | -- | -- | -- | -- | -- | --  | --
 1 | 3 | global | force | 2 | 1 | 0 | 100
 2 | 4 | global | moment | 0 | 0 | 1 | 100
 
-- model_component_type: **fe_surface_load**
+**fe_surface_load**
 
 fe_surface_load_id | fe_elem_id | surface | coord_sys | load_type | x | y | z | load
 -- | -- | -- | -- | --  | -- | -- | --  | --
 1 | 1 | 5 | local | pressure | 0 | 0 | 1 | 100 
 
-- model_component_type: **fe_body_load**
+**fe_body_load**
 
-fe_surface_load_id | fe_elem_id | coord_sys | load_type | x | y | z | load
+fe_body_load_id | fe_elem_id | coord_sys | load_type | x | y | z | load
 -- | -- | -- | -- | -- | -- | -- | -- 
-1 | 1 | global | acceleration | 0 | 0 | 1 | 9.8
+1 | 0 | global | acceleration | 0 | 0 | 1 | 9.8
 
-----
-
-**graph**
+#### graph
 *Example*
 
-- model_component_type: **graph_node**
+**graph_node**
 
 graph_node_id | x | y | z | ...
 -- | -- | -- | -- | --
 1 | 0 | 0 | 0 | ...
 2 | 1 | 0 | 0 | ...
 
-- model_component_type: **graph_edge**
+**graph_edge**
 
 graph_edge_id | connection1 | connection2 | ...
 -- | -- | -- | -- 
 1 | 1 | 2 | ...
 
-### time_serise
 
-#### `sensing_system_{sensor_name}_{measuring_quantity_name}_{time_stamp}`
-Form | Format | Position
+### sensor_structural_model_connection_{sensor_name}_{structural_model_name}
+Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/data/time_serise/sensing_system_{output_data_name}_{time_stamp}.csv`
-database | table | `time_serise_sensing_system_{output_data_name}_{time_stamp}`
+textfile | csv | `/root/datadrive/{project_name}/data/sensor_structural_model_connection_{sensor_name}_{structural_model_name}.csv`
+database | table | `sensor_structural_model_connection_{sensor_name}_{structural_model_name}`
 
 *Example*
 
-time | {sensor_id} | ...
--- | -- | --
-yyyyMMdd_HHmmss | 100 | ...
-yyyyMMdd_HHmmss | 101 | ...
+data_id | model_point_id (e.g. fe_elem_id) | r1 | r2 | r3
+-- | -- | -- | -- | --
+1 | 10 | 0 | 0 | 1
+2 | 10 | 0 | 0 | -1
+3 | 11 | 0 | 0 | 1
 
-#### `structural_analysis_{structural_analysis_name}_{phisical_quantity_name}_{time_stamp}`
-Form | Format | Position
+<font color='red'>
+
+※ r1, r2, r3 : if model_point_id is fe_elem_id(if False then this columns are not exist)
+
+</font>
+
+
+### analysis_structural_model_connection_{data_name}_{structural_model_name}
+Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/data/time_serise/structural_analysis_{output_data_name}_{time_stamp}.csv`
-database | table | `time_serise_structural_analysis_{output_data_name}_{time_stamp}`
+textfile | csv | `/root/datadrive/{project_name}/data/analysis_structural_model_connection_{data_name}_{structural_model_name}.csv`
+database | table | `analysis_structural_model_connection_{data_name}_{structural_model_name}`
 
 *Example*
 
-time | {fe_node_id} or {fe_elem_id} | ...
+data_id | model_point_id (e.g. fe_elem_id) | r1 | r2 | r3
+-- | -- | -- | -- | --
+1 | 100 | 0 | 0 | 1
+2 | 101 | 0 | 0 | -1
+3 | 110 | 0 | 0 | 1
+
+<font color='red'>
+
+※ r1, r2, r3 : if model_point_id is fe_elem_id(if False then this columns are not exist)
+
+</font>
+
+
+### {data_name}
+Form | Format | Path
 -- | -- | --
-yyyyMMdd_HHmmss | 100 | ...
-yyyyMMdd_HHmmss | 101 | ...
+textfile | csv | `/root/datadrive/{project_name}/time_serise/{data_name}.csv`
+database | table | `{data_name}`
+
+*Example*
+
+time | {data_name}_s | {data_name}_e | data_id |...
+-- | -- | -- | -- | --
+yyyyMMdd_HHmmss | yyyyMMdd_HHmmss | yyyyMMdd_HHmmss | 100 | ...
+yyyyMMdd_HHmmss | yyyyMMdd_HHmmss | yyyyMMdd_HHmmss | 101 | ...
+
+* time : measurement or analysis time
+* {data_name}_s : First timestamp of input data of analysis
+* {data_name}_e : Last timestamp of input data of analysis
