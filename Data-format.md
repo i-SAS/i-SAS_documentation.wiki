@@ -306,9 +306,9 @@ database | table | `instances`
 
 instance_name | class_name | part_name
 -- | -- | --
-tank_test | point_sensor | SS
-tank_test | point_sensor | SS
-tank_test | ifem_matlab | SA
+tank_test | point_sensor | sensing
+tank_test | point_sensor | sensing
+tank_test | ifem_matlab | analysis
 
 
 ### instance_data_connections
@@ -321,8 +321,8 @@ database | table | `instance_data_connections`
 
 instance_name | data_name | part_name
 -- | -- | --
-tank_test | rosette_strain_x | SS
-tank_test | ifem_strain_x | SA
+tank_test | rosette_strain_x | sensing
+tank_test | ifem_strain_x | analysis
 
 
 ### analysis_output_metadata
