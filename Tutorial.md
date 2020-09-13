@@ -31,7 +31,10 @@ $ git --version
 git version 2.20.1
 ```
 
+---
+
 ## 1.2 Docker
+Please install docker according to the contents of the linked page.
 ### 1. For windows  
 * Install **Docker Desktop for Windows** from [docker hub](https://hub.docker.com/editions/community/docker-ce-desktop-windows/)
 
@@ -41,11 +44,30 @@ git version 2.20.1
 ### 3. For Linux 
 * Install **Docker for Linux** from [docker hub](https://docs.docker.com/engine/install/)
 
+---
 
 # 2. Develop sub packages
-which part
-crate repository from template
-test
-branch
-commit PR
-merge
+## 2.1 Choose sub package template
+<u>**Classification of sub packages**</u>
+
+|No.|Template name|role|
+|:--:|:--:|:--:|
+|1|i-SAS_SensorModeler-template|To map the sensor to the structural model
+|2|i-SAS_SensorSimulator-template|To simulate measurement values (e.g. add measurement noise)
+|3|i-SAS_SensorController-template|To control measurement equipment and get measurement values
+|4|i-SAS_StructuralModeler-template|To create/import/convert structural model
+|5|i-SAS_StructuralAnalysisSolver-template|To analyze something from measurement and calculated results
+|6|i-SAS_Predictor-template (To Be Added)|To predict something from measurement and calculated results
+|7|i-SAS_Optimizer-template (To Be Added)|To optimize something (e.g. sensor locations)
+|8|i-SAS_Visualizer_template|To visualize measurement and calculated results
+
+
+---
+
+
+## 2.2 Create New repository of sub package based on the chosen template
+Create the repository as shown on [this page](https://github.com/i-SAS/i-SAS_documentation/wiki/Developement)
+
+## 2.3 Execute test code
+## 2.4 Create new working branch
+## 2.5 Commit and create pull request
