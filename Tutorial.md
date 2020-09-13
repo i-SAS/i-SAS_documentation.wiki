@@ -70,4 +70,11 @@ Create the repository as shown on [this page](https://github.com/i-SAS/i-SAS_doc
 
 ## 2.3 Execute test code
 ## 2.4 Create new working branch
+_Example_
+* master
+* develop
+* feature/example
+
+[Rule of branch management](https://giso-lab.kibe.la/shared/entries/78aa41ff-d094-402e-8a7a-dac504c38a0b)
+
 ## 2.5 Commit and create pull request
