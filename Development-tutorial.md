@@ -68,7 +68,9 @@ Please install docker according to the contents of the linked page.
 ## 2.2 Create New repository of sub package based on the chosen template
 Create the repository as shown on [this page](https://github.com/i-SAS/i-SAS_documentation/wiki/Developement)
 
-## 2.3 Execute test code
+## 2.3 Clone repository to local
+Clone the repository from remote to local as shown on [this page](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment)
+
 ## 2.4 Create new working branch
 _Example_
 * master
@@ -77,4 +79,6 @@ _Example_
 
 [Rule of branch management](https://giso-lab.kibe.la/shared/entries/78aa41ff-d094-402e-8a7a-dac504c38a0b)
 
-## 2.5 Commit and create pull request
+## 2.5 Execute test code
+
+## 2.6 Commit and create pull request
