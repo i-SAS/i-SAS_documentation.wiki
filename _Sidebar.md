@@ -13,7 +13,7 @@
 * [Data format](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-format)
 
 ## Tutorials
-* [Development tutorial](https://github.com/i-SAS/i-SAS_documentation/wiki/Tutorial)
+* [Development tutorial](https://github.com/i-SAS/i-SAS_documentation/wiki/Development-tutorial)
 * Usage tutorial
 
 # Figures
