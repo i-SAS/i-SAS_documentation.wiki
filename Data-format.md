@@ -304,7 +304,7 @@ database | table | `instances`
 
 *Example*
 
-instance_name | class_name | part_name
+instance_name | package_name | part_name
 -- | -- | --
 tank_test | point_sensor | sensing
 tank_test | point_sensor | sensing
