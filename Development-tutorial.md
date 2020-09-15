@@ -57,8 +57,8 @@ Please install docker according to the contents of the linked page.
 |3|[i-SAS_SensorController-template](https://github.com/i-SAS/i-SAS_SensorController-template)|To control measurement equipment and get measurement values
 |4|[i-SAS_StructuralModeler-template](https://github.com/i-SAS/i-SAS_StructuralModeler-template)|To create/import/convert structural model
 |5|[i-SAS_AnalysisSolver-template](https://github.com/i-SAS/i-SAS_AnalysisSolver-template)|To analyze something from measurement and calculated results
-|6|[i-SAS_Predictor-template (To Be Added)|To predict something from measurement and calculated results
-|7|[i-SAS_Optimizer-template (To Be Added)|To optimize something (e.g. sensor locations)
+|6|i-SAS_Predictor-template (To Be Added)|To predict something from measurement and calculated results
+|7|i-SAS_Optimizer-template (To Be Added)|To optimize something (e.g. sensor locations)
 |8|[i-SAS_Visualizer_template](https://github.com/i-SAS/i-SAS_Visualizer-template)|To visualize measurement and calculated results
 
 
