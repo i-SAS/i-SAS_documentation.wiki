@@ -333,14 +333,14 @@ database | table | `analysis_output_metadata`
 
 *Example*
 
-data_name | instance_name | structural_model_name | model_component_type | coord_sys 
+data_name | instance_name | structural_model_name | coord_sys 
 -- | -- | -- | -- | --
-ifem_displacement_x | tank_test | model_ship | fe_node | global
-ifem_displacement_y | tank_test | model_ship | fe_node | global
-ifem_displacement_z | tank_test | model_ship | fe_node | global
-ifem_strain_x | tank_test | model_ship | fe_elem | local
-ifem_strain_y | tank_test | model_ship | fe_elem | local
-ifem_strain_xy | tank_test | model_ship | fe_elem | local
+ifem_displacement_x | tank_test | model_ship | global
+ifem_displacement_y | tank_test | model_ship | global
+ifem_displacement_z | tank_test | model_ship | global
+ifem_strain_x | tank_test | model_ship | local
+ifem_strain_y | tank_test | model_ship | local
+ifem_strain_xy | tank_test | model_ship | local
 
 
 ### structural_model_{structural_model_name}_{model_component_type}
