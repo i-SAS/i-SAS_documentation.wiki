@@ -22,7 +22,7 @@ git version 2.20.1
 ### 3. For Linux
 * Open **Terminal** and install **Git** with below command
 ```
-% sudo apt install git
+$ sudo apt install git
 ```
 * Type `git --version` and Enter  
 if the installation is successful, the console returns the git version as shown in below;
