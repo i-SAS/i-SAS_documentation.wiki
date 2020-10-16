@@ -23,9 +23,15 @@ $ docker-compose build
 ```
 Once you have run this command, you don't need to run it a second time.
 Then, run this image as a container and enter the virtual environment with this command:
+if the repository is **project**,
 ```
 $ docker-compose run --service-ports --rm project
 ```
+else if the repository is **sub package**,
+```
+$ docker-compose run --rm package
+```
+(For details, please refer to the README of each repository.)
 
 Other options for run command are following:
 ```
