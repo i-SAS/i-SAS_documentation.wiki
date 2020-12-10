@@ -10,7 +10,7 @@
 * [Building Environment](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment)
 * [Development](https://github.com/i-SAS/i-SAS_documentation/wiki/Developement)
 * Usage
-* [Data Structure on Database](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-format)
+* [Data Structure on Database](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Database)
 * [Data Structure on Python](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python)
 
 ## Tutorials
