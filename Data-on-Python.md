@@ -30,7 +30,7 @@ _example(direction_x-z is optional)_
 ### **instances**(dict)
 | key | value | description |
 | :--- | :--- | :---|
-|  instance_name (str) |  [instance(dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/#instancedict)  |  information about instances|
+|  instance_name (str) |  [instance(dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#instancedict)  |  information about instances|
 |...|...|...|
 
 ### **instance**(dict)
@@ -38,11 +38,11 @@ _example(direction_x-z is optional)_
 | :--- | :--- | :---|
 | 'package_name' | str | package name |
 | 'part_name' | str | part name |
-| 'data_connections' | [instance_data_connections(list)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/_edit#instance_data_connectionslist) | list of connection of instance name and data name |
+| 'data_connections' | [instance_data_connections(list)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#instance_data_connectionslist) | list of connection of instance name and data name |
 ### **instance_data_connections**(list)
 | index | value | description |
 | :--- | :--- | :---|
-| 0 | [instance data connection(dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/#instance-data-connectiondict) | connection of instance name and data name |
+| 0 | [instance data connection(dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#instance-data-connectiondict) | connection of instance name and data name |
 |...|...|...|
 
 ### **instance data connection**(dict)
