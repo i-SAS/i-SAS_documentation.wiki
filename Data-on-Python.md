@@ -8,14 +8,16 @@ _example_
 
 
 ### **sensors**(dict)
-dict {'sensor_name (str, list[str])': dict
-         {'locational': bool,
-         'directional': bool,
-         'sensor': sensor_{sensor_name}(pandas.DataFrame),
-         }
 | key | value | description |
 | :--- | :--- | :---|
-|  sensor_name (str, list[str]) |  sensors(dict)  |  information about sensors |
+|  sensor_name (str, list[str]) |  sensor(dict) |  information about sensors |
+
+### **sensor_data**(dict)
+| key | value | description |
+| :--- | :--- | :---|
+| 'locational' |  bool  | whether sensor has locational information or not |
+|'directional'| bool | whether sensor has directional information or not |
+|'sensor'| sensor_{sensor_name}(pandas.DataFrame) | phisical data of sensor |
 
 ### **sensor_{sensor_name}**(pandas.DataFrame)
 _example(direction_x-z is optional)_
@@ -24,20 +26,28 @@ _example(direction_x-z is optional)_
 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | 1 | 1 | 0 | 0 | 1 | 1 | 0 |
 | 2 | 2 | 0 | 0 | 1 | 0 | 0 |
-index: 'data_id', columns= {'x', 'y', 'z', 'direction_x', 'direction_y','direction_z'}) *direction is optional
 
 ### **instances**(dict)
-dict {instance_name (str): dict{'package_name': str,'part_name': str,'data_connections': instance_data_connections(list[dict])}
 | key | value | description |
 | :--- | :--- | :---|
-|  instance_name (str) |  instances(dict)  |  information about instances
+|  instance_name (str) |  instance(dict)  |  information about instances
 
-
+### **instance**(dict)
+| key | value | description |
+| :--- | :--- | :---|
+| 'package_name' | str | package name |
+| 'part_name' | str | part name |
+| 'data_connections' | instance_data_connections(list) | list of connection of instance name and data name |
 ### **instance_data_connections**(list)
-list[{'data_name': str, 'part_name': str}]
 | index | value | description |
 | :--- | :--- | :---|
-| 0 | dict type data | connection of instance name and data name |
+| 0 | instance data connection | connection of instance name and data name |
+
+### **instance data connection**(dict)
+| key | value | description |
+| :--- | :--- | :---|
+| 'data_name' | str | data name |
+| 'part_name' | str | part name |
 
 ### **structural_models**(dict)
 dict{'structure name(str)':dict{\
@@ -49,7 +59,7 @@ dict{'structure name(str)':dict{\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'fe_point_load': pandas.DataFrame}}
 | key | value | description |
 | :--- | :--- | :---|
-|  structural model name (str) |  dict type data  |  information about structural models |
+|  structural model name (str) |  structural model (dict)  |  information about structural models |
 
 ### **time_series**(pandas.DataFrame)
 _example(columns is data_id(int))_
@@ -58,3 +68,20 @@ _example(columns is data_id(int))_
 | . | 1 | 1 | 1 | 1 | 1 |
 | . | 2 | 0 | 0 | 0 | 0 |
 | . | 0 | 0 | 0 | 0 | 0 |
+
+
+
+
+### **instance data connection**(dict)
+
+### **structural model**(dict)
+
+### **fe_node**(pandas.DataFrame)
+
+### **fe_elem**(pandas.DataFrame)
+
+### **fe_connection**(pandas.DataFrame)
+
+### **fe_constraint**(pandas.DataFrame)
+
+### **fe_point_load**(pandas.DataFrame)
