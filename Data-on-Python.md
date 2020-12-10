@@ -10,14 +10,14 @@ _example_
 ### **sensors**(dict)
 | key | value | description |
 | :--- | :--- | :---|
-|  sensor_name (str, list[str]) |  [sensor(dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/_edit#sensordict) |  information about sensors |
+|  sensor_name (str, list[str]) |  [sensor(dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#sensordict |  information about sensors |
 |...|...|...|
 ### **sensor**(dict)
 | key | value | description |
 | :--- | :--- | :---|
 | 'locational' |  bool  | whether sensor has locational information or not |
 |'directional'| bool | whether sensor has directional information or not |
-|'sensor'| [sensor_{sensor_name}(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/_edit#sensordict) | information of each sensor point |
+|'sensor'| [sensor_{sensor_name}(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/#sensordict) | information of each sensor point |
 
 ### **sensor_{sensor_name}**(pandas.DataFrame)
 _example(direction_x-z is optional)_
@@ -30,7 +30,7 @@ _example(direction_x-z is optional)_
 ### **instances**(dict)
 | key | value | description |
 | :--- | :--- | :---|
-|  instance_name (str) |  [instance(dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/_edit#instancedict)  |  information about instances|
+|  instance_name (str) |  [instance(dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/#instancedict)  |  information about instances|
 |...|...|...|
 
 ### **instance**(dict)
@@ -42,7 +42,7 @@ _example(direction_x-z is optional)_
 ### **instance_data_connections**(list)
 | index | value | description |
 | :--- | :--- | :---|
-| 0 | [instance data connection(dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/_edit#instance-data-connectiondict) | connection of instance name and data name |
+| 0 | [instance data connection(dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/#instance-data-connectiondict) | connection of instance name and data name |
 |...|...|...|
 
 ### **instance data connection**(dict)
@@ -62,7 +62,7 @@ _example(columns is data_id)_
 ### **structural_models**(dict)
 | key | value | description |
 | :--- | :--- | :---|
-|  structural model name (str) |  [structural model (dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/_edit#structural-modeldict)  |  information about structural models |
+|  structural model name (str) |  [structural model (dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/#structural-modeldict)  |  information about structural models |
 |...|...|...|
 
 
@@ -70,11 +70,11 @@ _example(columns is data_id)_
 ### **structural model**(dict)
 | key | value | description |
 | :--- | :--- | :---|
-| 'fe_node' | [fe_node(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/_edit#fe_nodepandasdataframe) | node information of structural model |
-| 'fe_elem' | [fe_elem(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/_edit#fe_elempandasdataframe) | element information of structural model |
-| 'fe_connection' | [fe_connection(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/_edit#fe_connectionpandasdataframe) | node connection information of structural model |
-| 'fe_constraint' | [fe_constraint(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/_edit#fe_constraintpandasdataframe) | constraint information of structural model |
-| 'fe_point_load' | [fe_point_load(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/_edit#fe_point_loadpandasdataframe) | point load information of structural model |
+| 'fe_node' | [fe_node(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/#fe_nodepandasdataframe) | node information of structural model |
+| 'fe_elem' | [fe_elem(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/#fe_elempandasdataframe) | element information of structural model |
+| 'fe_connection' | [fe_connection(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/#fe_connectionpandasdataframe) | node connection information of structural model |
+| 'fe_constraint' | [fe_constraint(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/#fe_constraintpandasdataframe) | constraint information of structural model |
+| 'fe_point_load' | [fe_point_load(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/#fe_point_loadpandasdataframe) | point load information of structural model |
 
 ### **fe_node**(pandas.DataFrame)
 fe_node_id | x | y | z | ...
