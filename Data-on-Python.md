@@ -63,25 +63,53 @@ dict{'structure name(str)':dict{\
 
 ### **time_series**(pandas.DataFrame)
 _example(columns is data_id(int))_
-| time(UNIX time) | 1 | 2 | 3 | 4 | 5 |
-| :--- | :--- |:--- | :--- |:--- |:--- |
-| . | 1 | 1 | 1 | 1 | 1 |
-| . | 2 | 0 | 0 | 0 | 0 |
-| . | 0 | 0 | 0 | 0 | 0 |
-
-
-
-
-### **instance data connection**(dict)
+| time(UNIX time) | 1 | 2 | 3 | 4 | 5 | ...
+| :--- | :--- |:--- | :--- |:--- |:--- | ---
+| . | 1 | 1 | 1 | 1 | 1 | ...
+| . | 2 | 0 | 0 | 0 | 0 | ...
+| . | 0 | 0 | 0 | 0 | 0 | ...
 
 ### **structural model**(dict)
 
 ### **fe_node**(pandas.DataFrame)
-
+fe_node_id | x | y | z | ...
+-- | -- | -- | -- | --
+1 | 0 | 0 | 0 | ...
+2 | 1 | 0 | 0 | ...
+3 | 0 | 1 | 0 | ...
+4 | 1 | 1 | 0 | ...
 ### **fe_elem**(pandas.DataFrame)
+fe_elem_id | elem_type | node_num | r3 | youngs_modulus | poissons_ratio | density | yield_stress | ...
+-- | -- | -- | -- | -- | -- | -- | -- | -- |
+1 | iQS4 | 4 | 0 | 206000 | 0.3 | 7.85e-9 | 315 |...
 
 ### **fe_connection**(pandas.DataFrame)
+fe_connection_id | fe_node_id | fe_elem_id | thickness
+-- | -- | -- | --
+1 | 1 | 1 | 0.1
+2 | 2 | 1 | 0.1
+3 | 3 | 1 | 0.1
+4 | 4 | 1 | 0.1
 
 ### **fe_constraint**(pandas.DataFrame)
+fe_constraint_id | fe_node_id | coord_sys | component | constraint 
+-- | -- | -- | -- | -- 
+1 | 1 | global | x | 0
+2 | 1 | global | y | 0
+3 | 1 | global | z | 0
+4 | 1 | global | rotation_x | 0
+5 | 1 | global | rotation_y | 0
+6 | 1 | global | rotation_z | 0
+7 | 2 | global | x | 0
+8 | 2 | global | y | 0
+9 | 2 | global | z | 0
+10 | 2 | global | rotation_x | 0
+11 | 2 | global | rotation_y | 0
+12 | 2 | global | rotation_z | 0
 
 ### **fe_point_load**(pandas.DataFrame)
+
+fe_point_load_id | fe_node_id | coord_sys | load_type | x | y | z | load
+-- | -- | -- | -- | -- | -- | --  | --
+1 | 3 | global | force | 2 | 1 | 0 | 100
+2 | 4 | global | moment | 0 | 0 | 1 | 100
