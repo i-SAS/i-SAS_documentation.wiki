@@ -90,6 +90,7 @@ fe_node_id | x | y | z | ...
 fe_elem_id | elem_type | node_num | r3 | youngs_modulus | poissons_ratio | density | yield_stress | ...
 -- | -- | -- | -- | -- | -- | -- | -- | -- |
 1 | iQS4 | 4 | 0 | 206000 | 0.3 | 7.85e-9 | 315 |...
+...|...|...|...|...|...|...|...|...
 
 ### **fe_connection**(pandas.DataFrame)
 fe_connection_id | fe_node_id | fe_elem_id | thickness
@@ -98,7 +99,7 @@ fe_connection_id | fe_node_id | fe_elem_id | thickness
 2 | 2 | 1 | 0.1
 3 | 3 | 1 | 0.1
 4 | 4 | 1 | 0.1
-
+...|...|...|...
 ### **fe_constraint**(pandas.DataFrame)
 fe_constraint_id | fe_node_id | coord_sys | component | constraint 
 -- | -- | -- | -- | -- 
@@ -114,3 +115,4 @@ fe_constraint_id | fe_node_id | coord_sys | component | constraint
 10 | 2 | global | rotation_x | 0
 11 | 2 | global | rotation_y | 0
 12 | 2 | global | rotation_z | 0
+...|...|...|...|...
