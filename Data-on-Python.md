@@ -10,7 +10,7 @@ _example_
 ### **sensors**(dict)
 | key | value | description |
 | :--- | :--- | :---|
-|  sensor_name (str, list[str]) |  [sensor(dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#sensordict |  information about sensors |
+|  sensor_name (str, list[str]) |  [sensor(dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#sensordict) |  information about sensors |
 |...|...|...|
 ### **sensor**(dict)
 | key | value | description |
