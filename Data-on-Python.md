@@ -5,29 +5,7 @@ _example_
 | rosette_strain_x | sensor_simulator | rosette | beam | local |
 | rosette_strain_y | sensor_simulator | rosette | beam | local |
 | rosette_strain_xy | sensor_simulator | rosette | beam | local |
-
-
-### **sensors**(dict)
-| key | value | description |
-| :--- | :--- | :---|
-|  sensor_name (str, list[str]) |  [sensor(dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#sensordict) |  information about sensors |
-|...|...|...|
-### **sensor**(dict)
-| key | value | description |
-| :--- | :--- | :---|
-| 'locational' |  bool  | whether sensor has locational information or not |
-|'directional'| bool | whether sensor has directional information or not |
-|'sensor'| [sensor_{sensor_name}(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#sensor_sensor_namepandasdataframe) | information of each sensor point |
-
-### **sensor_{sensor_name}**(pandas.DataFrame)
-_example(direction_x-z is optional)_
-| data_id| x | y | z | direction_x | direction_y | direction_z |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| 2 | 1 | 0 | 0 | 1 | 1 | 0 |
-| 3 | 2 | 0 | 0 | 1 | 0 | 0 |
-|...|...|...|...|...|...|...|
-
+---
 ### **instances**(dict)
 | key | value | description |
 | :--- | :--- | :---|
@@ -52,15 +30,29 @@ _example(direction_x-z is optional)_
 | 'data_name' | str | data name |
 | 'part_name' | str | part name |
 
-### **time_series**(pandas.DataFrame)
-_example(columns is data_id)_
-| time(UNIX time) | 1 | 2 | 3 | 4 | 5 | ...
-| :--- | :--- |:--- | :--- |:--- |:--- | ---
-| . | 1 | 1 | 1 | 1 | 1 | ...
-| . | 2 | 0 | 0 | 0 | 0 | ...
-| . | 0 | 0 | 0 | 0 | 0 | ...
-|...|...|...|...|...|...|...
+---
+### **sensors**(dict)
+| key | value | description |
+| :--- | :--- | :---|
+|  sensor_name (str, list[str]) |  [sensor(dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#sensordict) |  information about sensors |
+|...|...|...|
+### **sensor**(dict)
+| key | value | description |
+| :--- | :--- | :---|
+| 'locational' |  bool  | whether sensor has locational information or not |
+|'directional'| bool | whether sensor has directional information or not |
+|'sensor'| [sensor_{sensor_name}(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#sensor_sensor_namepandasdataframe) | information of each sensor point |
 
+### **sensor_{sensor_name}**(pandas.DataFrame)
+_example(direction_x-z is optional)_
+| data_id| x | y | z | direction_x | direction_y | direction_z |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 2 | 1 | 0 | 0 | 1 | 1 | 0 |
+| 3 | 2 | 0 | 0 | 1 | 0 | 0 |
+|...|...|...|...|...|...|...|
+
+---
 ### **structural_models**(dict)
 | key | value | description |
 | :--- | :--- | :---|
@@ -117,3 +109,12 @@ fe_constraint_id | fe_node_id | coord_sys | component | constraint
 11 | 2 | global | rotation_y | 0
 12 | 2 | global | rotation_z | 0
 ...|...|...|...|...
+---
+### **time_series**(pandas.DataFrame)
+_example(columns is data_id)_
+| time(UNIX time) | 1 | 2 | 3 | 4 | 5 | ...
+| :--- | :--- |:--- | :--- |:--- |:--- | ---
+| . | 1 | 1 | 1 | 1 | 1 | ...
+| . | 2 | 0 | 0 | 0 | 0 | ...
+| . | 0 | 0 | 0 | 0 | 0 | ...
+|...|...|...|...|...|...|...
