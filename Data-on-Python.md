@@ -1,29 +1,51 @@
-### **sensing_output_metadata**
+### **output_metadata**
+data type: pandas.DafaFrame
+example
 
-pandas.DafaFrame (index: 'data_name', columns = {'instance_name',&nbsp; 'sensor_name',&nbsp; 'coord_sys'})
+| data_name| instance name | sensor name | structural model name | coord sys |
+| :--- | :--- | :--- | :--- | :--- |
+| rosette_strain_x | sensor_simulator | rosette | beam | local |
+| rosette_strain_y | sensor_simulator | rosette | beam | local |
+| rosette_strain_xy | sensor_simulator | rosette | beam | local |
+
 
 ### **sensors**
-dict {'sensor_name (str, list[str])': dict \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{'locational':&nbsp;bool,\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'directional':&nbsp;bool,\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'sensors':&nbsp;sensor_{sensor_name}(pandas.DataFrame),\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'structural_model_connections':&nbsp;list\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-
-### **sensor_structural_model_connection**
-list[dict{'sensor_name': str, 'structural_model': str}]
+data type: dict
+dict {'sensor_name (str, list[str])': dict
+         {'locational': bool,
+         'directional': bool,
+         'sensor': sensor_{sensor_name}(pandas.DataFrame),
+         }
+| key | value | description |
+| :--- | :--- | :---|
+|  sensor_name (str, list[str]) |  sensors(dict)  |  information about sensors |
 
 ### **sensor_{sensor_name}**
-pandas.DataFrame(index: 'data_id', columns= {'x', 'y', 'z', 'direction_x', 'direction_y','direction_z'}) *direction is optional
+data type: pandas.DataFrame
+example(direction_x-z is optional)
+| data_id| x | y | z | direction_x | direction_y | direction_z |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 1 | 1 | 0 |
+| 2 | 2 | 0 | 0 | 1 | 0 | 0 |
+index: 'data_id', columns= {'x', 'y', 'z', 'direction_x', 'direction_y','direction_z'}) *direction is optional
 
 ### **instances**
+data type: dict
 dict {instance_name (str): dict{'package_name': str,'part_name': str,'data_connections': instance_data_connections(list[dict])}
+| key | value | description |
+| :--- | :--- | :---|
+|  instance_name (str) |  instances(dict)  |  information about instances
+
 
 ### **instance_data_connections**
 list[{'data_name': str, 'part_name': str}]
 
-### **analysis_output_metadata**
-pandas.DafaFrame (index: 'data_name', columns = {'instance_name', &nbsp;'structural_model_name', &nbsp;'coord_sys'})
+data type: list
+| index | value | description |
+| :--- | :--- | :---|
+| 0 | dict type data | connection of instance name and data name |
+
 
 ### **structural_models**
 dict{'structure name(str)':dict{\
@@ -33,18 +55,16 @@ dict{'structure name(str)':dict{\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'fe_connection': pandas.DataFrame,\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'fe_constraint': pandas.DataFrame,\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'fe_point_load': pandas.DataFrame}}
-
-### **sensor_structural_model_connection_{sensor_name}_{structural_model_name}**
-dict{'sensor_name(str)': pandas.DataFrame(index: 'data_id(int)' columns= {'fe_elem_id(int)', 'r1(float)', 'r2(float)', 'r3(float)'})}
-
-### **analysis_structural_model_connection_{sensor_name}_{structural_model_name}**
-dict{'structural model name (str, list[str])': pandas.DataFrame(index: 'data_id(int)', columns = {'fe_elem_id(int)', 'r1(float)', 'r2(float)','r3(float)'})}
-
-
-### **analysis_output_metadata**
-pandas.DataFrame(index: 'data_name(str)', columns = {'instance_name(str)', 'structural_model_name(str)', 'coord_sys(str)'}
-
+data type: dict
+| key | value | description |
+| :--- | :--- | :---|
+|  structural model name (str) |  dict type data  |  information about structural models |
 
 ### **time_series**
-pandas.DataFrame(index: 'time(int)', columns = {data_id (int)})
-
+data type: pandas.DataFrame
+example(columns is data_id(int))
+| time(UNIX time) | 1 | 2 | 3 | 4 | 5 |
+| :--- | :--- |:--- | :--- |:--- |
+| ... | 1 | 1 | 1 | 1 | 1 |
+| ... | 2 | 0 | 0 | 0 | 0 |
+| ... | 0 | 0 | 0 | 0 | 0 |
