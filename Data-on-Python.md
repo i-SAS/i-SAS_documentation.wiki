@@ -17,7 +17,7 @@ _example_
 | :--- | :--- | :---|
 | 'locational' |  bool  | whether sensor has locational information or not |
 |'directional'| bool | whether sensor has directional information or not |
-|'sensor'| [sensor_{sensor_name}(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/#sensordict) | information of each sensor point |
+|'sensor'| [sensor_{sensor_name}(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python/#sensor_{sensor_name}) | information of each sensor point |
 
 ### **sensor_{sensor_name}**(pandas.DataFrame)
 _example(direction_x-z is optional)_
