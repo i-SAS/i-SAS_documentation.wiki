@@ -16,7 +16,6 @@ _example_
 | key | value | description |
 | :--- | :--- | :---|
 | 'package_name' | str | package name |
-| 'part_name' | str | part name |
 | 'data_connections' | [instance_data_connections(list)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#instance_data_connectionslist) | list of connection of instance name and data name |
 ### **instance_data_connections**(list)
 | index | value | description |
@@ -28,7 +27,6 @@ _example_
 | key | value | description |
 | :--- | :--- | :---|
 | 'data_name' | str | data name |
-| 'part_name' | str | part name |
 
 ---
 ### **sensors**(dict)
