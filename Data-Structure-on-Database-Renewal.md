@@ -327,6 +327,7 @@ point_id | x | y | z | ...
 
 **structural_model_{structural_model_name}_eigenvalue**
 mode | eigenvalue
+-- | -- 
 vartical_1 | 4.278427
 vartical_2 | 8.957994
 vartical_3 | 13.98767
