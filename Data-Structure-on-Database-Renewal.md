@@ -76,8 +76,7 @@ root/
 │ │ ├ structural_models.csv
 │ │ ├ structural_model_{structural_model_name}_{model_component_type}.csv
 │ │ ├ ...
-│ │ ├ sensor_structural_model_connection_{sensor_name}_{structural_model_name}.csv
-│ │ ├ analysis_structural_model_connection_{data_name}_{structural_model_name}.csv
+│ │ ├ structural_model_connection_{sensor_name}_{structural_model_name}.csv
 │ │ └ ...
 │ └ time_series/  # corresponding with dynamic database
 │   ├ {data_name}
@@ -224,22 +223,22 @@ package_name: {package_name}
 # Different Depend on Subpackages
 ```
 
-### sensing_output_metadata
+### output_metadata
 Form | Format | Path
 -- | -- | --
-text file | csv | `/root/datadrive/{project_name}/data/sensing_output_metadata.csv`
-database | table | `sensing_output_metadata`
+text file | csv | `/root/datadrive/{project_name}/data/output_metadata.csv`
+database | table | `output_metadata`
 
 *Example*
 
-data_name | instance_name | sensor_name | coords_sys 
+data_name | instance_name | sensor_name | structural_model_name | coords_sys 
 -- | -- | -- | --
-rosette_strain_x | tank_test | rosette | local
-rosette_strain_y | tank_test | rosette | local
-rosette_strain_xy | tank_test | rosette | local
-acceleration_x | tank_test | accelerometer | global
-acceleration_y | tank_test | accelerometer | global
-acceleration_z | tank_test | accelerometer | global
+rosette_strain_x | tank_test | rosette | model_ship | local
+rosette_strain_y | tank_test | rosette | model_ship | local
+rosette_strain_xy | tank_test | rosette | model_ship | local
+acceleration_x | tank_test | accelerometer | model_ship | global
+acceleration_y | tank_test | accelerometer | model_ship | global
+acceleration_z | tank_test | accelerometer | model_ship | global
 
 
 ### sensors
@@ -254,13 +253,6 @@ sensor_name | locational | directional
 -- | -- | --
 rosette | True | False
 accelerometer | True | True
-
-
-### sensor_structural_model_connections
-Form | Format | Path
--- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/sensor_structural_model_connections.csv`
-database | table | `sensor_structural_model_connections`
 
 *Example*
 
@@ -316,24 +308,6 @@ instance_name | data_name | part_name
 -- | -- | --
 tank_test | rosette_strain_x | sensing
 tank_test | ifem_strain_x | analysis
-
-
-### analysis_output_metadata
-Form | Format | Path
--- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/analysis_output_metadata.csv`
-database | table | `analysis_output_metadata`
-
-*Example*
-
-data_name | instance_name | structural_model_name | coord_sys 
--- | -- | -- | -- | --
-ifem_displacement_x | tank_test | model_ship | global
-ifem_displacement_y | tank_test | model_ship | global
-ifem_displacement_z | tank_test | model_ship | global
-ifem_strain_x | tank_test | model_ship | local
-ifem_strain_y | tank_test | model_ship | local
-ifem_strain_xy | tank_test | model_ship | local
 
 
 ### structural_model_{structural_model_name}_{model_component_type}
