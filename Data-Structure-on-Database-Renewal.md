@@ -373,24 +373,6 @@ fe_constraint_id | fe_node_id | coord_sys | component | constraint
 11 | 2 | global | rotation_y | 0
 12 | 2 | global | rotation_z | 0
 
-**structural_model_{structural_model_name}_fe_point_load**
-
-fe_point_load_id | fe_node_id | coord_sys | load_type | x | y | z | load
--- | -- | -- | -- | -- | -- | --  | --
-1 | 3 | global | force | 2 | 1 | 0 | 100
-2 | 4 | global | moment | 0 | 0 | 1 | 100
-
-**structural_model_{structural_model_name}_fe_surface_load**
-
-fe_surface_load_id | fe_elem_id | surface | coord_sys | load_type | x | y | z | load
--- | -- | -- | -- | --  | -- | -- | --  | --
-1 | 1 | 5 | local | pressure | 0 | 0 | 1 | 100 
-
-**structural_model_{structural_model_name}_fe_body_load**
-
-fe_body_load_id | fe_elem_id | coord_sys | load_type | x | y | z | load
--- | -- | -- | -- | -- | -- | -- | -- 
-1 | 0 | global | acceleration | 0 | 0 | 1 | 9.8
 
 #### graph
 *Example*
