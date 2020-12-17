@@ -310,16 +310,10 @@ tank_test | rosette_strain_x | sensing
 tank_test | ifem_strain_x | analysis
 
 
-### structural_model_{structural_model_name}_{model_component_type}
-Form | Format | Path
--- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/structural_model_{structural_model_name}_{model_component_type}.csv`
-database | table | `structural_model_{structural_model_name}_{model_component_type}`
-
 #### point_cloud
 *Example*
 
-**point_cloud**
+**structural_model_{structural_model_name}_point_cloud**
 
 point_id | x | y | z | ...
 -- | -- | -- | -- | --
@@ -328,10 +322,17 @@ point_id | x | y | z | ...
 3 | 0 | 1 | 0 | ...
 4 | 1 | 1 | 0 | ...
 
+#### eigen
+*Example*
+
+**structural_model_{structural_model_name}_eigenvalue**
+
+**structural_model_{structural_model_name}_eigen_vector_{mode}**
+
 #### fe
 *Example*
 
-**fe_node**
+**structural_model_{structural_model_name}_fe_node**
 
 fe_node_id | x | y | z | ...
 -- | -- | -- | -- | --
@@ -340,13 +341,13 @@ fe_node_id | x | y | z | ...
 3 | 0 | 1 | 0 | ...
 4 | 1 | 1 | 0 | ...
 
-**fe_elem**
+**structural_model_{structural_model_name}_fe_elem**
 
 fe_elem_id | elem_type | node_num | r3 | youngs_modulus | poissons_ratio | density | yield_stress | ...
 -- | -- | -- | -- | -- | -- | -- | -- | -- |
 1 | iQS4 | 4 | 0 | 206000 | 0.3 | 7.85e-9 | 315 |...
 
-**fe_connection**
+**structural_model_{structural_model_name}_fe_connection**
 
 fe_connection_id | fe_node_id | fe_elem_id | thickness
 -- | -- | -- | --
@@ -355,7 +356,7 @@ fe_connection_id | fe_node_id | fe_elem_id | thickness
 3 | 3 | 1 | 0.1
 4 | 4 | 1 | 0.1
 
-**fe_constraint**
+**structural_model_{structural_model_name}_fe_constraint**
 
 fe_constraint_id | fe_node_id | coord_sys | component | constraint 
 -- | -- | -- | -- | -- 
@@ -372,20 +373,20 @@ fe_constraint_id | fe_node_id | coord_sys | component | constraint
 11 | 2 | global | rotation_y | 0
 12 | 2 | global | rotation_z | 0
 
-**fe_point_load**
+**structural_model_{structural_model_name}_fe_point_load**
 
 fe_point_load_id | fe_node_id | coord_sys | load_type | x | y | z | load
 -- | -- | -- | -- | -- | -- | --  | --
 1 | 3 | global | force | 2 | 1 | 0 | 100
 2 | 4 | global | moment | 0 | 0 | 1 | 100
 
-**fe_surface_load**
+**structural_model_{structural_model_name}_fe_surface_load**
 
 fe_surface_load_id | fe_elem_id | surface | coord_sys | load_type | x | y | z | load
 -- | -- | -- | -- | --  | -- | -- | --  | --
 1 | 1 | 5 | local | pressure | 0 | 0 | 1 | 100 
 
-**fe_body_load**
+**structural_model_{structural_model_name}_fe_body_load**
 
 fe_body_load_id | fe_elem_id | coord_sys | load_type | x | y | z | load
 -- | -- | -- | -- | -- | -- | -- | -- 
@@ -394,25 +395,25 @@ fe_body_load_id | fe_elem_id | coord_sys | load_type | x | y | z | load
 #### graph
 *Example*
 
-**graph_node**
+**structural_model_{structural_model_name}_graph_node**
 
 graph_node_id | x | y | z | ...
 -- | -- | -- | -- | --
 1 | 0 | 0 | 0 | ...
 2 | 1 | 0 | 0 | ...
 
-**graph_edge**
+**structural_model_{structural_model_name}_graph_edge**
 
 graph_edge_id | connection1 | connection2 | ...
 -- | -- | -- | -- 
 1 | 1 | 2 | ...
 
 
-### sensor_structural_model_connection_{sensor_name}_{structural_model_name}
+### structural_model_connection_{data_name}_{structural_model_name}
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/sensor_structural_model_connection_{sensor_name}_{structural_model_name}.csv`
-database | table | `sensor_structural_model_connection_{sensor_name}_{structural_model_name}`
+textfile | csv | `/root/datadrive/{project_name}/data/structural_model_connection_{data_name}_{structural_model_name}.csv`
+database | table | `sensor_structural_model_connection_{data_name}_{structural_model_name}`
 
 *Example*
 
@@ -421,27 +422,6 @@ data_id | model_point_id (e.g. fe_elem_id) | r1 | r2 | r3
 1 | 10 | 0 | 0 | 1
 2 | 10 | 0 | 0 | -1
 3 | 11 | 0 | 0 | 1
-
-<font color='red'>
-
-※ r1, r2, r3 : if model_point_id is fe_elem_id(if False then this columns are not exist)
-
-</font>
-
-
-### analysis_structural_model_connection_{data_name}_{structural_model_name}
-Form | Format | Path
--- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/analysis_structural_model_connection_{data_name}_{structural_model_name}.csv`
-database | table | `analysis_structural_model_connection_{data_name}_{structural_model_name}`
-
-*Example*
-
-data_id | model_point_id (e.g. fe_elem_id) | r1 | r2 | r3
--- | -- | -- | -- | --
-1 | 100 | 0 | 0 | 1
-2 | 101 | 0 | 0 | -1
-3 | 110 | 0 | 0 | 1
 
 <font color='red'>
 
