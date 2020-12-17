@@ -54,7 +54,7 @@ _example(direction_x-z is optional)_
 ### **structural_model_connections**(dict)
 | key | value | description |
 | :--- | :--- | :---|
-|  structural model name (str) |  [structural_model_connection](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python#structural_model_connectionpandasdataframe)  |  information about connection of structural models with each elements |
+|  structural model name (str) |  [structural_model_connection](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python#structural_model_connection_data_name_structural_model_namepandasdataframe)  |  information about connection of structural models with each elements |
 |...|...|...|
 
 ### **structural_model_connection_{data_name}_{structural_model_name}**(pandas.DataFrame)
