@@ -16,7 +16,7 @@ _example_
 | key | value | description |
 | :--- | :--- | :---|
 | 'package_name' | str | package name |
-| 'data_connections' | [instance_data_connections(list)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#instance_data_connectionslist) | list of connection of instance name and data name |
+| 'data_connections' | [instance_data_connection(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#instance_data_connectionslist) | list of connection of instance name and data name |
 ### **instance_data_connections**(list)
 | index | value | description |
 | :--- | :--- | :---|
@@ -51,6 +51,22 @@ _example(direction_x-z is optional)_
 |...|...|...|...|...|...|...|
 
 ---
+### **structural_model_connections**(dict)
+| key | value | description |
+| :--- | :--- | :---|
+|  structural model name (str) |  [structural_model_connection]()  |  information about connection of structural models with each elements |
+|...|...|...|
+
+### **structural_model_connection**(pandas.DataFrame)
+_example_
+data id | fe_node_id | r1 | r2 | r3 |
+-- | -- | -- | -- | --
+1 | 1641 | 0.0 | 0.0 | -1.0 | 
+2 | 1721 | 0.0 | 0.0 | -1.0 |
+3 | 1801 | 0.0 | 0.0 | 1.0 |
+4 | 1881 | 0.0 | 0.0 | 1.0 |
+...|...|...|...|...|
+
 ### **structural_models**(dict)
 | key | value | description |
 | :--- | :--- | :---|
@@ -70,6 +86,7 @@ _example(direction_x-z is optional)_
 
 
 ### **fe_node**(pandas.DataFrame)
+_example_
 fe_node_id | x | y | z | ...
 -- | -- | -- | -- | --
 1 | 0 | 0 | 0 | ...
@@ -78,12 +95,14 @@ fe_node_id | x | y | z | ...
 4 | 1 | 1 | 0 | ...
 ...|...|...|...|...
 ### **fe_elem**(pandas.DataFrame)
+_example_
 fe_elem_id | elem_type | node_num | r3 | youngs_modulus | poissons_ratio | density | yield_stress | ...
 -- | -- | -- | -- | -- | -- | -- | -- | -- |
 1 | iQS4 | 4 | 0 | 206000 | 0.3 | 7.85e-9 | 315 |...
 ...|...|...|...|...|...|...|...|...
 
 ### **fe_connection**(pandas.DataFrame)
+_example_
 fe_connection_id | fe_node_id | fe_elem_id | thickness
 -- | -- | -- | --
 1 | 1 | 1 | 0.1
@@ -92,6 +111,7 @@ fe_connection_id | fe_node_id | fe_elem_id | thickness
 4 | 4 | 1 | 0.1
 ...|...|...|...
 ### **fe_constraint**(pandas.DataFrame)
+_example_
 fe_constraint_id | fe_node_id | coord_sys | component | constraint 
 -- | -- | -- | -- | -- 
 1 | 1 | global | x | 0
