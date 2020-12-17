@@ -232,7 +232,7 @@ database | table | `output_metadata`
 *Example*
 
 data_name | instance_name | sensor_name | structural_model_name | coords_sys 
--- | -- | -- | --
+-- | -- | -- | -- | --
 rosette_strain_x | tank_test | rosette | model_ship | local
 rosette_strain_y | tank_test | rosette | model_ship | local
 rosette_strain_xy | tank_test | rosette | model_ship | local
