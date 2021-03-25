@@ -65,18 +65,17 @@ GUI | 2 or 3 | -
 root/
 ├ datadrive/  # on drive
 │ ├ data/  # corresponding with static database
-│ │ ├ output_metadata.csv
-│ │ ├ sensors.csv
-│ │ ├ structural_model_connections.csv
-│ │ ├ sensor_{sensor_name}.csv
+│ │ ├ 010.csv (output_metadata)
 │ │ ├ ...
-│ │ ├ instances.csv
-│ │ ├ instance_data_connections.csv
+│ │ ├ 020.csv (instances)
+│ │ ├ 021.csv (instance_data_connections)
 │ │ ├ ...
-│ │ ├ structural_models.csv
-│ │ ├ structural_model_{structural_model_name}_{model_component_type}.csv
+│ │ ├ 030.csv (sensors)
+│ │ ├ 031.csv (sensor_{sensor_name})
 │ │ ├ ...
-│ │ ├ structural_model_connection_{sensor_name}_{structural_model_name}.csv
+│ │ ├ 040.csv (structural_models)
+│ │ ├ 041_{structural_model_name}.csv
+│ │ ├ 042_{data_name}_{structural_model_name}.csv (structural_model_connection)
 │ │ └ ...
 │ └ time_series/  # corresponding with dynamic database
 │   ├ {data_name}
@@ -223,11 +222,11 @@ package_name: {package_name}
 # Different Depend on Subpackages
 ```
 
-### output_metadata
+### 010 (output_metadata)
 Form | Format | Path
 -- | -- | --
-text file | csv | `/root/datadrive/{project_name}/data/output_metadata.csv`
-database | table | `output_metadata`
+text file | csv | `/root/datadrive/{project_name}/data/010.csv`
+database | table | `010`
 
 *Example*
 
@@ -241,11 +240,40 @@ acceleration_y | tank_test | accelerometer | model_ship | global
 acceleration_z | tank_test | accelerometer | model_ship | global
 
 
-### sensors
+### 020 (instances)
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/sensors.csv`
-database | table | `sensors`
+textfile | csv | `/root/datadrive/{project_name}/data/020.csv`
+database | table | `020`
+
+*Example*
+
+instance_name | package_name
+-- | --
+tank_test | point_sensor
+tank_test | point_sensor
+tank_test | ifem_matlab
+
+
+### 021 (instance_data_connections)
+Form | Format | Path
+-- | -- | --
+textfile | csv | `/root/datadrive/{project_name}/data/021.csv`
+database | table | `021`
+
+*Example*
+
+instance_name | data_name
+-- | -- | --
+tank_test | rosette_strain_x
+tank_test | ifem_strain_x
+
+
+### 030 (sensors)
+Form | Format | Path
+-- | -- | --
+textfile | csv | `/root/datadrive/{project_name}/data/030.csv`
+database | table | `030`
 
 *Example*
 
@@ -254,19 +282,12 @@ sensor_name | locational | directional
 rosette | True | False
 accelerometer | True | True
 
-*Example*
 
-sensor_name | structural_model_name
--- | --
-rosette | model_ship
-accelerometer | model_ship
-
-
-### sensor_{sensor_name}
+### 031 (sensor_{sensor_name})
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/sensor_{sensor_name}.csv`
-database | table | `sensor_{sensor_name}`
+textfile | csv | `/root/datadrive/{project_name}/data/031_{sensor_name}.csv`
+database | table | `031_{sensor_name}`
 
 *Example*
 
@@ -281,39 +302,26 @@ data_id | x | y | z | directional_x | directional_y | directional_z
 ※ directional_x, directional_y, directional_z : if directional in sensors.csv is True (if False then this columns are not exist)
 </font>
 
-### instances
+
+### 040 (structural_models)
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/instances.csv`
-database | table | `instances`
+textfile | csv | `/root/datadrive/{project_name}/data/040.csv`
+database | table | `040`
 
 *Example*
 
-instance_name | package_name | part_name
--- | -- | --
-tank_test | point_sensor | sensing
-tank_test | point_sensor | sensing
-tank_test | ifem_matlab | analysis
+structural_model_name | model_type
+-- | --
+beam | fe
 
 
-### instance_data_connections
-Form | Format | Path
--- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/instance_data_connections.csv`
-database | table | `instance_data_connections`
-
-*Example*
-
-instance_name | data_name | part_name
--- | -- | --
-tank_test | rosette_strain_x | sensing
-tank_test | ifem_strain_x | analysis
-
+### 041 (structural_model)
 
 #### point_cloud
 *Example*
 
-**structural_model_{structural_model_name}_point_cloud**
+**041_{structural_model_name}_point_cloud**
 
 point_id | x | y | z | ...
 -- | -- | -- | -- | --
@@ -325,7 +333,7 @@ point_id | x | y | z | ...
 #### eigen
 *Example*
 
-**structural_model_{structural_model_name}_eigenvalue**
+**041_{structural_model_name}_eigenvalue**
 mode | eigenvalue
 -- | -- 
 vartical_1 | 4.278427
@@ -333,7 +341,7 @@ vartical_2 | 8.957994
 vartical_3 | 13.98767
 ... | ...
 
-**structural_model_{structural_model_name}_eigen_vector_{mode}**
+**041_{structural_model_name}_eigen_vector_{mode}**
 fe_elem_id | strain_x | strain_y 
 -- | -- | --
 1 | -0.00018 | 0.00016
@@ -344,7 +352,7 @@ fe_elem_id | strain_x | strain_y
 #### fe
 *Example*
 
-**structural_model_{structural_model_name}_fe_node**
+**041_{structural_model_name}_fe_node**
 
 fe_node_id | x | y | z | ...
 -- | -- | -- | -- | --
@@ -353,13 +361,13 @@ fe_node_id | x | y | z | ...
 3 | 0 | 1 | 0 | ...
 4 | 1 | 1 | 0 | ...
 
-**structural_model_{structural_model_name}_fe_elem**
+**041_{structural_model_name}_fe_elem**
 
 fe_elem_id | elem_type | node_num | r3 | youngs_modulus | poissons_ratio | density | yield_stress | ...
 -- | -- | -- | -- | -- | -- | -- | -- | -- |
 1 | iQS4 | 4 | 0 | 206000 | 0.3 | 7.85e-9 | 315 |...
 
-**structural_model_{structural_model_name}_fe_connection**
+**041_{structural_model_name}_fe_connection**
 
 fe_connection_id | fe_node_id | fe_elem_id | thickness
 -- | -- | -- | --
@@ -368,7 +376,7 @@ fe_connection_id | fe_node_id | fe_elem_id | thickness
 3 | 3 | 1 | 0.1
 4 | 4 | 1 | 0.1
 
-**structural_model_{structural_model_name}_fe_constraint**
+**041_{structural_model_name}_fe_constraint**
 
 fe_constraint_id | fe_node_id | coord_sys | component | constraint 
 -- | -- | -- | -- | -- 
@@ -389,25 +397,25 @@ fe_constraint_id | fe_node_id | coord_sys | component | constraint
 #### graph
 *Example*
 
-**structural_model_{structural_model_name}_graph_node**
+**041_{structural_model_name}_graph_node**
 
 graph_node_id | x | y | z | ...
 -- | -- | -- | -- | --
 1 | 0 | 0 | 0 | ...
 2 | 1 | 0 | 0 | ...
 
-**structural_model_{structural_model_name}_graph_edge**
+**041_{structural_model_name}_graph_edge**
 
 graph_edge_id | connection1 | connection2 | ...
 -- | -- | -- | -- 
 1 | 1 | 2 | ...
 
 
-### structural_model_connection_{data_name}_{structural_model_name}
+### 042_{data_name}_{structural_model_name} (structural_model_connection)
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/structural_model_connection_{data_name}_{structural_model_name}.csv`
-database | table | `sensor_structural_model_connection_{data_name}_{structural_model_name}`
+textfile | csv | `/root/datadrive/{project_name}/data/042_{data_name}_{structural_model_name}.csv`
+database | table | `042_{data_name}_{structural_model_name}`
 
 *Example*
 
