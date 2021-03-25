@@ -96,21 +96,21 @@ i-SAS Data belong to either of the classifications below.
 ### Static data
 - **config**
 configuration file groups about i-SAS which are managed on github
-- **output_metadata**
+- **010 (output_metadata)**
 Information about each measurement and calculated values(data_name)
-- **sensors**
+- **030 (sensors)**
 Information about each sensor
-- **sensor_structural_model_connections**
-Information about connections between sensors and structural models
-- **sensor_{sensor_name}**
+- **031 (sensor_{sensor_name})**
 Locations about each sensor
-- **instances**
+- **020 (instances)**
 Information about instance and class names which are used on analysis
-- **instance_data_connections**
+- **021 (instance_data_connections)**
 Information about connections between instance names and data names
-- **structural_models**
-Information about each structural model
-- **structural_model_connection_{sensor_name}_{structural_model_name}**
+- **040 (structural_models)**
+Information about each structural model and model_type
+- **041 (structural_model)**
+Information about each structural model (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
+- **042 (structural_model_connection)**
 Information about values corresponds to a point in each structural model
 
 ### Dynamic data
