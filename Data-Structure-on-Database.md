@@ -264,7 +264,7 @@ database | table | `021`
 *Example*
 
 instance_name | data_name
--- | -- | --
+-- | --
 tank_test | rosette_strain_x
 tank_test | ifem_strain_x
 
