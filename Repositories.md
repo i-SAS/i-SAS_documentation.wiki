@@ -8,17 +8,41 @@
 #### SensorSimulator
 - [i-SAS_SensorSimulator-template](https://github.com/i-SAS/i-SAS_SensorSimulator-template) [template]
 - [i-SAS_PointSensor](https://github.com/i-SAS/i-SAS_PointSensor)
+#### SensorController
+- [i-SAS_NMRISensorController](https://github.com/i-SAS/i-SAS_NMRISensorController)
 #### StructuralModeler
 - [i-SAS_StructuralModeler-template](https://github.com/i-SAS/i-SAS_StructuralModeler-template) [template]
 - [i-SAS_FiniteElementModeler](https://github.com/i-SAS/i-SAS_FiniteElementModeler)
-#### StructuralAnalysisSolver
-- [i-SAS_StructuralAnalysisSolver-template](https://github.com/i-SAS/i-SAS_StructuralAnalysisSolver-template) [template]
-- [i-SAS_iFEM-matlab](https://github.com/i-SAS/i-SAS_iFEM-matlab)
+#### AnalysisSolver
+- [i-SAS_AnalysisSolver-template](https://github.com/i-SAS/i-SAS_AnalysisSolver-template) [template]
+- [i-SAS_SensorPostprocessor](https://github.com/i-SAS/i-SAS_SensorPostprocessor)
+- [i-SAS_RBFInterpolator](https://github.com/i-SAS/i-SAS_RBFInterpolator)
+- [i-SAS_iFEM](https://github.com/i-SAS/i-SAS_iFEM)
+- [i-SAS_ResponseKalmanFilter](https://github.com/i-SAS/i-SAS_ResponseKalmanFilter)
+- [i-SAS_NastranManager](https://github.com/i-SAS/i-SAS_NastranManager)
+- [i-SAS_DirectionalWaveSpectraEstimator](https://github.com/i-SAS/i-SAS_DirectionalWaveSpectraEstimator)
 #### Visualizer
 - [i-SAS_Visualizer-template](https://github.com/i-SAS/i-SAS_Visualizer-template) [template]
 - [i-SAS_BasicVisualizer](https://github.com/i-SAS/i-SAS_BasicVisualizer)
 - [i-SAS_ShipVisualizer](https://github.com/i-SAS/i-SAS_ShipVisualizer)
+#### GUIController
+- [i-SAS_GUIController-template](https://github.com/i-SAS/i-SAS_GUIController-template) [template]
+- [i-SAS_BasicGUIController](https://github.com/i-SAS/i-SAS_BasicGUIController)
+
+### Core Packaeges
+- [i-SAS_FEMUtils](https://github.com/i-SAS/i-SAS_FEMUtils)
+
 ## Project
-- [i-SAS_StructuralAnalysis-project](https://github.com/i-SAS/i-SAS_StructuralAnalysis-project)
+### Analysis
+- [i-SAS_project-Analysis-template](https://github.com/i-SAS/i-SAS_project-Analysis-template) [template]
+- [i-SAS_project-AnalysisDemo](https://github.com/i-SAS/i-SAS_project-AnalysisDemo)
+### DigitalTwin
+- [i-SAS_project-DigitalTwin-template](https://github.com/i-SAS/i-SAS_project-DigitalTwin-template) [template]
+- [i-SAS_project-DigitalTwinDemo](https://github.com/i-SAS/i-SAS_project-DigitalTwinDemo)
+
+## Management
+- [i-SAS_documentation](https://github.com/i-SAS/i-SAS_documentation)
+- [i-SAS_docker](https://github.com/i-SAS/i-SAS_docker)
+
 ## Template for all i-SAS repositories
 - [i-SAS_template](https://github.com/i-SAS/i-SAS_template) [template]
