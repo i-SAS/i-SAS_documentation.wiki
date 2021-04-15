@@ -20,7 +20,7 @@
 # Figures
 - [Class Diagram](https://whimsical.com/9tAkwDHgTVGgFjyuFr64Uj)
 - System Diagram
-  - [peoject-TestBench System Diagram](https://miro.com/app/board/o9J_lLSJvXg=/)
+  - [peoject-TestBench](https://miro.com/app/board/o9J_lLSJvXg=/)
 - [ERD](https://miro.com/app/board/o9J_lLR9kdU=/)
 
 # Repositories
