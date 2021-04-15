@@ -18,7 +18,6 @@
 * Usage tutorial
 
 # Figures
-* [Repositories](https://whimsical.com/UGsubtPwKimKZ7MdpbXfGm)
 * [Class Diagram](https://whimsical.com/9tAkwDHgTVGgFjyuFr64Uj)
 * [Flow Chart](https://whimsical.com/VdHj6zhPsAJvoctcBcm3xT)
 * [ERD](https://miro.com/app/board/o9J_lLR9kdU=/)
