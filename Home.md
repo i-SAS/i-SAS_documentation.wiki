@@ -24,9 +24,9 @@ i-SAS (integrated-Structural Analysis System) is a system to connect sensing, st
 - Usage tutorial
 
 ## Figures
-- [Repositories](https://whimsical.com/UGsubtPwKimKZ7MdpbXfGm)
 - [Class Diagram](https://whimsical.com/9tAkwDHgTVGgFjyuFr64Uj)
-- [Flow Chart](https://whimsical.com/VdHj6zhPsAJvoctcBcm3xT)
+- Flow Chart
+  - [peoject-TestBench](https://miro.com/app/board/o9J_lLSJvXg=/)
 - [ERD](https://miro.com/app/board/o9J_lLR9kdU=/)
 
 ## Repositories
