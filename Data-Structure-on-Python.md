@@ -15,7 +15,7 @@ _example_
 ### **instance**(dict)
 | key | value | description |
 | :--- | :--- | :---|
-| 'package_name' | str | package name |
+| 'package_name' | str | model name |
 | 'data_connections' | [instance_data_connection(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#instance_data_connectionslist) | list of connection of instance name and data name |
 ### **instance_data_connections**(list)
 | index | value | description |
