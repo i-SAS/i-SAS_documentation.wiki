@@ -248,7 +248,7 @@ database | table | `020`
 
 *Example*
 
-instance_name | package_name
+instance_name | model_name
 -- | --
 tank_test | point_sensor
 tank_test | point_sensor
@@ -291,7 +291,7 @@ database | table | `031_{sensor_name}`
 
 *Example*
 
-data_id | x | y | z | directional_x | directional_y | directional_z 
+data_id | x | y | z | direction_x | direction_y | direction_z 
 -- | -- | -- | -- | -- | -- | --
 1 | 0 | 0 | 0 | 1 | 0 | 0
 2 | 1 | 0 | 0 | 1 | 1 | 0
@@ -299,7 +299,7 @@ data_id | x | y | z | directional_x | directional_y | directional_z
 <font color='red'>
 
 ※ x, y, z : if locational in sensors.csv is True (if False then this columns are not exist)
-※ directional_x, directional_y, directional_z : if directional in sensors.csv is True (if False then this columns are not exist)
+※ direction_x, direction_y, direction_z : if directional in sensors.csv is True (if False then this columns are not exist)
 </font>
 
 
