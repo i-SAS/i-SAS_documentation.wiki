@@ -8,10 +8,10 @@
 ### **metadata**(dict)
 | key | value | description |
 | :--- | :--- | :---|
-| 'instance_name' (str) | str | A name of instance to output the data |
-| 'sensor_name' (str) | str | A name of sensor corresponding to the data |
-| 'structural_model_names' (str) | [structural_model_data_connections (list)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python#structural_model_data_connectionslist) | A list of structural models corresponding to the data |
-| 'coord_sys' (str) | str | A coordinate system of the data |
+| 'instance_name' | str | A name of instance to output the data |
+| 'sensor_name' | str | A name of sensor corresponding to the data |
+| 'structural_model_names' | [structural_model_data_connections (list)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python#structural_model_data_connectionslist) | A list of structural models corresponding to the data |
+| 'coord_sys' | str | A coordinate system of the data |
 
 
 ### **structural_model_data_connections**(list)
