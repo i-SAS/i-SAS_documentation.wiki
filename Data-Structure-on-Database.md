@@ -234,7 +234,7 @@ database | table | `010`
 *Example*
 
 data_name | instance_name | sensor_name | coord_sys
--- | -- | -- | -- | -- | --
+-- | -- | -- | --
 rosette_strain_x | tank_test | rosette | local
 rosette_strain_y | tank_test | rosette | local
 rosette_strain_xy | tank_test | rosette | local
