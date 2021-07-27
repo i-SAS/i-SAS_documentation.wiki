@@ -233,14 +233,14 @@ database | table | `010`
 
 *Example*
 
-data_name | instance_name | sensor_name
--- | -- | -- | -- | --
-rosette_strain_x | tank_test | rosette
-rosette_strain_y | tank_test | rosette
-rosette_strain_xy | tank_test | rosette
-acceleration_x | tank_test | accelerometer
-acceleration_y | tank_test | accelerometer
-acceleration_z | tank_test | accelerometer
+data_name | instance_name | sensor_name | coord_sys
+-- | -- | -- | -- | -- | --
+rosette_strain_x | tank_test | rosette | local
+rosette_strain_y | tank_test | rosette | local
+rosette_strain_xy | tank_test | rosette | local
+acceleration_x | tank_test | accelerometer | global
+acceleration_y | tank_test | accelerometer | global
+acceleration_z | tank_test | accelerometer | global
 
 
 ### 011 (structural_model_connections)
@@ -251,14 +251,14 @@ database | table | `011`
 
 *Example*
 
-data_name | structural_model_name | coord_sys 
--- | -- | --
-rosette_strain_x | model_ship | local
-rosette_strain_y | model_ship | local
-rosette_strain_xy | model_ship | local
-acceleration_x | model_ship | global
-acceleration_y | model_ship | global
-acceleration_z | model_ship | global
+data_name | structural_model_name 
+-- | --
+rosette_strain_x | model_ship
+rosette_strain_y | model_ship
+rosette_strain_xy | model_ship
+acceleration_x | model_ship
+acceleration_y | model_ship
+acceleration_z | model_ship
 
 
 ### 012_{data_name}_{structural_model_name} (structural_model_connection)
