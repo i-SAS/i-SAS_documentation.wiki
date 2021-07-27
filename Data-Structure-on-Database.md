@@ -66,6 +66,8 @@ root/
 ├ datadrive/  # on drive
 │ ├ data/  # corresponding with static database
 │ │ ├ 010.csv (output_metadata)
+│ │ ├ 011.csv (structural_model_connections)
+│ │ ├ 012_{data_name}_{structural_model_name}.csv (structural_model_connection)
 │ │ ├ ...
 │ │ ├ 020.csv (instances)
 │ │ ├ 021.csv (instance_data_connections)
@@ -75,7 +77,6 @@ root/
 │ │ ├ ...
 │ │ ├ 040.csv (structural_models)
 │ │ ├ 041_{structural_model_name}.csv
-│ │ ├ 042_{data_name}_{structural_model_name}.csv (structural_model_connection)
 │ │ └ ...
 │ └ time_series/  # corresponding with dynamic database
 │   ├ {data_name}
@@ -97,21 +98,23 @@ i-SAS Data belong to either of the classifications below.
 - **config**
 configuration file groups about i-SAS which are managed on github
 - **010 (output_metadata)**
-Information about each measurement and calculated values(data_name)
+Information about each measurement and calculated data
+- **011 (structural_model_connections)**
+Information about connections between output data and structural models
+- **012 (structural_model_connection)**
+Information about values of output data corresponds to a point in each structural model
+- **020 (instances)**
+Information about instance and class names which are used on measurement and analysis
+- **021 (instance_input_data_connections)**
+Information about connections between instance names and input data
 - **030 (sensors)**
 Information about each sensor
 - **031 (sensor_{sensor_name})**
 Locations about each sensor
-- **020 (instances)**
-Information about instance and class names which are used on analysis
-- **021 (instance_data_connections)**
-Information about connections between instance names and data names
 - **040 (structural_models)**
 Information about each structural model and model_type
 - **041 (structural_model)**
 Information about each structural model (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
-- **042 (structural_model_connection)**
-Information about values corresponds to a point in each structural model
 
 ### Dynamic data
 - **{data_name}**
@@ -230,14 +233,53 @@ database | table | `010`
 
 *Example*
 
-data_name | instance_name | sensor_name | structural_model_name | coord_sys 
+data_name | instance_name | sensor_name
 -- | -- | -- | -- | --
-rosette_strain_x | tank_test | rosette | model_ship | local
-rosette_strain_y | tank_test | rosette | model_ship | local
-rosette_strain_xy | tank_test | rosette | model_ship | local
-acceleration_x | tank_test | accelerometer | model_ship | global
-acceleration_y | tank_test | accelerometer | model_ship | global
-acceleration_z | tank_test | accelerometer | model_ship | global
+rosette_strain_x | tank_test | rosette
+rosette_strain_y | tank_test | rosette
+rosette_strain_xy | tank_test | rosette
+acceleration_x | tank_test | accelerometer
+acceleration_y | tank_test | accelerometer
+acceleration_z | tank_test | accelerometer
+
+
+### 011 (structural_model_connections)
+Form | Format | Path
+-- | -- | --
+text file | csv | `/root/datadrive/{project_name}/data/011.csv`
+database | table | `011`
+
+*Example*
+
+data_name | structural_model_name | coord_sys 
+-- | -- | --
+rosette_strain_x | model_ship | local
+rosette_strain_y | model_ship | local
+rosette_strain_xy | model_ship | local
+acceleration_x | model_ship | global
+acceleration_y | model_ship | global
+acceleration_z | model_ship | global
+
+
+### 012_{data_name}_{structural_model_name} (structural_model_connection)
+Form | Format | Path
+-- | -- | --
+textfile | csv | `/root/datadrive/{project_name}/data/012_{data_name}_{structural_model_name}.csv`
+database | table | `012_{data_name}_{structural_model_name}`
+
+*Example*
+
+data_id | model_point_id (e.g. fe_elem_id) | r1 | r2 | r3
+-- | -- | -- | -- | --
+1 | 10 | 0 | 0 | 1
+2 | 10 | 0 | 0 | -1
+3 | 11 | 0 | 0 | 1
+
+<font color='red'>
+
+※ r1, r2, r3 : if model_point_id is fe_elem_id(if False then this columns are not exist)
+
+</font>
 
 
 ### 020 (instances)
@@ -409,27 +451,6 @@ graph_node_id | x | y | z | ...
 graph_edge_id | connection1 | connection2 | ...
 -- | -- | -- | -- 
 1 | 1 | 2 | ...
-
-
-### 042_{data_name}_{structural_model_name} (structural_model_connection)
-Form | Format | Path
--- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/042_{data_name}_{structural_model_name}.csv`
-database | table | `042_{data_name}_{structural_model_name}`
-
-*Example*
-
-data_id | model_point_id (e.g. fe_elem_id) | r1 | r2 | r3
--- | -- | -- | -- | --
-1 | 10 | 0 | 0 | 1
-2 | 10 | 0 | 0 | -1
-3 | 11 | 0 | 0 | 1
-
-<font color='red'>
-
-※ r1, r2, r3 : if model_point_id is fe_elem_id(if False then this columns are not exist)
-
-</font>
 
 
 ### {data_name}
