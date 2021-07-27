@@ -10,7 +10,7 @@
 | :--- | :--- | :---|
 | 'instance_name' (str) | str | A name of instance to output the data |
 | 'sensor_name' (str) | str | A name of sensor corresponding to the data |
-| 'structural_models' (str) | [structural_model_data_connections](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python#structural_model_data_connectionslist) | A list of structural models corresponding to the data |
+| 'structural_model_names' (str) | [structural_model_data_connections](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python#structural_model_data_connectionslist) | A list of structural models corresponding to the data |
 | 'coord_sys' (str) | str | A coordinate system of the data |
 
 
@@ -50,7 +50,7 @@ data id | fe_node_id | r1 | r2 | r3 |
 | key | value | description |
 | :--- | :--- | :---|
 | 'model_name' | str | model name |
-| 'input_data_connections' | [instance_data_connection(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#instance_data_connectionslist) | list of connection of instance name and data name |
+| 'input_data_names' | [instance_data_connection(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#instance_data_connectionslist) | list of connection of instance name and data name |
 
 
 ### **instance_input_data_connections**(list)
