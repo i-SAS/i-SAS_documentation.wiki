@@ -1,7 +1,7 @@
 ### **output_metadata**(dict)
 | key | value | description |
 | :--- | :--- | :---|
-| data name (str) | [metadata]() | meatadata |
+| data name (str) | [metadata](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python#metadatadict) | meatadata |
 |...|...|...|
 
 
