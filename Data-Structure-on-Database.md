@@ -70,7 +70,7 @@ root/
 │ │ ├ 012_{data_name}_{structural_model_name}.csv (structural_model_connection)
 │ │ ├ ...
 │ │ ├ 020.csv (instances)
-│ │ ├ 021.csv (instance_data_connections)
+│ │ ├ 021.csv (instance_input_data_connections)
 │ │ ├ ...
 │ │ ├ 030.csv (sensors)
 │ │ ├ 031.csv (sensor_{sensor_name})
@@ -297,7 +297,7 @@ tank_test | point_sensor
 tank_test | ifem_matlab
 
 
-### 021 (instance_data_connections)
+### 021 (instance_input_data_connections)
 Form | Format | Path
 -- | -- | --
 textfile | csv | `/root/datadrive/{project_name}/data/021.csv`
