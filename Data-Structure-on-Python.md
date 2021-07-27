@@ -10,22 +10,15 @@
 | :--- | :--- | :---|
 | 'instance_name' (str) | str | A name of instance to output the data |
 | 'sensor_name' (str) | str | A name of sensor corresponding to the data |
-| 'structural_models' (str) | [structural_model_data_connections]() | A list of structural models corresponding to the data |
+| 'structural_models' (str) | [structural_model_data_connections](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python#structural_model_data_connectionslist) | A list of structural models corresponding to the data |
 | 'coord_sys' (str) | str | A coordinate system of the data |
 
 
 ### **structural_model_data_connections**(list)
 | index | value | description |
 | :--- | :--- | :---|
-| 0 | structural model name (str) | A connection of structural model and data |
+| 0 | structural model name (str) | A name of structural model corresponding to the data |
 |...|...|...|
-
-_example_
-| data_name| instance name | sensor name | structural model name | coord sys |
-| :--- | :--- | :--- | :--- | :--- |
-| rosette_strain_x | sensor_simulator | rosette | beam | local |
-| rosette_strain_y | sensor_simulator | rosette | beam | local |
-| rosette_strain_xy | sensor_simulator | rosette | beam | local |
 
 
 ### **structural_model_connections**(dict)
