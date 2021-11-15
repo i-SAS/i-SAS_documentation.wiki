@@ -40,6 +40,8 @@
 - [i-SAS_project-DigitalTwin-template](https://github.com/i-SAS/i-SAS_project-DigitalTwin-template) [template]
 - [i-SAS_project-DigitalTwinDemo](https://github.com/i-SAS/i-SAS_project-DigitalTwinDemo)
 - [i-SAS_project-TestBench](https://github.com/i-SAS/i-SAS_project-TestBench)
+- [i-SAS_project-WG-C](https://github.com/i-SAS/i-SAS_project-WG-C)
+- [i-SAS_project-TankTest](https://github.com/i-SAS/i-SAS_project-TankTest)
 
 ## Management
 - [i-SAS_documentation](https://github.com/i-SAS/i-SAS_documentation)
