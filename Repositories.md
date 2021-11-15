@@ -10,6 +10,7 @@
 - [i-SAS_PointSensor](https://github.com/i-SAS/i-SAS_PointSensor)
 #### SensorController
 - [i-SAS_NMRISensorController](https://github.com/i-SAS/i-SAS_NMRISensorController)
+- [i-SAS_DataLogger](https://github.com/i-SAS/i-SAS_DataLogger)
 #### StructuralModeler
 - [i-SAS_StructuralModeler-template](https://github.com/i-SAS/i-SAS_StructuralModeler-template) [template]
 - [i-SAS_FiniteElementModeler](https://github.com/i-SAS/i-SAS_FiniteElementModeler)
@@ -24,7 +25,6 @@
 #### Visualizer
 - [i-SAS_Visualizer-template](https://github.com/i-SAS/i-SAS_Visualizer-template) [template]
 - [i-SAS_BasicVisualizer](https://github.com/i-SAS/i-SAS_BasicVisualizer)
-- [i-SAS_ShipVisualizer](https://github.com/i-SAS/i-SAS_ShipVisualizer)
 #### GUIController
 - [i-SAS_GUIController-template](https://github.com/i-SAS/i-SAS_GUIController-template) [template]
 - [i-SAS_BasicGUIController](https://github.com/i-SAS/i-SAS_BasicGUIController)
@@ -39,6 +39,7 @@
 ### DigitalTwin
 - [i-SAS_project-DigitalTwin-template](https://github.com/i-SAS/i-SAS_project-DigitalTwin-template) [template]
 - [i-SAS_project-DigitalTwinDemo](https://github.com/i-SAS/i-SAS_project-DigitalTwinDemo)
+- [i-SAS_project-TestBench](https://github.com/i-SAS/i-SAS_project-TestBench)
 
 ## Management
 - [i-SAS_documentation](https://github.com/i-SAS/i-SAS_documentation)
