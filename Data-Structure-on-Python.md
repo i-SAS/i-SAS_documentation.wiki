@@ -22,7 +22,7 @@ There are four static data in i-SAS.
 | key | value type | description |
 | :--- | :--- | :---|
 | 'metadata' | dict | Metadata of the time series data. |
-| 'connections' | dict | Connection data between the time series data and structural models. |
+| 'connections' | dict (optional) | Connection data between the time series data and structural models. |
 
 ### time_series_metadata[data_name]['metadata'] (dict)
 
@@ -75,107 +75,157 @@ Example.
 
 ## 3. sensors
 
+### sensors (dict)
+
 | key | value type | description |
 | :--- | :--- | :---|
-|  sensor_name (str) | dict | Entities and metadata of the sensor.  |
+|  sensor name (str) | dict | Entities and metadata of the sensor.  |
 |...|...|...|
 
-## 4. structural_models
+### sensors[sensor_name] (dict)
 
-# Dynamic data (time series data)
-
-Dynamic data is a data which is updated in call process.
-
-
-### **sensor**(dict)
-| key | value | description |
+| key | value type | description |
 | :--- | :--- | :---|
-| 'locational' |  bool  | whether sensor has locational information or not |
-|'directional'| bool | whether sensor has directional information or not |
-|'sensor'| [sensor_{sensor_name}(pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#sensor_sensor_namepandasdataframe) | information of each sensor point |
+| 'metadata' | dict | Metadata of the sensor.  |
+| 'sensor' | pandas.DataFrame | An entity of the sensor.  |
+| 'connections' | dict (optional) | Connection data between the sensor and structural models. |
 
+### sensors[sensor_name]['metadata'] (dict)
 
-### **sensor_{sensor_name}**(pandas.DataFrame)
-_example(direction_x-z is optional)_
-| data_id| x | y | z | direction_x | direction_y | direction_z |
+| key | value type | description |
+| :--- | :--- | :---|
+| 'locational' | bool | A flag if the sensor is locational.  |
+| 'directional' | bool | A flag if the sensor is directional.  |
+
+### sensors[sensor_name]['sensor'] (pandas.DataFrame)
+
+Example (direction_x-z is optional).
+
+| data_id | x | y | z | direction_x | direction_y | direction_z |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | 2 | 1 | 0 | 0 | 1 | 1 | 0 |
 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
 |...|...|...|...|...|...|...|
 
----
+### sensors[sensor_name]['connections'] (dict)
 
-### **structural_models**(dict)
-| key | value | description |
+| key | value type | description |
 | :--- | :--- | :---|
-|  structural model name (str) |  [structural model (dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#structural-modeldict)  |  information about structural models |
+| structural model name (str) | pandas.DataFrame | Connection data between the sensor and the structural model. |
 |...|...|...|
 
+### sensors[sensor_name]['connections'][structural_model_name] (pandas.DataFrame)
 
-### **structural model**(dict)
-| key | value | description |
+Example.
+
+| data_id | fe_elem_id | r1 | r2 | r3 |
+| -- | -- | -- | -- | --
+| 1 | 1641 | 0.0 | 0.0 | -1.0 | 
+| 2 | 1721 | 0.0 | 0.0 | -1.0 |
+| 3 | 1801 | 0.0 | 0.0 | 1.0 |
+| 4 | 1881 | 0.0 | 0.0 | 1.0 |
+|...|...|...|...|...|
+
+## 4. structural_models
+
+### structural_models (dict)
+| key | value type | description |
 | :--- | :--- | :---|
-| 'model_type'| str | model type of structural model |
-| 'fe_node' | [fe_node (pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#fe_nodepandasdataframe) | node information of structural model |
-| 'fe_elem' | [fe_elem (pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#fe_elempandasdataframe) | element information of structural model |
-| 'fe_connection' | [fe_connection (pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#fe_connectionpandasdataframe) | node connection information of structural model |
-| 'fe_constraint' | [fe_constraint (pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#fe_constraintpandasdataframe) | constraint information of structural model |
+| structural model name (str) | dict | Entities and metadata of the structural model. |
+|...|...|...|
+
+### structural_models[structural_model_name] (dict)
+
+| key | value type | description |
+| :--- | :--- | :---|
+| 'metadata' | str | Metadata of the structural model. |
+| 'fe_node' | pandas.DataFrame (optional) |
+| 'fe_elem' | pandas.DataFrame (optional) | element information of structural model |
+| 'fe_connection' | pandas.DataFrame (optional) | node connection information of structural model |
+| 'fe_constraint' | pandas.DataFrame (optional) | constraint information of structural model |
+
+### structural_models[structural_model_name]['metadata'] (dict)
+
+| key | value type | description |
+| :--- | :--- | :---|
+| 'model_type' | str | A type of the structural model. |
 
 
-### **fe_node**(pandas.DataFrame)
-_example_
-fe_node_id | x | y | z | ...
--- | -- | -- | -- | --
-1 | 0 | 0 | 0 | ...
-2 | 1 | 0 | 0 | ...
-3 | 0 | 1 | 0 | ...
-4 | 1 | 1 | 0 | ...
-...|...|...|...|...
-### **fe_elem**(pandas.DataFrame)
-_example_
-fe_elem_id | elem_type | node_num | r3 | youngs_modulus | poissons_ratio | density | yield_stress | ...
--- | -- | -- | -- | -- | -- | -- | -- | -- |
-1 | iQS4 | 4 | 0 | 206000 | 0.3 | 7.85e-9 | 315 |...
-...|...|...|...|...|...|...|...|...
+### structural_models[structural_model_name]['fe_node'] (pandas.DataFrame)
+
+Example.
+
+| fe_node_id | x | y | z | ... |
+| -- | -- | -- | -- | -- |
+| 1 | 0 | 0 | 0 | ... |
+| 2 | 1 | 0 | 0 | ... |
+| 3 | 0 | 1 | 0 | ... |
+| 4 | 1 | 1 | 0 | ... |
+|...|...|...|...|...|
 
 
-### **fe_connection**(pandas.DataFrame)
-_example_
-fe_connection_id | fe_node_id | fe_elem_id | thickness
--- | -- | -- | --
-1 | 1 | 1 | 0.1
-2 | 2 | 1 | 0.1
-3 | 3 | 1 | 0.1
-4 | 4 | 1 | 0.1
-...|...|...|...
+### structural_models[structural_model_name]['fe_elem'] (pandas.DataFrame)
+
+Example.
+
+| fe_elem_id | elem_type | node_num | r3 | youngs_modulus | poissons_ratio | density | yield_stress | ... |
+| -- | -- | -- | -- | -- | -- | -- | -- | -- |
+| 1 | iQS4 | 4 | 0 | 206000 | 0.3 | 7.85e-9 | 315 | ... |
+|...|...|...|...|...|...|...|...|...|
+
+### structural_models[structural_model_name]['fe_connection'] (pandas.DataFrame)
+
+Example.
+
+| fe_connection_id | fe_node_id | fe_elem_id | thickness |
+| -- | -- | -- | -- |
+| 1 | 1 | 1 | 0.1 |
+| 2 | 2 | 1 | 0.1 |
+| 3 | 3 | 1 | 0.1 |
+| 4 | 4 | 1 | 0.1 |
+|...|...|...|...|
 
 
-### **fe_constraint**(pandas.DataFrame)
-_example_
-fe_constraint_id | fe_node_id | coord_sys | component | constraint 
--- | -- | -- | -- | -- 
-1 | 1 | global | x | 0
-2 | 1 | global | y | 0
-3 | 1 | global | z | 0
-4 | 1 | global | rotation_x | 0
-5 | 1 | global | rotation_y | 0
-6 | 1 | global | rotation_z | 0
-7 | 2 | global | x | 0
-8 | 2 | global | y | 0
-9 | 2 | global | z | 0
-10 | 2 | global | rotation_x | 0
-11 | 2 | global | rotation_y | 0
-12 | 2 | global | rotation_z | 0
-...|...|...|...|...
----
+### structural_models[structural_model_name]['fe_constraint'] (pandas.DataFrame)
 
+Example.
 
-### **time_series**(pandas.DataFrame)
-_example(columns is data_id)_
-| time(UNIX time) | 1 | 2 | 3 | 4 | 5 | ...
-| :--- | :--- |:--- | :--- |:--- |:--- | ---
-| . | 1 | 1 | 1 | 1 | 1 | ...
-| . | 2 | 0 | 0 | 0 | 0 | ...
-| . | 0 | 0 | 0 | 0 | 0 | ...
-|...|...|...|...|...|...|...
+| fe_constraint_id | fe_node_id | coord_sys | component | constraint |
+| -- | -- | -- | -- | -- |
+| 1 | 1 | global | x | 0 |
+| 2 | 1 | global | y | 0 |
+| 3 | 1 | global | z | 0 |
+| 4 | 1 | global | rotation_x | 0 |
+| 5 | 1 | global | rotation_y | 0 |
+| 6 | 1 | global | rotation_z | 0 |
+| 7 | 2 | global | x | 0 |
+| 8 | 2 | global | y | 0 |
+| 9 | 2 | global | z | 0 |
+| 10 | 2 | global | rotation_x | 0 |
+| 11 | 2 | global | rotation_y | 0 |
+| 12 | 2 | global | rotation_z | 0 |
+|...|...|...|...|...|
+
+# Dynamic data (time series data)
+
+Dynamic data is a data which is updated in call process.
+
+## time_series
+
+### data (dict)
+
+| key | value type | description |
+| :--- | :--- | :---|
+| 'data_name' | pandas.DataFrame | Time series data. |
+
+### data[data_name] (pandas.DataFrame)
+
+Example (columns is data_id).
+
+| time(UNIX time) | 1 | 2 | 3 | 4 | 5 | ... |
+| :--- | :--- |:--- | :--- |:--- |:--- | --- |
+| . | 1 | 1 | 1 | 1 | 1 | ... |
+| . | 2 | 0 | 0 | 0 | 0 | ... |
+| . | 0 | 0 | 0 | 0 | 0 | ... |
+|...|...|...|...|...|...|...|
