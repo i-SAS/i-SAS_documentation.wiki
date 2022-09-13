@@ -217,7 +217,7 @@ Dynamic data is a data which is updated in call process.
 
 | key | value type | description |
 | :--- | :--- | :---|
-| 'data_name' | pandas.DataFrame | Time series data. |
+| data_name　(str) | pandas.DataFrame | Time series data. |
 
 ### data[data_name] (pandas.DataFrame)
 
