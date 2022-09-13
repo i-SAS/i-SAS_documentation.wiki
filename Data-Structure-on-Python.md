@@ -1,71 +1,90 @@
-### **output_metadata**(dict)
-| key | value | description |
+# Static data
+
+Static data is a data which is set at once before running call process.
+
+There are four static data in i-SAS.
+1. **time_series_metadata**: Metadata according to time series data.
+2. **instance_metadata**: Metadata according to model instance.
+3. **sensors**: Entities and metadata about sensors. 
+4. **structural_models**: Entities and metadata about structural models. 
+
+## 1. time_series_metadata
+
+### time_series_metadata (dict)
+
+| key | value type | description |
 | :--- | :--- | :---|
-| data name (str) | [metadata (dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python#metadatadict) | meatadata |
+| data name (str) | dict | Meatadata of the time series data. |
 |...|...|...|
 
+### time_series_metadata[data_name] (dict)
 
-### **metadata**(dict)
-| key | value | description |
+| key | value type | description |
 | :--- | :--- | :---|
-| 'instance_name' | str | A name of instance to output the data |
-| 'sensor_name' | str | A name of sensor corresponding to the data |
-| 'structural_model_names' | [structural_model_data_connections (list)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python#structural_model_data_connectionslist) | A list of structural models corresponding to the data |
-| 'coord_sys' | str | A coordinate system of the data |
+| 'metadata' | dict | Metadata of the time series data. |
+| 'connections' | dict | Connection data between the time series data and structural models. |
 
+### time_series_metadata[data_name]['metadata'] (dict)
 
-### **structural_model_data_connections**(list)
-| index | value | description |
+| key | value type | description |
 | :--- | :--- | :---|
-| 0 | structural model name (str) | A name of structural model corresponding to the data |
+| 'sensor_name' | str (optional) | A name of the sensor by which the time series data was measured. |
+| 'coord_sys' | str | A name of coordinate system in which the time series data was defined. |
+| 'structural_model_names' | List[str] (optional) | A list of the names of the structural models in which the time series data was calculated. | 
+| 'model_component_types' | List[str] (optional) | A list of the component types of the strctural model accroding to the time series data. The order is accrding to 'structural_model_names'. |
+| 'r1s' | List[float] (optional) | A list of the r1 parameter of the structural model according to the time series data. The order is accrding to 'structural_model_names'. |
+| 'r2s' | List[float] (optional) | A list of the r2 parameter of the structural model according to the time series data. The order is accrding to 'structural_model_names'. |
+| 'r3s' | List[float] (optional) | A list of the r3 parameter of the structural model according to the time series data. The order is accrding to 'structural_model_names'. |
+
+### time_series_metadata[data_name]['connections'] (dict)
+
+| key | value type | description |
+| :--- | :--- | :---|
+| structural model name (str) | pandas.DataFrame | Connection data between the time series data and the structural model. |
 |...|...|...|
 
+### time_series_metadata[data_name]['connections'][structural_model_name] (pandas.DataFrame)
 
-### **structural_model_connections**(dict)
-| key | value | description |
+Example.
+
+| data id | fe_elem_id | r1 | r2 | r3 |
+| -- | -- | -- | -- | --
+| 1 | 1641 | 0.0 | 0.0 | -1.0 | 
+| 2 | 1721 | 0.0 | 0.0 | -1.0 |
+| 3 | 1801 | 0.0 | 0.0 | 1.0 |
+| 4 | 1881 | 0.0 | 0.0 | 1.0 |
+|...|...|...|...|...|
+
+
+## 2. instance_metadata
+
+### instance_metadata (dict)
+
+| key | value type | description |
 | :--- | :--- | :---|
-|  (data name, structural model name) (tuple) |  [structural_model_connection (pandas.DataFrame)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python#structural_model_connection_data_name_structural_model_namepandasdataframe)  |  information about connection of structural models with each elements |
+|  instance name (str) | dict | Metadata |
 |...|...|...|
 
-### **structural_model_connection_{data_name}_{structural_model_name}**(pandas.DataFrame)
-_example_
-data id | fe_node_id | r1 | r2 | r3 |
--- | -- | -- | -- | --
-1 | 1641 | 0.0 | 0.0 | -1.0 | 
-2 | 1721 | 0.0 | 0.0 | -1.0 |
-3 | 1801 | 0.0 | 0.0 | 1.0 |
-4 | 1881 | 0.0 | 0.0 | 1.0 |
-...|...|...|...|...|
----
+### instance_metadata[instance_name] (dict)
 
-
-### **instances**(dict)
-| key | value | description |
+| key | value type | description |
 | :--- | :--- | :---|
-|  instance_name (str) |  [instance (dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#instancedict)  |  information about instances|
+| 'model_name' | str | A name of the model from which the instance was constructed. |
+| 'input_data_names' | List[str] | A list of time series data names which is one of the inputs to the instance |
+| 'output_data_names' | List[str] | A list of time series data names which is one of the outputs from the instance |
+
+## 3. sensors
+
+| key | value type | description |
+| :--- | :--- | :---|
+|  sensor_name (str) | dict | Entities and metadata of the sensor.  |
 |...|...|...|
 
+## 4. structural_models
 
-### **instance**(dict)
-| key | value | description |
-| :--- | :--- | :---|
-| 'model_name' | str | model name |
-| 'input_data_names' | [instance_input_data_connections (list)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python#instance_input_data_connectionslist) | list of connection of instance name and data name |
+# Dynamic data (time series data)
 
-
-### **instance_input_data_connections**(list)
-| index | value | description |
-| :--- | :--- | :---|
-| 0 | data name (str) | connection of instance name and data name |
-|...|...|...|
-
-
----
-### **sensors**(dict)
-| key | value | description |
-| :--- | :--- | :---|
-|  sensor_name (str, list[str]) |  [sensor (dict)](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-on-Python#sensordict) |  information about sensors |
-|...|...|...|
+Dynamic data is a data which is updated in call process.
 
 
 ### **sensor**(dict)
