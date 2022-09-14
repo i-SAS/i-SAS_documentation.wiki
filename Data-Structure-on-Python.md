@@ -140,10 +140,10 @@ Example.
 | key | value type | description |
 | :--- | :--- | :---|
 | 'metadata' | str | Metadata of the structural model. |
-| 'fe_node' | pandas.DataFrame (optional) |
-| 'fe_elem' | pandas.DataFrame (optional) | element information of structural model |
-| 'fe_connection' | pandas.DataFrame (optional) | node connection information of structural model |
-| 'fe_constraint' | pandas.DataFrame (optional) | constraint information of structural model |
+| 'fe_node' | pandas.DataFrame (optional) | Node data of the finite element model.
+| 'fe_elem' | pandas.DataFrame (optional) | Element data of the finite element model |
+| 'fe_connection' | pandas.DataFrame (optional) | Connection data between nodes and elements of the finite element model |
+| 'fe_constraint' | pandas.DataFrame (optional) | Constraint data of the finite element model |
 
 ### structural_models[structural_model_name]['metadata'] (dict)
 
