@@ -168,17 +168,20 @@ database | table | `011`
 
 *Example*
 
-data_name | structural_model_name 
--- | --
-rosette_strain_x | model_ship
-rosette_strain_y | model_ship
-rosette_strain_xy | model_ship
-acceleration_x | model_ship
-acceleration_y | model_ship
-acceleration_z | model_ship
+data_name | structural_model_name | model_component_type | r1 | r2 | r3 
+-- | -- | -- | -- | -- | --
+rosette_strain_x | model_ship | fe_elem | 0 | 0 | 1
+rosette_strain_y | model_ship | fe_elem | 0 | 0 | 1
+rosette_strain_xy | model_ship | fe_elem | 0 | 0 | 1
+acceleration_x | model_ship | fe_node | | |
+acceleration_y | model_ship | fe_node | | |
+acceleration_z | model_ship | fe_node | | |
 
+- r1, r2, and r3 are optional.
 
-### 012_{data_name}_{structural_model_name} (structural_model_connection)
+### [012] time_series_structural_model_connection
+Connection data between the time series data and the structural model.
+
 Form | Format | Path
 -- | -- | --
 textfile | csv | `/root/datadrive/{project_name}/data/012_{data_name}_{structural_model_name}.csv`
@@ -186,18 +189,13 @@ database | table | `012_{data_name}_{structural_model_name}`
 
 *Example*
 
-data_id | model_point_id (e.g. fe_elem_id) | r1 | r2 | r3
+data_id | fe_elem_id | r1 | r2 | r3
 -- | -- | -- | -- | --
 1 | 10 | 0 | 0 | 1
 2 | 10 | 0 | 0 | -1
 3 | 11 | 0 | 0 | 1
 
-<font color='red'>
-
-※ r1, r2, r3 : if model_point_id is fe_elem_id(if False then this columns are not exist)
-
-</font>
-
+- r1, r2, and r3 are optional.
 
 ### 020 (instances)
 Form | Format | Path
