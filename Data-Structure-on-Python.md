@@ -4,7 +4,7 @@ Static data is a data which is set at once before running call process.
 
 There are four static data in i-SAS.
 1. **time_series_metadata**: Metadata according to time series data.
-2. **instance_metadata**: Metadata according to model instance.
+2. **instance_metadata**: Metadata according to model instances.
 3. **sensors**: Entities and metadata about sensors. 
 4. **structural_models**: Entities and metadata about structural models. 
 
@@ -12,66 +12,66 @@ There are four static data in i-SAS.
 
 ### time_series_metadata (dict)
 
-| key | value type | description |
-| :--- | :--- | :---|
-| data name (str) | dict | Meatadata of the time series data. |
-|...|...|...|
+key | value type | description
+:-- | :-- | :--
+data name (str) | dict | Meatadata of the time series data.
+... | ... | ...
 
 ### time_series_metadata[data_name] (dict)
 
-| key | value type | description |
-| :--- | :--- | :---|
-| 'metadata' | dict | Metadata of the time series data. |
-| 'connections' | dict (optional) | Connection data between the time series data and structural models. |
+key | value type | description
+:-- | :-- | :--
+'metadata' | dict | Metadata of the time series data.
+'connections' | dict (optional) | Connection data between the time series data and structural models.
 
 ### time_series_metadata[data_name]['metadata'] (dict)
 
-| key | value type | description |
-| :--- | :--- | :---|
-| 'sensor_name' | str (optional) | A name of the sensor by which the time series data was measured. |
-| 'coord_sys' | str | A name of coordinate system in which the time series data was defined. |
-| 'structural_model_names' | List[str] (optional) | A list of the names of the structural models in which the time series data was calculated. | 
-| 'model_component_types' | List[str] (optional) | A list of the component types of the strctural model accroding to the time series data. The order is accrding to 'structural_model_names'. |
-| 'r1s' | List[float] (optional) | A list of the r1 parameter of the structural model according to the time series data. The order is accrding to 'structural_model_names'. |
-| 'r2s' | List[float] (optional) | A list of the r2 parameter of the structural model according to the time series data. The order is accrding to 'structural_model_names'. |
-| 'r3s' | List[float] (optional) | A list of the r3 parameter of the structural model according to the time series data. The order is accrding to 'structural_model_names'. |
+key | value type | description
+:-- | :-- | :--
+'sensor_name' | str (optional) | A name of the sensor by which the time series data was measured.
+'coord_sys' | str | A name of coordinate system in which the time series data was defined.
+'structural_model_names' | List[str] (optional) | A list of the names of the structural models in which the time series data was calculated. 
+'model_component_types' | List[str] (optional) | A list of the component types of the strctural model accroding to the time series data. The order is accrding to 'structural_model_names'.
+'r1s' | List[float] (optional) | A list of the r1 parameter of the structural model according to the time series data. The order is accrding to 'structural_model_names'.
+'r2s' | List[float] (optional) | A list of the r2 parameter of the structural model according to the time series data. The order is accrding to 'structural_model_names'.
+'r3s' | List[float] (optional) | A list of the r3 parameter of the structural model according to the time series data. The order is accrding to 'structural_model_names'.
 
 ### time_series_metadata[data_name]['connections'] (dict)
 
-| key | value type | description |
-| :--- | :--- | :---|
-| structural model name (str) | pandas.DataFrame | Connection data between the time series data and the structural model. |
-|...|...|...|
+key | value type | description
+:-- | :-- | :--
+structural model name (str) | pandas.DataFrame | Connection data between the time series data and the structural model.
+... | ... | ...
 
 ### time_series_metadata[data_name]['connections'][structural_model_name] (pandas.DataFrame)
 
 Example.
 
-| data id | fe_elem_id | r1 | r2 | r3 |
-| -- | -- | -- | -- | --
-| 1 | 1641 | 0.0 | 0.0 | -1.0 | 
-| 2 | 1721 | 0.0 | 0.0 | -1.0 |
-| 3 | 1801 | 0.0 | 0.0 | 1.0 |
-| 4 | 1881 | 0.0 | 0.0 | 1.0 |
-|...|...|...|...|...|
+data id | fe_elem_id | r1 | r2 | r3
+-- | -- | -- | -- | --
+1 | 1641 | 0.0 | 0.0 | -1.0 
+2 | 1721 | 0.0 | 0.0 | -1.0
+3 | 1801 | 0.0 | 0.0 | 1.0
+4 | 1881 | 0.0 | 0.0 | 1.0
+... | ... | ... | ... | ...
 
 
 ## 2. instance_metadata
 
 ### instance_metadata (dict)
 
-| key | value type | description |
-| :--- | :--- | :---|
-|  instance name (str) | dict | Metadata |
-|...|...|...|
+key | value type | description
+:-- | :-- | :--
+instance name (str) | dict | Metadata according to the model instance.
+... | ... | ...
 
 ### instance_metadata[instance_name] (dict)
 
-| key | value type | description |
-| :--- | :--- | :---|
-| 'model_name' | str | A name of the model from which the instance was constructed. |
-| 'input_data_names' | List[str] | A list of time series data names which is one of the inputs to the instance |
-| 'output_data_names' | List[str] | A list of time series data names which is one of the outputs from the instance |
+key | value type | description
+:-- | :-- | :--
+'model_name' | str | A name of the model from which the instance was constructed.
+'input_data_names' | List[str] | A list of time series data names which is one of the inputs to the instance.
+'output_data_names' | List[str] | A list of time series data names which is one of the outputs from the instance.
 
 ## 3. sensors
 
