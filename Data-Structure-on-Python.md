@@ -48,7 +48,7 @@ structural model name (str) | pandas.DataFrame | Connection data between the tim
 Example.
 
 data id | fe_elem_id | r1 | r2 | r3
--- | -- | -- | -- | --
+:-- | :-- | :-- | :-- | :--
 1 | 1641 | 0.0 | 0.0 | -1.0 
 2 | 1721 | 0.0 | 0.0 | -1.0
 3 | 1801 | 0.0 | 0.0 | 1.0
@@ -77,135 +77,136 @@ key | value type | description
 
 ### sensors (dict)
 
-| key | value type | description |
-| :--- | :--- | :---|
-|  sensor name (str) | dict | Entities and metadata of the sensor.  |
-|...|...|...|
+key | value type | description
+:-- | :-- | :--
+sensor name (str) | dict | Entities and metadata of the sensor.
+... | ... | ... |
 
 ### sensors[sensor_name] (dict)
 
-| key | value type | description |
-| :--- | :--- | :---|
-| 'metadata' | dict | Metadata of the sensor.  |
-| 'sensor' | pandas.DataFrame | An entity of the sensor.  |
-| 'connections' | dict (optional) | Connection data between the sensor and structural models. |
+key | value type | description
+:-- | :-- | :--
+'metadata' | dict | Metadata of the sensor.
+'sensor' | pandas.DataFrame | An entity of the sensor.
+'connections' | dict (optional) | Connection data between the sensor and structural models.
 
 ### sensors[sensor_name]['metadata'] (dict)
 
-| key | value type | description |
-| :--- | :--- | :---|
-| 'locational' | bool | A flag if the sensor is locational.  |
-| 'directional' | bool | A flag if the sensor is directional.  |
+key | value type | description
+:-- | :-- | :--
+'locational' | bool | A flag if the sensor is locational.
+'directional' | bool | A flag if the sensor is directional.
 
 ### sensors[sensor_name]['sensor'] (pandas.DataFrame)
 
 Example (direction_x-z is optional).
 
-| data_id | x | y | z | direction_x | direction_y | direction_z |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| 2 | 1 | 0 | 0 | 1 | 1 | 0 |
-| 3 | 2 | 0 | 0 | 1 | 0 | 0 |
-|...|...|...|...|...|...|...|
+data_id | x | y | z | direction_x | direction_y | direction_z
+:-- | :-- | :-- | :-- | :-- | :-- | :--
+1 | 0 | 0 | 0 | 1 | 0 | 0
+2 | 1 | 0 | 0 | 1 | 1 | 0
+3 | 2 | 0 | 0 | 1 | 0 | 0
+... | ... | ... | ... | ... | ... | ...
 
 ### sensors[sensor_name]['connections'] (dict)
 
-| key | value type | description |
-| :--- | :--- | :---|
-| structural model name (str) | pandas.DataFrame | Connection data between the sensor and the structural model. |
-|...|...|...|
+key | value type | description
+:-- | :-- | :--
+structural model name (str) | pandas.DataFrame | Connection data between the sensor and the structural model.
+... | ... | ...
 
 ### sensors[sensor_name]['connections'][structural_model_name] (pandas.DataFrame)
 
 Example.
 
-| data_id | fe_elem_id | r1 | r2 | r3 |
-| -- | -- | -- | -- | --
-| 1 | 1641 | 0.0 | 0.0 | -1.0 | 
-| 2 | 1721 | 0.0 | 0.0 | -1.0 |
-| 3 | 1801 | 0.0 | 0.0 | 1.0 |
-| 4 | 1881 | 0.0 | 0.0 | 1.0 |
-|...|...|...|...|...|
+data_id | fe_elem_id | r1 | r2 | r3
+:-- | :-- | :-- | :-- | :--
+1 | 1641 | 0.0 | 0.0 | -1.0
+2 | 1721 | 0.0 | 0.0 | -1.0
+3 | 1801 | 0.0 | 0.0 | 1.0
+4 | 1881 | 0.0 | 0.0 | 1.0
+... | ... | ... | ... | ...
 
 ## 4. structural_models
 
 ### structural_models (dict)
-| key | value type | description |
-| :--- | :--- | :---|
-| structural model name (str) | dict | Entities and metadata of the structural model. |
-|...|...|...|
+
+key | value type | description
+:-- | :-- | :--
+structural model name (str) | dict | Entities and metadata of the structural model.
+... | ... | ...
 
 ### structural_models[structural_model_name] (dict)
 
-| key | value type | description |
-| :--- | :--- | :---|
-| 'metadata' | str | Metadata of the structural model. |
-| 'fe_node' | pandas.DataFrame (optional) | Node data of the finite element model.
-| 'fe_elem' | pandas.DataFrame (optional) | Element data of the finite element model |
-| 'fe_connection' | pandas.DataFrame (optional) | Connection data between nodes and elements of the finite element model |
-| 'fe_constraint' | pandas.DataFrame (optional) | Constraint data of the finite element model |
+key | value type | description
+:-- | :-- | :--
+'metadata' | str | Metadata of the structural model.
+'fe_node' | pandas.DataFrame (optional) | Node data of the finite element model.
+'fe_elem' | pandas.DataFrame (optional) | Element data of the finite element model.
+'fe_connection' | pandas.DataFrame (optional) | Connection data between nodes and elements of the finite element model.
+'fe_constraint' | pandas.DataFrame (optional) | Constraint data of the finite element model.
 
 ### structural_models[structural_model_name]['metadata'] (dict)
 
-| key | value type | description |
-| :--- | :--- | :---|
-| 'model_type' | str | A type of the structural model. |
+key | value type | description
+:-- | :-- | :--
+'model_type' | str | A type of the structural model.
 
 
 ### structural_models[structural_model_name]['fe_node'] (pandas.DataFrame)
 
 Example.
 
-| fe_node_id | x | y | z | ... |
-| -- | -- | -- | -- | -- |
-| 1 | 0 | 0 | 0 | ... |
-| 2 | 1 | 0 | 0 | ... |
-| 3 | 0 | 1 | 0 | ... |
-| 4 | 1 | 1 | 0 | ... |
-|...|...|...|...|...|
+fe_node_id | x | y | z | ...
+:-- | :-- | :-- | :-- | --
+1 | 0 | 0 | 0 | ...
+2 | 1 | 0 | 0 | ...
+3 | 0 | 1 | 0 | ...
+4 | 1 | 1 | 0 | ...
+... | ... | ... | ... | ...
 
 
 ### structural_models[structural_model_name]['fe_elem'] (pandas.DataFrame)
 
 Example.
 
-| fe_elem_id | elem_type | node_num | r3 | youngs_modulus | poissons_ratio | density | yield_stress | ... |
-| -- | -- | -- | -- | -- | -- | -- | -- | -- |
-| 1 | iQS4 | 4 | 0 | 206000 | 0.3 | 7.85e-9 | 315 | ... |
-|...|...|...|...|...|...|...|...|...|
+fe_elem_id | elem_type | node_num | r3 | youngs_modulus | poissons_ratio | density | yield_stress | ...
+:-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | --
+1 | iQS4 | 4 | 0 | 206000 | 0.3 | 7.85e-9 | 315 | ...
+... | ... | ... | ... | ... | ... | ... | ... | ...
 
 ### structural_models[structural_model_name]['fe_connection'] (pandas.DataFrame)
 
 Example.
 
-| fe_connection_id | fe_node_id | fe_elem_id | thickness |
-| -- | -- | -- | -- |
-| 1 | 1 | 1 | 0.1 |
-| 2 | 2 | 1 | 0.1 |
-| 3 | 3 | 1 | 0.1 |
-| 4 | 4 | 1 | 0.1 |
-|...|...|...|...|
+fe_connection_id | fe_node_id | fe_elem_id | thickness
+:-- | :-- | :-- | :--
+1 | 1 | 1 | 0.1
+2 | 2 | 1 | 0.1
+3 | 3 | 1 | 0.1
+4 | 4 | 1 | 0.1
+... | ... | ... | ...
 
 
 ### structural_models[structural_model_name]['fe_constraint'] (pandas.DataFrame)
 
 Example.
 
-| fe_constraint_id | fe_node_id | coord_sys | component | constraint |
-| -- | -- | -- | -- | -- |
-| 1 | 1 | global | x | 0 |
-| 2 | 1 | global | y | 0 |
-| 3 | 1 | global | z | 0 |
-| 4 | 1 | global | rotation_x | 0 |
-| 5 | 1 | global | rotation_y | 0 |
-| 6 | 1 | global | rotation_z | 0 |
-| 7 | 2 | global | x | 0 |
-| 8 | 2 | global | y | 0 |
-| 9 | 2 | global | z | 0 |
-| 10 | 2 | global | rotation_x | 0 |
-| 11 | 2 | global | rotation_y | 0 |
-| 12 | 2 | global | rotation_z | 0 |
-|...|...|...|...|...|
+fe_constraint_id | fe_node_id | coord_sys | component | constraint
+:-- | :-- | :-- | :-- | :--
+1 | 1 | global | x | 0
+2 | 1 | global | y | 0
+3 | 1 | global | z | 0
+4 | 1 | global | rotation_x | 0
+5 | 1 | global | rotation_y | 0
+6 | 1 | global | rotation_z | 0
+7 | 2 | global | x | 0
+8 | 2 | global | y | 0
+9 | 2 | global | z | 0
+10 | 2 | global | rotation_x | 0
+11 | 2 | global | rotation_y | 0
+12 | 2 | global | rotation_z | 0
+... | ... | ... | ... | ...
 
 # Dynamic data (time series data)
 
@@ -215,17 +216,17 @@ Dynamic data is a data which is updated in call process.
 
 ### data (dict)
 
-| key | value type | description |
-| :--- | :--- | :---|
-| data_name　(str) | pandas.DataFrame | Time series data. |
+key | value type | description
+:-- | :-- | :--
+data_name　(str) | pandas.DataFrame | Time series data.
 
 ### data[data_name] (pandas.DataFrame)
 
 Example (columns is data_id).
 
-| time(UNIX time) | 1 | 2 | 3 | 4 | 5 | ... |
-| :--- | :--- |:--- | :--- |:--- |:--- | --- |
-| . | 1 | 1 | 1 | 1 | 1 | ... |
-| . | 2 | 0 | 0 | 0 | 0 | ... |
-| . | 0 | 0 | 0 | 0 | 0 | ... |
-|...|...|...|...|...|...|...|
+time(UNIX time) | 1 | 2 | 3 | 4 | 5 | ...
+:-- | :-- |:-- | :-- |:-- |:-- | --
+. | 1 | 1 | 1 | 1 | 1 | ...
+. | 2 | 0 | 0 | 0 | 0 | ...
+. | 0 | 0 | 0 | 0 | 0 | ...
+... | ... | ... | ... | ... | ... | ...
