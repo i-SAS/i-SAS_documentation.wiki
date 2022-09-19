@@ -47,7 +47,7 @@ Migration from Onboard Database to Online Database is assumed to conducted by wi
 
 ## Data Category
 ### Configs
-- **project_config**: A config data of the project.
+- **project_config**: Configuration data about the whole project.
 
 ### Static data
 - **[010] time_series_metadata**: Metadata according to time series data.
@@ -67,12 +67,12 @@ Migration from Onboard Database to Online Database is assumed to conducted by wi
 - **time_series_data**:  Time series data which is results of i-SAS Sub-packages.
 
 ## File Composition of Project (in the Docker Container)
-Example 
+Example using csv files instead of databases.
 
 ```project
 /root/
  ├─ datadrive/
- │  ├─ data/  # corresponding with static database
+ │  ├─ static_data/  # corresponding with static database
  │  │  ├─ 010.csv  # time_series_metadata
  │  │  ├─ 011.csv  # time_series_structural_models
  │  │  ├─ 012_{data_name}_{structural_model_name}.csv  # time_series_structural_model_connection
@@ -89,7 +89,7 @@ Example
  │  │  ├─ 040.csv  # structural_model_metadata
  │  │  ├─ 041_{structural_model_name}.csv  # structural_model
  │  │  └─ ...
- │  └─ time_series/  # corresponding with dynamic database
+ │  └─dynamic_data/  # corresponding with dynamic database
  │     ├─ {data_name}.csv  # time_series_data
  │     └─ ...
  └─ {project_name}/  # on github
@@ -99,131 +99,71 @@ Example
 ```
 
 # Data Details
-### config
-- form: text file
-- format: yaml
 
-#### project.cfg
-describe configuration about the whole project
-- position: `/root/{project_name}/data/cfg/project.cfg`
+## Config
 
-**existence of config of each project**
+### {project_name}.yml
+Configuration data about the whole project.
 
-file | SA | DA | OP | DT
--- | -- | -- | -- | --
-database | - | - | - | ✔
-sensing_system | ✔ | ✔ | ✔ | ✔
-structural_analysis | ✔ | - | ✔ | ✔
-database_analysis | - | ✔ | ✔ | ✔
-optimization | - | - | ✔ | ✔
-gui | - | - | - | ✔
+Form | Format | Path
+-- | -- | --
+text file | yaml | `/root/workspace/cfg/{project_name}.yml`
+
+*Example*
 
 ```yaml
-version: 0.0.1
+INTERFACE:
+  STREAMING:
+    EXPORT_QUEUE_MAXSIZE:
+  SIMULATE_STREAMING:
+    SLEEP_TIME: 1  # sec
+    LOOP: False  # bool
+    START_TIMESTAMP: 1587772800  # sec
+    END_TIMESTAMP: 1587772812  # sec
+    INTERVAL: 1  # sec
 
-project_name: {project_name}
-
-database:
-    temporal_database:
-        database_num: 2
-        database: 
-            {project_name}_temporal-db_{sa_name1}:
-            {project_name}_temporal-db_{sa_name2}:
-    onboard_databse:
-        database: 
-            {project_name}_onboard-db:
-                table_switch_interval: 600
-                upload_interval: 3600
-    online_database:
-        database: 
-            {project_name}_online-db:
-
-sensing_system:
-    ss_container_num: 5
-    sensor_containers:
-        weather-report:
-            type: nonlocational-nondirectional
-            sampling_rate: 1/3600
-            datavase_to_use:
-                {project_name}_onboard-db
-        marker:
-            type: locational-nondirectional
-            sampling_rate: 10
-            datavase_to_use:
-                {project_name}_temporal-db_{sa_name1}
-                {project_name}_onboard-db
-        rosette:
-            type: locational-nondirectional
-            sampling_rate: 10
-            datavase_to_use:
-                {project_name}_temporal-db_{sa_name1}
-                {project_name}_onboard-db
-        strain-gauges:
-            type: locational-directional
-            sampling_rate: 10
-            datavase_to_use:
-                {project_name}_temporal-db_{sa_name1}
-                {project_name}_onboard-db
-        ofdr:
-            type: locational-directional
-            sampling_rate: 10
-            datavase_to_use:
-                {project_name}_temporal-db_{sa_name2}
-    output: sensing_system_output
-
-structural_analysis:
-    external_structural_model:
-        plate_fe:
-            type: fe
-    sa_container_num: 2
-    sa_containers:
-        {sa_name1}:
-            temporal_database_to_use: {project_name}_temporal-db_{sa_name1}
-        {sa_name2}:
-            temporal_database_to_use: {project_name}_temporal-db_{sa_name2}
-    output: structural_analysis_output
-
-database_analysis:
-
-optimization:
-
-gui:
+SUBPACKAGES:
+  analysis_solver_template:
+    TEST_KEY_1:
+      TEST_KEY_1_2: 1.2
+  sensor_controller_template:
+    TEST_KEY_1:
+      TEST_KEY_1_2: 1.2
+  sensor_simulator_template:
+    TEST_KEY_1:
+      TEST_KEY_1_2: 1.2
 
 # TBD
 ```
-#### `{package_name}.cfg`
-Describe configuration about each subpackage 
-- Path: `/root/{project_name}/data/cfg/{package_name}.cfg`
-``` yaml
-version: 0.0.1
 
-package_name: {package_name}
+## Static Data
 
-# Different Depend on Subpackages
-```
+### [010] time_series_metadata
+Metadata according to time series data.
 
-### 010 (output_metadata)
 Form | Format | Path
 -- | -- | --
-text file | csv | `/root/datadrive/{project_name}/data/010.csv`
+text file | csv | `/root/datadrive/{project_name}/static_data/010.csv`
 database | table | `010`
 
 *Example*
 
-data_name | instance_name | sensor_name | coord_sys
--- | -- | -- | --
-rosette_strain_x | tank_test | rosette | local
-rosette_strain_y | tank_test | rosette | local
-rosette_strain_xy | tank_test | rosette | local
-acceleration_x | tank_test | accelerometer | global
-acceleration_y | tank_test | accelerometer | global
-acceleration_z | tank_test | accelerometer | global
+data_name | sensor_name | coord_sys
+-- | -- | --
+rosette_strain_x | rosette | local
+rosette_strain_y | rosette | local
+rosette_strain_xy | rosette | local
+acceleration_x | accelerometer | global
+acceleration_y | accelerometer | global
+acceleration_z | accelerometer | global
 
 
-### 011 (structural_model_connections)
+### [011] time_series_structural_models
+Structural model metadata according to time series data.
+
 Form | Format | Path
 -- | -- | --
-text file | csv | `/root/datadrive/{project_name}/data/011.csv`
+text file | csv | `/root/datadrive/{project_name}/static_data/011.csv`
 database | table | `011`
 
 *Example*
@@ -429,6 +369,7 @@ graph_edge_id | connection1 | connection2 | ...
 -- | -- | -- | -- 
 1 | 1 | 2 | ...
 
+## Dynamic Data
 
 ### {data_name}
 Form | Format | Path
