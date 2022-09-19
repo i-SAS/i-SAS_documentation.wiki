@@ -33,94 +33,72 @@ We use properly three database at DT-project.
 Temporal Data is used realtime streaming between containers.
 Accumulated data is all deleted every iteration.
 
-#### 2. Onboard Database
-Retain sensing data while the communication environment is not enough.
+#### 2. On-board Database
+Retain sensing data with unstable network.
 
-#### 3. Online Database
+#### 3. Off-board Database
 Retain sensing and calculated data of multiple systems in long term.
 This database is used to share data among systems, to analyze past data, and to predict.
 Migration from Onboard Database to Online Database is assumed to conducted by wired environment on ground basically.
 
 
-### Input and Output of Each Module
-module | input | output
--- | -- | --
-SS | - | 1 and 2
-SA | 1 | 2
-DA | 2 or 3 | 2 or 3
-GUI | 2 or 3 | -
+### Data Architecture
+![image](https://user-images.githubusercontent.com/15242380/191055742-f15f1b75-5dc7-485a-86ca-ed1658a4bb1a.png)
 
-### Operational Important Point 
-- Switch a table appropriate time according to sampling rate
-- Index to data which is referenced repeatedly
-- create query examining closely
-- Only small letters can be used in names of database, tables and columns (Available letter: a-z, 0-9, _)
-
-**reference**
-[SQL Anti Pattern Diagonal Reading](https://qiita.com/mizunokura/items/90c11a209b4cdeb56a49)
-
-## File Composition of Project Docker environment
-```project
-root/
-├ datadrive/  # on drive
-│ ├ data/  # corresponding with static database
-│ │ ├ 010.csv (output_metadata)
-│ │ ├ 011.csv (structural_model_connections)
-│ │ ├ 012_{data_name}_{structural_model_name}.csv (structural_model_connection)
-│ │ ├ ...
-│ │ ├ 020.csv (instances)
-│ │ ├ 021.csv (instance_input_data_connections)
-│ │ ├ ...
-│ │ ├ 030.csv (sensors)
-│ │ ├ 031.csv (sensor_{sensor_name})
-│ │ ├ ...
-│ │ ├ 040.csv (structural_models)
-│ │ ├ 041_{structural_model_name}.csv
-│ │ └ ...
-│ └ time_series/  # corresponding with dynamic database
-│   ├ {data_name}
-│   └ ...
-└ {project_name}/  # on github
-  ├ cfg/
-  │ ├ project.cfg
-  │ ├ {package_name}.cfg
-  │ └ ...
-  └ ...
-```
-Policy: Do not manage large size data in git.
-
-# Data
-## Data Classification
-i-SAS Data belong to either of the classifications below.
+## Data Category
+### Configs
+- **project_config**: A config data of the project.
 
 ### Static data
-- **config**
-configuration file groups about i-SAS which are managed on github
-- **010 (output_metadata)**
-Information about each measurement and calculated data
-- **011 (structural_model_connections)**
-Information about connections between output data and structural models
-- **012 (structural_model_connection)**
-Information about values of output data corresponds to a point in each structural model
-- **020 (instances)**
-Information about instance and class names which are used on measurement and analysis
-- **021 (instance_input_data_connections)**
-Information about connections between instance names and input data
-- **030 (sensors)**
-Information about each sensor
-- **031 (sensor_{sensor_name})**
-Locations about each sensor
-- **040 (structural_models)**
-Information about each structural model and model_type
-- **041 (structural_model)**
-Information about each structural model (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
+- **[010] time_series_metadata**: Metadata according to time series data.
+- **[011] time_series_structural_models**: Structural model metadata according to time series data.
+- **[012] time_series_structural_model_connection**: Connection data between the time series data and the structural model.
+- **[020] instance_metadata**: Metadata according to model instances.
+- **[021] instance_inputs**: Time series metadata which is the inputs to the instance.
+- **[022] instance_outputs**: Time series metadata which is the outputs from the instance.
+- **[030] sensor_metadata**: Metadata according to sensors.
+- **[031] sensor**: Entities of sensors.
+- **[032] sensor_structural_models**: Structural model metadata according to sensors.
+- **[033] sensor_structural_model_connection**: Connection data between the sensor and the structural model.
+- **[040] structural_model_metadata**: Metadata according to structural models.
+- **[041] structural_model**: Entities ofstructural models. (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
 
 ### Dynamic data
-- **{data_name}**
-output of data_name (Sensing System, Structural Analysis, and Database Analysis)
+- **time_series_data**:  Time series data which is results of i-SAS Sub-packages.
 
+## File Composition of Project (in the Docker Container)
+Example 
 
-## Data Details
+```project
+/root/
+ ├─ datadrive/
+ │  ├─ data/  # corresponding with static database
+ │  │  ├─ 010.csv  # time_series_metadata
+ │  │  ├─ 011.csv  # time_series_structural_models
+ │  │  ├─ 012_{data_name}_{structural_model_name}.csv  # time_series_structural_model_connection
+ │  │  ├─ ...
+ │  │  ├─ 020.csv  # instance_metadata
+ │  │  ├─ 021.csv  # instance_inputs
+ │  │  ├─ 022.csv  # instance_outputs
+ │  │  ├─ 030.csv  # sensor_metadata
+ │  │  ├─ 031_{sensor_name}.csv  # sensor
+ │  │  ├─ ...
+ │  │  ├─ 032.csv  # sensor_structural_models
+ │  │  ├─ 033_{sensor_name}_{structural_model_name}.csv  # sensor_structural_model_connection
+ │  │  ├─ ...
+ │  │  ├─ 040.csv  # structural_model_metadata
+ │  │  ├─ 041_{structural_model_name}.csv  # structural_model
+ │  │  └─ ...
+ │  └─ time_series/  # corresponding with dynamic database
+ │     ├─ {data_name}.csv  # time_series_data
+ │     └─ ...
+ └─ {project_name}/  # on github
+    ├─ cfg/
+    │  └─ {package_name}.yml  # project_config
+    └─ ...
+```
+
+# Data Details
 ### config
 - form: text file
 - format: yaml
