@@ -351,7 +351,7 @@ vartical_2 | 8.957994
 vartical_3 | 13.98767
 ... | ...
 
-**041_{structural_model_name}_eigen_vector_{mode}**
+**041_{structural_model_name}\_eigen_vector_{mode}**
 fe_elem_id | strain_x | strain_y 
 -- | -- | --
 1 | -0.00018 | 0.00016
