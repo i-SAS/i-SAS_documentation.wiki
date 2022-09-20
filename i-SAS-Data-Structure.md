@@ -184,7 +184,7 @@ Connection data between the time series data and the structural model.
 
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/012_{data_name}_{structural_model_name}.csv`
+textfile | csv | `/root/datadrive/{project_name}/static_data/012_{data_name}_{structural_model_name}.csv`
 database | table | `012_{data_name}_{structural_model_name}`
 
 *Example*
@@ -202,7 +202,7 @@ Metadata according to model instances.
 
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/020.csv`
+textfile | csv | `/root/datadrive/{project_name}/static_data/020.csv`
 database | table | `020`
 
 *Example*
@@ -219,7 +219,7 @@ Time series metadata which is the inputs to the instance.
 
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/021.csv`
+textfile | csv | `/root/datadrive/{project_name}/static_data/021.csv`
 database | table | `021`
 
 *Example*
@@ -234,7 +234,7 @@ Time series metadata which is the outputs from the instance.
 
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/022.csv`
+textfile | csv | `/root/datadrive/{project_name}/static_data/022.csv`
 database | table | `022`
 
 *Example*
@@ -249,7 +249,7 @@ Metadata according to sensors.
 
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/030.csv`
+textfile | csv | `/root/datadrive/{project_name}/static_data/030.csv`
 database | table | `030`
 
 *Example*
@@ -265,7 +265,7 @@ Entities of sensors.
 
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/031_{sensor_name}.csv`
+textfile | csv | `/root/datadrive/{project_name}/static_data/031_{sensor_name}.csv`
 database | table | `031_{sensor_name}`
 
 *Example*
@@ -283,8 +283,8 @@ Structural model metadata according to sensors.
 
 Form | Format | Path
 -- | -- | --
-text file | csv | `/root/datadrive/{project_name}/static_data/011.csv`
-database | table | `011`
+text file | csv | `/root/datadrive/{project_name}/static_data/032.csv`
+database | table | `032`
 
 *Example*
 sensor_name | structural_model_name | model_component_type | r1 | r2 | r3 
@@ -298,7 +298,7 @@ Connection data between the sensor and the structural model.
 
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/033_{sensor_name}_{structural_model_name}.csv`
+textfile | csv | `/root/datadrive/{project_name}/static_data/033_{sensor_name}_{structural_model_name}.csv`
 database | table | `033_{sensor_name}_{structural_model_name}`
 
 *Example*
@@ -316,7 +316,7 @@ Metadata according to structural models.
 
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/data/040.csv`
+textfile | csv | `/root/datadrive/{project_name}/static_data/040.csv`
 database | table | `040`
 
 *Example*
@@ -327,6 +327,11 @@ beam | fe
 
 ### [041] structural_model
 Entities ofstructural models. (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
+
+Form | Format | Path
+-- | -- | --
+textfile | csv | `/root/datadrive/{project_name}/static_data/041_{structural_model_name}_{model_component_type}.csv`
+database | table | `041_{structural_model_name}_{model_component_type}`
 
 #### point_cloud
 *Example*
