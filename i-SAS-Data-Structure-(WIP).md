@@ -177,7 +177,7 @@ acceleration_x | model_ship | fe_node | | |
 acceleration_y | model_ship | fe_node | | |
 acceleration_z | model_ship | fe_node | | |
 
-- r1, r2, and r3 are optional.
+- `r1`, `r2`, and `r3` are optional.
 
 ### [012] time_series_structural_model_connection
 Connection data between the time series data and the structural model.
@@ -195,9 +195,11 @@ data_id | fe_elem_id | r1 | r2 | r3
 2 | 10 | 0 | 0 | -1
 3 | 11 | 0 | 0 | 1
 
-- r1, r2, and r3 are optional.
+- `r1`, `r2`, and `r3` are optional.
 
-### 020 (instances)
+### [020] instance_metadata
+Metadata according to model instances.
+
 Form | Format | Path
 -- | -- | --
 textfile | csv | `/root/datadrive/{project_name}/data/020.csv`
@@ -212,7 +214,9 @@ tank_test | point_sensor
 tank_test | ifem_matlab
 
 
-### 021 (instance_input_data_connections)
+### [021] instance_inputs
+Time series metadata which is the inputs to the instance.
+
 Form | Format | Path
 -- | -- | --
 textfile | csv | `/root/datadrive/{project_name}/data/021.csv`
@@ -225,8 +229,24 @@ instance_name | data_name
 tank_test | rosette_strain_x
 tank_test | ifem_strain_x
 
+### [022] instance_outputs
+Time series metadata which is the outputs from the instance.
 
-### 030 (sensors)
+Form | Format | Path
+-- | -- | --
+textfile | csv | `/root/datadrive/{project_name}/data/022.csv`
+database | table | `022`
+
+*Example*
+
+instance_name | data_name
+-- | --
+tank_test | rosette_strain_x
+tank_test | ifem_strain_x
+
+### [030] sensor_metadata
+Metadata according to sensors.
+
 Form | Format | Path
 -- | -- | --
 textfile | csv | `/root/datadrive/{project_name}/data/030.csv`
@@ -240,7 +260,9 @@ rosette | True | False
 accelerometer | True | True
 
 
-### 031 (sensor_{sensor_name})
+### [031] sensor
+Entities of sensors.
+
 Form | Format | Path
 -- | -- | --
 textfile | csv | `/root/datadrive/{project_name}/data/031_{sensor_name}.csv`
@@ -253,14 +275,45 @@ data_id | x | y | z | direction_x | direction_y | direction_z
 1 | 0 | 0 | 0 | 1 | 0 | 0
 2 | 1 | 0 | 0 | 1 | 1 | 0
 
-<font color='red'>
+- `x`, `y`, and `z` are optional. They are valid with locational sensor.
+- `direction_x`, `direction_y`, and `direction_z` are optional. They are valid with directional sensor.
 
-※ x, y, z : if locational in sensors.csv is True (if False then this columns are not exist)
-※ direction_x, direction_y, direction_z : if directional in sensors.csv is True (if False then this columns are not exist)
-</font>
+### [032] sensor_structural_models
+Structural model metadata according to sensors.
 
+Form | Format | Path
+-- | -- | --
+text file | csv | `/root/datadrive/{project_name}/static_data/011.csv`
+database | table | `011`
 
-### 040 (structural_models)
+*Example*
+sensor_name | structural_model_name | model_component_type | r1 | r2 | r3 
+-- | -- | -- | -- | -- | --
+test_sensor | model_ship | fe_elem | 0 | 0 | 1
+
+- `r1`, `r2`, and `r3` are optional.
+
+### [033] sensor_structural_model_connection
+Connection data between the sensor and the structural model.
+
+Form | Format | Path
+-- | -- | --
+textfile | csv | `/root/datadrive/{project_name}/data/033_{sensor_name}_{structural_model_name}.csv`
+database | table | `033_{sensor_name}_{structural_model_name}`
+
+*Example*
+
+data_id | fe_elem_id | r1 | r2 | r3
+-- | -- | -- | -- | --
+1 | 10 | 0 | 0 | 1
+2 | 10 | 0 | 0 | -1
+3 | 11 | 0 | 0 | 1
+
+- `r1`, `r2`, and `r3` are optional.
+
+### [040] structural_model_metadata
+Metadata according to structural models.
+
 Form | Format | Path
 -- | -- | --
 textfile | csv | `/root/datadrive/{project_name}/data/040.csv`
@@ -272,8 +325,8 @@ structural_model_name | model_type
 -- | --
 beam | fe
 
-
-### 041 (structural_model)
+### [041] structural_model
+Entities ofstructural models. (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
 
 #### point_cloud
 *Example*
@@ -321,8 +374,8 @@ fe_node_id | x | y | z | ...
 **041_{structural_model_name}_fe_elem**
 
 fe_elem_id | elem_type | node_num | r3 | youngs_modulus | poissons_ratio | density | yield_stress | ...
--- | -- | -- | -- | -- | -- | -- | -- | -- |
-1 | iQS4 | 4 | 0 | 206000 | 0.3 | 7.85e-9 | 315 |...
+-- | -- | -- | -- | -- | -- | -- | -- | --
+1 | iQS4 | 4 | 0 | 206000 | 0.3 | 7.85e-9 | 315 | ...
 
 **041_{structural_model_name}_fe_connection**
 
@@ -369,10 +422,12 @@ graph_edge_id | connection1 | connection2 | ...
 
 ## Dynamic Data
 
-### {data_name}
+### time_series_data
+Time series data which is results of i-SAS Sub-packages.
+
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/time_serise/{data_name}.csv`
+textfile | csv | `/root/datadrive/{project_name}/dynamic_data/{data_name}.csv`
 database | table | `{data_name}`
 
 *Example*
@@ -382,6 +437,6 @@ time | {data_name}_s | {data_name}_e | data_id |...
 yyyyMMdd_HHmmss | yyyyMMdd_HHmmss | yyyyMMdd_HHmmss | 100 | ...
 yyyyMMdd_HHmmss | yyyyMMdd_HHmmss | yyyyMMdd_HHmmss | 101 | ...
 
-* time : measurement or analysis time
-* {data_name}_s : First timestamp of input data of analysis
-* {data_name}_e : Last timestamp of input data of analysis
+- `time` is a measurement or analysis time
+- `{data_name}_s` is the first timestamp of sensor data used in analysis
+- `{data_name}_e` is the last timestamp of sensor data used in analysis
