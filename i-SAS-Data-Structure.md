@@ -1,10 +1,10 @@
 # Overview
 ## Range of i-SAS Data
 
-"i-SAS Data" is defined as entities of the information that is retained on i-SAS project repository or database and imported and exported by i-SAS programs in executing a project.
+"i-SAS Data" is defined as entities of the information that is retained on the i-SAS project repository or database and imported and exported by i-SAS programs in executing a project.
 
 Examples of "i-SAS Data"
-- Measured value by sensor
+- Measured value by the sensor
 - Finite element model
 - Time series data of calculated results
 - Package configuration file
@@ -20,26 +20,26 @@ Example of NOT "i-SAS Data"
 
 i-SAS Data form is classified into two types as shown below.
 
-- **Text file**: configuration file prepared by users, or external data.
-- **Database**: data which is generated and used by i-SAS
+- **Text file**: configuration file prepared by users or external data.
+- **Database**: data that is generated and used by i-SAS
 
-i-SAS also supports csv files used instead of databases.
+i-SAS also supports CSV files used instead of databases.
 
 ## Database Operation
 ### Database Type
-We use properly three database at DT-project.
+We use properly three databases for the DT project.
 
 #### 1. Temporal Data
-Temporal Data is used realtime streaming between containers.
-Accumulated data is all deleted every iteration.
+Temporal Data is used in real-time streaming between containers.
+Accumulated data is deleted every iteration.
 
 #### 2. On-board Database
-Retain sensing data with unstable network.
+Retain sensing data with an unstable network.
 
 #### 3. Off-board Database
 Retain sensing and calculated data of multiple systems in long term.
-This database is used to share data among systems, to analyze past data, and to predict.
-Migration from Onboard Database to Online Database is assumed to conducted by wired environment on ground basically.
+This database is used to share data among systems, analyze past data, and predict.
+Migration from Onboard Database to Online Database is assumed to be conducted by a wired environment on the ground.
 
 
 ### Data Architecture
@@ -54,20 +54,20 @@ Migration from Onboard Database to Online Database is assumed to conducted by wi
 - **[011] time_series_structural_models**: Structural model metadata according to time series data.
 - **[012] time_series_structural_model_connection**: Connection data between the time series data and the structural model.
 - **[020] instance_metadata**: Metadata according to model instances.
-- **[021] instance_inputs**: Time series metadata which is the inputs to the instance.
-- **[022] instance_outputs**: Time series metadata which is the outputs from the instance.
+- **[021] instance_inputs**: Time series metadata which is the input to the instance.
+- **[022] instance_outputs**: Time series metadata which is the output from the instance.
 - **[030] sensor_metadata**: Metadata according to sensors.
 - **[031] sensor**: Entities of sensors.
 - **[032] sensor_structural_models**: Structural model metadata according to sensors.
 - **[033] sensor_structural_model_connection**: Connection data between the sensor and the structural model.
 - **[040] structural_model_metadata**: Metadata according to structural models.
-- **[041] structural_model**: Entities ofstructural models. (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
+- **[041] structural_model**: Entities of structural models. (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
 
 ### Dynamic data
-- **time_series_data**:  Time series data which is results of i-SAS Sub-packages.
+- **time_series_data**:  Time series data which is the results of i-SAS Sub-packages.
 
 ## File Composition of Project (in the Docker Container)
-Example using csv files instead of databases.
+Example using CSV files instead of databases.
 
 ```project
 /root/
@@ -92,7 +92,7 @@ Example using csv files instead of databases.
  │  └─dynamic_data/  # corresponding with dynamic database
  │     ├─ {data_name}.csv  # time_series_data
  │     └─ ...
- └─ {project_name}/  # on github
+ └─ {project_name}/  # on GitHub
     ├─ cfg/
     │  └─ {package_name}.yml  # project_config
     └─ ...
@@ -143,7 +143,7 @@ Metadata according to time series data.
 
 Form | Format | Path
 -- | -- | --
-text file | csv | `/root/datadrive/{project_name}/static_data/010.csv`
+text file | CSV | `/root/datadrive/{project_name}/static_data/010.csv`
 database | table | `010`
 
 *Example*
@@ -163,7 +163,7 @@ Structural model metadata according to time series data.
 
 Form | Format | Path
 -- | -- | --
-text file | csv | `/root/datadrive/{project_name}/static_data/011.csv`
+text file | CSV | `/root/datadrive/{project_name}/static_data/011.csv`
 database | table | `011`
 
 *Example*
@@ -202,7 +202,7 @@ Metadata according to model instances.
 
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/static_data/020.csv`
+textfile | CSV | `/root/datadrive/{project_name}/static_data/020.csv`
 database | table | `020`
 
 *Example*
@@ -215,11 +215,11 @@ tank_test | ifem_matlab
 
 
 ### [021] instance_inputs
-Time series metadata which is the inputs to the instance.
+Time series metadata which is the input to the instance.
 
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/static_data/021.csv`
+textfile | CSV | `/root/datadrive/{project_name}/static_data/021.csv`
 database | table | `021`
 
 *Example*
@@ -230,11 +230,11 @@ tank_test | rosette_strain_x
 tank_test | ifem_strain_x
 
 ### [022] instance_outputs
-Time series metadata which is the outputs from the instance.
+Time series metadata which is the output from the instance.
 
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/static_data/022.csv`
+textfile | CSV | `/root/datadrive/{project_name}/static_data/022.csv`
 database | table | `022`
 
 *Example*
@@ -249,7 +249,7 @@ Metadata according to sensors.
 
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/static_data/030.csv`
+textfile | CSV | `/root/datadrive/{project_name}/static_data/030.csv`
 database | table | `030`
 
 *Example*
@@ -275,15 +275,15 @@ data_id | x | y | z | direction_x | direction_y | direction_z
 1 | 0 | 0 | 0 | 1 | 0 | 0
 2 | 1 | 0 | 0 | 1 | 1 | 0
 
-- `x`, `y`, and `z` are optional. They are valid with locational sensor.
-- `direction_x`, `direction_y`, and `direction_z` are optional. They are valid with directional sensor.
+- `x`, `y`, and `z` are optional. They are valid with the locational sensor.
+- `direction_x`, `direction_y`, and `direction_z` are optional. They are valid with the directional sensor.
 
 ### [032] sensor_structural_models
 Structural model metadata according to sensors.
 
 Form | Format | Path
 -- | -- | --
-text file | csv | `/root/datadrive/{project_name}/static_data/032.csv`
+text file | CSV | `/root/datadrive/{project_name}/static_data/032.csv`
 database | table | `032`
 
 *Example*
@@ -316,7 +316,7 @@ Metadata according to structural models.
 
 Form | Format | Path
 -- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/static_data/040.csv`
+textfile | CSV | `/root/datadrive/{project_name}/static_data/040.csv`
 database | table | `040`
 
 *Example*
@@ -326,7 +326,7 @@ structural_model_name | model_type
 beam | fe
 
 ### [041] structural_model
-Entities ofstructural models. (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
+Entities of structural models. (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
 
 Form | Format | Path
 -- | -- | --
