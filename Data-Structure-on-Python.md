@@ -29,12 +29,12 @@ key | value type | description
 key | value type | description
 :-- | :-- | :--
 'sensor_name' | str (optional) | A name of the sensor by which the time series data was measured.
-'coord_sys' | str | A name of coordinate system in which the time series data was defined.
+'coord_sys' | str | A name of the coordinate system in which the time series data was defined.
 'structural_model_names' | List[str] (optional) | A list of the names of the structural models in which the time series data was calculated. 
-'model_component_types' | List[str] (optional) | A list of the component types of the strctural model accroding to the time series data. The order is accrding to 'structural_model_names'.
-'r1s' | List[float] (optional) | A list of the r1 parameter of the structural model according to the time series data. The order is accrding to 'structural_model_names'.
-'r2s' | List[float] (optional) | A list of the r2 parameter of the structural model according to the time series data. The order is accrding to 'structural_model_names'.
-'r3s' | List[float] (optional) | A list of the r3 parameter of the structural model according to the time series data. The order is accrding to 'structural_model_names'.
+'model_component_types' | List[str] (optional) | A list of the component types of the structural model according to the time series data. The order is according to 'structural_model_names'.
+'r1s' | List[float] (optional) | A list of the r1 parameter of the structural model according to the time series data. The order is according to 'structural_model_names'.
+'r2s' | List[float] (optional) | A list of the r2 parameter of the structural model according to the time series data. The order is according to 'structural_model_names'.
+'r3s' | List[float] (optional) | A list of the r3 parameter of the structural model according to the time series data. The order is according to 'structural_model_names'.
 
 ### time_series_metadata[data_name]['connections'] (dict)
 
@@ -96,6 +96,11 @@ key | value type | description
 :-- | :-- | :--
 'locational' | bool | A flag if the sensor is locational.
 'directional' | bool | A flag if the sensor is directional.
+'structural_model_names' | List[str] (optional) | A list of the names of the structural models in which the sensor data was related. 
+'model_component_types' | List[str] (optional) | A list of the component types of the structural model according to sensor data. The order is according to 'structural_model_names'.
+'r1s' | List[float] (optional) | A list of the r1 parameter of the structural model according to the sensor data. The order is according to 'structural_model_names'.
+'r2s' | List[float] (optional) | A list of the r2 parameter of the structural model according to the sensor data. The order is according to 'structural_model_names'.
+'r3s' | List[float] (optional) | A list of the r3 parameter of the structural model according to the sensor data. The order is according to 'structural_model_names'.
 
 ### sensors[sensor_name]['sensor'] (pandas.DataFrame)
 
@@ -150,7 +155,7 @@ key | value type | description
 
 key | value type | description
 :-- | :-- | :--
-'model_type' | str | A type of the structural model.
+'model_type' | str | A type of structural model.
 
 
 ### structural_models[structural_model_name]['fe_node'] (pandas.DataFrame)
