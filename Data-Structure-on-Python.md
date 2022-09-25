@@ -1,6 +1,6 @@
 # Static data
 
-Static data is a data which is set at once before running call process.
+Static data is data that is set at once before running the call process.
 
 There are four static data in i-SAS.
 1. **time_series_metadata**: Metadata according to time series data.
