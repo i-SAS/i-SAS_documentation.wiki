@@ -14,7 +14,7 @@ There are four static data in i-SAS.
 
 key | value type | description
 :-- | :-- | :--
-data name (str) | dict | Meatadata of the time series data.
+data name (str) | dict | Metadata of the time series data.
 ... | ... | ...
 
 ### time_series_metadata[data_name] (dict)
@@ -79,7 +79,7 @@ key | value type | description
 
 key | value type | description
 :-- | :-- | :--
-sensor name (str) | dict | Entities and metadata of the sensor.
+sensor name (str) | dict | Entities, and metadata of the sensor.
 ... | ... | ... |
 
 ### sensors[sensor_name] (dict)
@@ -138,7 +138,7 @@ data_id | fe_elem_id | r1 | r2 | r3
 
 key | value type | description
 :-- | :-- | :--
-structural model name (str) | dict | Entities and metadata of the structural model.
+structural model name (str) | dict | Entities, and metadata of the structural model.
 ... | ... | ...
 
 ### structural_models[structural_model_name] (dict)
@@ -215,7 +215,7 @@ fe_constraint_id | fe_node_id | coord_sys | component | constraint
 
 # Dynamic data (time series data)
 
-Dynamic data is a data which is updated in call process.
+Dynamic data is data that is updated in the call process.
 
 ## time_series
 
