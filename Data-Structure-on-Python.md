@@ -145,7 +145,7 @@ structural model name (str) | dict | Entities, and metadata of the structural mo
 
 key | value type | description
 :-- | :-- | :--
-'metadata' | str | Metadata of the structural model.
+'metadata' | dict | Metadata of the structural model.
 'fe_node' | pandas.DataFrame (optional) | Node data of the finite element model.
 'fe_elem' | pandas.DataFrame (optional) | Element data of the finite element model.
 'fe_connection' | pandas.DataFrame (optional) | Connection data between nodes and elements of the finite element model.
