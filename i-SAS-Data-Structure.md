@@ -270,7 +270,7 @@ database | table | `031_{sensor_name}`
 
 *Example*
 
-data_id | x | y | z | direction_x | direction_y | direction_z 
+sensor_id | x | y | z | direction_x | direction_y | direction_z 
 -- | -- | -- | -- | -- | -- | --
 1 | 0 | 0 | 0 | 1 | 0 | 0
 2 | 1 | 0 | 0 | 1 | 1 | 0
@@ -303,7 +303,7 @@ database | table | `033_{sensor_name}_{structural_model_name}`
 
 *Example*
 
-data_id | fe_elem_id | r1 | r2 | r3
+sensor_id | fe_elem_id | r1 | r2 | r3
 -- | -- | -- | -- | --
 1 | 10 | 0 | 0 | 1
 2 | 10 | 0 | 0 | -1
