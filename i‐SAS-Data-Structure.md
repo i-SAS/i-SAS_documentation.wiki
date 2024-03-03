@@ -1,104 +1,124 @@
 # Overview
-## Range of i-SAS Data
 
-"i-SAS Data" is defined as entities of the information that is retained on the i-SAS project repository or database and imported and exported by i-SAS programs in executing a project.
+## Range of i-SAS Data
+### Definition
+
+"i-SAS Data" is defined as entities of the information that is retained on the i-SAS system, and imported and exported by i-SAS programs in executing a project.
 
 Examples of "i-SAS Data"
 - Measured value by the sensor
-- Finite element model
+- Structural models such as finite element models
 - Time series data of calculated results
 - Package configuration file
 
 Example of NOT "i-SAS Data"
 - Source code
-- MySQL configuration file
 - Python package management file
 - Documentation file
 - Outputs of function which are not exported to database or file
 
-## i-SAS Data Form
+## Operation
 
-i-SAS Data form is classified into two types as shown below.
+### Data Systems
+We assume using properly three data systems for the actual DT project.
 
-- **Text file**: configuration file prepared by users or external data.
-- **Database**: data that is generated and used by i-SAS
+#### 1. Realtime Data System
+Realtime Data System is used in real-time streaming between containers.
+It specializes in immediate one-way data communication, and the data is deleted every iteration.
 
-i-SAS also supports CSV files used instead of databases.
+#### 2. On-board Data System (Optional)
+If the on-boarding environment is under an unstable network, On-board Data System retains sensing and calculated data in short to medium term.
 
-## Database Operation
-### Database Type
-We use properly three databases for the DT project.
+#### 3. Off-board Data System
+Off-board Data System retains sensing and calculated data of multiple systems in long term.
+This data system can be utilized to share data among systems, analyze past data.
+It is assumed that data is transferred from on-board data systems to off-board data systems in a stable communication environment such as a wired environment.
 
-#### 1. Temporal Data
-Temporal Data is used in real-time streaming between containers.
-Accumulated data is deleted every iteration.
-
-#### 2. On-board Database
-Retain sensing data with an unstable network.
-
-#### 3. Off-board Database
-Retain sensing and calculated data of multiple systems in long term.
-This database is used to share data among systems, analyze past data, and predict.
-Migration from Onboard Database to Online Database is assumed to be conducted by a wired environment on the ground.
-
-
-### Data Architecture
+### Data Flow Diagram (TBU)
 ![image](https://user-images.githubusercontent.com/15242380/191055742-f15f1b75-5dc7-485a-86ca-ed1658a4bb1a.png)
 
 ## Data Category
+
 ### Configs
-- **project_config**: Configuration data about the whole project.
+Text Files (YAML format)
+- **project.yml**: Configuration data about the whole project.
+- **service.yml**: Configuration data about the ons service.
 
 ### Static data
+RDBMS (PostgreSQL / Sqlite)
 - **[010] time_series_metadata**: Metadata according to time series data.
 - **[011] time_series_structural_models**: Structural model metadata according to time series data.
-- **[012] time_series_structural_model_connection**: Connection data between the time series data and the structural model.
 - **[020] instance_metadata**: Metadata according to model instances.
 - **[021] instance_inputs**: Time series metadata which is the input to the instance.
 - **[022] instance_outputs**: Time series metadata which is the output from the instance.
 - **[030] sensor_metadata**: Metadata according to sensors.
-- **[031] sensor**: Entities of sensors.
-- **[032] sensor_structural_models**: Structural model metadata according to sensors.
-- **[033] sensor_structural_model_connection**: Connection data between the sensor and the structural model.
+- **[032] sensors_structural_models**: Structural model metadata according to sensors.
 - **[040] structural_model_metadata**: Metadata according to structural models.
-- **[041] structural_model**: Entities of structural models. (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
+
+Text Files (csv format)
+- **[012] time_series_structural_model_connections**: Connection data between the time series data and the structural model.
+- **[031] sensors**: Entities of sensors.
+- **[033] sensor_structural_model_connections**: Connection data between the sensor and the structural model.
+- **[041] structural_models**: Entities of structural models. (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
 
 ### Dynamic data
-- **time_series_data**:  Time series data which is the results of i-SAS Sub-packages.
+TSDBMS (InfluxDB, can be exported in the csv format)
+- **time_series**:  Time series data which is the results of i-SAS Sub-packages.
 
-## File Composition of Project (in the Docker Container)
-Example using CSV files instead of databases.
+## File composition
 
-```project
-/root/
- ├─ datadrive/
- │  ├─ static_data/  # corresponding with static database
- │  │  ├─ 010.csv  # time_series_metadata
- │  │  ├─ 011.csv  # time_series_structural_models
- │  │  ├─ 012_{data_name}_{structural_model_name}.csv  # time_series_structural_model_connection
- │  │  ├─ ...
- │  │  ├─ 020.csv  # instance_metadata
- │  │  ├─ 021.csv  # instance_inputs
- │  │  ├─ 022.csv  # instance_outputs
- │  │  ├─ 030.csv  # sensor_metadata
- │  │  ├─ 031_{sensor_name}.csv  # sensor
- │  │  ├─ ...
- │  │  ├─ 032.csv  # sensor_structural_models
- │  │  ├─ 033_{sensor_name}_{structural_model_name}.csv  # sensor_structural_model_connection
- │  │  ├─ ...
- │  │  ├─ 040.csv  # structural_model_metadata
- │  │  ├─ 041_{structural_model_name}.csv  # structural_model
- │  │  └─ ...
- │  └─dynamic_data/  # corresponding with dynamic database
- │     ├─ {data_name}.csv  # time_series_data
- │     └─ ...
- └─ {project_name}/  # on GitHub
-    ├─ cfg/
-    │  └─ {package_name}.yml  # project_config
+Project repository
+```
+/i-SAS_project-{project_name}  # Managed on GitHub
+ ├─ development/
+ │  ├─ cfg/
+ │  │  └─ service.yml
+ │  └─ ...
+ └─ system/
+    ├─ project_base/
+    │  ├─ cfg/
+    │  │  └─project.yml
+    │  └─ ...
     └─ ...
 ```
 
-# Data Details
+Datadrive (in the Docker container)
+```
+/root/datadrive/  # Managed on data strage
+ ├─ static_data/
+ │  ├─ 012_time_series_structural_model_connections/
+ │  │  ├─ {data_name}_{structural_model_name}.csv
+ │  │  └─ ...
+ │  ├─ 031_sensors/
+ │  │  ├─ {sensor_name}.csv
+ │  │  └─ ...
+ │  ├─ 033_sensor_structural_model_connections/
+ │  │  ├─ {sensor_name}_{structural_model_name}.csv
+ │  │  └─ ...
+ │  ├─ 041_structural_models/
+ │  │  ├─ {structural_model_name}.csv
+ │  │  └─ ...
+ │  ├─ external_files/
+ │  │  └─ ...
+ │  └─ init_rdbms/  # initial data files to be uploaded to RDBMS
+ │     ├─ 010_time_series_metadata.csv
+ │     ├─ 011_time_series_structural_models.csv
+ │     ├─ 020_instance_metadata.csv
+ │     ├─ 021_instance_inputs.csv
+ │     ├─ 022_instance_outputs.csv
+ │     ├─ 030_sensor_metadata.csv
+ │     ├─ 032_sensor_structural_models.csv
+ │     └─ 040_structural_model_metadata.csv
+ └─ dynamic_data/
+    ├─ init_tsdbms/  # initial data files to be uploaded to TSDBMS
+    │  ├─ {data_name}.csv
+    │  └─ ...
+    └─ time_series/  # exported data
+       ├─ {data_name}.csv
+       └─ ...
+```
+
+# Details
 
 ## Config
 
