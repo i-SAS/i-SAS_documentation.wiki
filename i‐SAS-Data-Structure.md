@@ -122,12 +122,9 @@ Datadrive (in the Docker container)
 
 ## Config
 
-### {project_name}.yml
-Configuration data about the whole project.
+### project.yml
 
-Form | Format | Path
--- | -- | --
-text file | yaml | `/root/workspace/cfg/{project_name}.yml`
+Configuration data about the whole project.
 
 *Example*
 
@@ -152,8 +149,6 @@ SUBPACKAGES:
   sensor_simulator_template:
     TEST_KEY_1:
       TEST_KEY_1_2: 1.2
-
-# TBD
 ```
 
 ## Static Data
