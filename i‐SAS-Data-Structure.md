@@ -100,7 +100,7 @@ Datadrive (in the Docker container)
  │  │  └─ ...
  │  ├─ external_files/
  │  │  └─ ...
- │  └─ init_rdbms/  # initial data files to be uploaded to RDBMS
+ │  └─ init_db/  # initial data files to be uploaded to RDBMS
  │     ├─ 010_time_series_metadata.csv
  │     ├─ 011_time_series_structural_models.csv
  │     ├─ 020_instance_metadata.csv
@@ -110,7 +110,7 @@ Datadrive (in the Docker container)
  │     ├─ 032_sensor_structural_models.csv
  │     └─ 040_structural_model_metadata.csv
  └─ dynamic_data/
-    ├─ init_tsdbms/  # initial data files to be uploaded to TSDBMS
+    ├─ init_db/  # initial data files to be uploaded to TSDBMS
     │  ├─ {data_name}.csv
     │  └─ ...
     └─ time_series/  # exported data
