@@ -66,7 +66,7 @@ Text files (CSV format)
 TSDBMS (InfluxDB, can be exported in the text files (csv format))
 - **time_series**:  Time series data which is the results of i-SAS Sub-packages.
 
-## File composition
+## Directory structure
 
 Project repository
 ```
