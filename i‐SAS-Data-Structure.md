@@ -40,29 +40,30 @@ It is assumed that data is transferred from on-board data systems to off-board d
 ## Data Category
 
 ### Configs
-Text Files (YAML format)
-- **project.yml**: Configuration data about the whole project.
-- **service.yml**: Configuration data about the ons service.
+Text files (YAML format)
+- **project config**: Configuration data about the whole project.
+- **service config**: Configuration data about the one service.
 
 ### Static data
 RDBMS (PostgreSQL / Sqlite)
-- **[010] time_series_metadata**: Metadata according to time series data.
-- **[011] time_series_structural_models**: Structural model metadata according to time series data.
-- **[020] instance_metadata**: Metadata according to model instances.
-- **[021] instance_inputs**: Time series metadata which is the input to the instance.
-- **[022] instance_outputs**: Time series metadata which is the output from the instance.
-- **[030] sensor_metadata**: Metadata according to sensors.
-- **[032] sensors_structural_models**: Structural model metadata according to sensors.
-- **[040] structural_model_metadata**: Metadata according to structural models.
+- **000_time_series_dependencies**: Dependencies among the time series data.
+- **010_time_series_metadata**: Metadata of the time series data.
+- **011_time_series_structural_models**: Correspondence between the time series data and the structural models.
+- **020_instance_metadata**: Metadata of the model instances.
+- **021_instance_inputs**: Metadata of the inputs to the model instance.
+- **022_instance_outputs**: Metadata of the outputs from the model instance.
+- **030_sensor_metadata**: Metadata of the sensors.
+- **032_sensors_structural_models**: Correspondence between the sensors and the structural models.
+- **040_structural_model_metadata**: Metadata of the structural models.
 
-Text Files (csv format)
-- **[012] time_series_structural_model_connections**: Connection data between the time series data and the structural model.
-- **[031] sensors**: Entities of sensors.
-- **[033] sensor_structural_model_connections**: Connection data between the sensor and the structural model.
-- **[041] structural_models**: Entities of structural models. (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
+Text files (CSV format)
+- **012_time_series_structural_model_connections**: Connection data between the time series data and the structural model.
+- **031_sensors**: Entities of sensors.
+- **033_sensor_structural_model_connections**: Connection data between the sensor and the structural model.
+- **041_structural_models**: Entities of structural models. (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
 
 ### Dynamic data
-TSDBMS (InfluxDB, can be exported in the csv format)
+TSDBMS (InfluxDB, can be exported in the text files (csv format))
 - **time_series**:  Time series data which is the results of i-SAS Sub-packages.
 
 ## File composition
@@ -96,11 +97,12 @@ Datadrive (in the Docker container)
  │  │  ├─ {sensor_name}_{structural_model_name}.csv
  │  │  └─ ...
  │  ├─ 041_structural_models/
- │  │  ├─ {structural_model_name}.csv
+ │  │  ├─ {structural_model_name}_{component_name}.csv
  │  │  └─ ...
  │  ├─ external_files/
  │  │  └─ ...
  │  └─ init_db/  # initial data files to be uploaded to RDBMS
+ │     ├─ 000_time_series_dependencies.csv
  │     ├─ 010_time_series_metadata.csv
  │     ├─ 011_time_series_structural_models.csv
  │     ├─ 020_instance_metadata.csv
@@ -122,85 +124,82 @@ Datadrive (in the Docker container)
 
 ## Config
 
-### project.yml
-
+### project config [Text file (YAML format)]
 Configuration data about the whole project.
+- Path: `{project_repository}/system/project_base/cfg/project.yml`
 
 *Example*
 
 ```yaml
-INTERFACE:
-  STREAMING:
-    EXPORT_QUEUE_MAXSIZE:
-  SIMULATE_STREAMING:
-    SLEEP_TIME: 1  # sec
-    LOOP: False  # bool
-    START_TIMESTAMP: 1587772800  # sec
-    END_TIMESTAMP: 1587772812  # sec
-    INTERVAL: 1  # sec
 
-SUBPACKAGES:
-  analysis_solver_template:
-    TEST_KEY_1:
-      TEST_KEY_1_2: 1.2
-  sensor_controller_template:
-    TEST_KEY_1:
-      TEST_KEY_1_2: 1.2
-  sensor_simulator_template:
-    TEST_KEY_1:
-      TEST_KEY_1_2: 1.2
+```
+
+### service config [Text file (YAML format)]
+Configuration data about the one service.
+- Path: `{project_repository}/development/cfg/service.yml`
+
+*Example*
+
+```yaml
+
 ```
 
 ## Static Data
+### 000_time_series_dependencies [RDBMS]
+Dependencies among the time series data.
 
-### [010] time_series_metadata
-Metadata according to time series data.
+Columns | Type | Desclipsion
+--- | --- | ---
+id | INT | Unique ID. (PRIMARY KEY)
+service_name | VARCHAR(255) | The name of the service.
+batch_timestamp | TIMESTAMP | The timestamp of the batch.
+import_data_name | VARCHAR(255) | A name of the time series data imported to process the batch.
+import_service_name | VARCHAR(255) | A name of other service imported to process the batch.
+import_batch_timestamp | TIMESTAMP | A timestamp of other batch imported to process the batch.
 
-Form | Format | Path
--- | -- | --
-text file | CSV | `/root/datadrive/{project_name}/static_data/010.csv`
-database | table | `010`
+*Example*
+
+id | service_name | batch_timestamp | import_data_name | import_service_name | import_batch_timestamp
+--- | --- | --- | --- | --- | ---
+1 | analysis | xx | measurement_strain | measurement | xx
+2 | analysis | xx | measurement_displacement | measurement | xx
+
+### 010_time_series_metadata [RDBMS]
+Metadata of the time series data.
+
+Columns | Type | Desclipsion
+--- | --- | ---
+data_name | VARCHAR(255) | The name of the time series data. (PRIMARY KEY)
+sensor_name | VARCHAR(255) | A name of the sensor measuring the time series data.
+coord_sys | VARCHAR(255) | A name of the coordinate system of the time series data.
 
 *Example*
 
 data_name | sensor_name | coord_sys
--- | -- | --
-rosette_strain_x | rosette | local
-rosette_strain_y | rosette | local
-rosette_strain_xy | rosette | local
-acceleration_x | accelerometer | global
-acceleration_y | accelerometer | global
-acceleration_z | accelerometer | global
+--- | --- | ---
+rosette_strain | rosette | local
+acceleration | accelerometer | global
 
+### 011_time_series_structural_models [RDBMS]
+Correspondence between the time series data and the structural models.
 
-### [011] time_series_structural_models
-Structural model metadata according to time series data.
-
-Form | Format | Path
--- | -- | --
-text file | CSV | `/root/datadrive/{project_name}/static_data/011.csv`
-database | table | `011`
+Columns | Type | Desclipsion
+--- | --- | ---
+id | INT | Unique ID. (PRIMARY KEY)
+data_name | VARCHAR(255) | A name of the time series data.
+structural_model_name | VARCHAR(255) | A name of the structural model according to the time series data.
+component_name | VARCHAR(255) | A name of the strcutural model component.
 
 *Example*
 
-data_name | structural_model_name | model_component_type | r1 | r2 | r3 
--- | -- | -- | -- | -- | --
-rosette_strain_x | model_ship | fe_elem | 0 | 0 | 1
-rosette_strain_y | model_ship | fe_elem | 0 | 0 | 1
-rosette_strain_xy | model_ship | fe_elem | 0 | 0 | 1
-acceleration_x | model_ship | fe_node | | |
-acceleration_y | model_ship | fe_node | | |
-acceleration_z | model_ship | fe_node | | |
+id | data_name | structural_model_name | component_name
+--- | --- | --- | ---
+1 | rosette_strain | model_ship | fe_elem
+2 | acceleration | model_ship | fe_node
 
-- `r1`, `r2`, and `r3` are optional.
-
-### [012] time_series_structural_model_connection
+### 012_time_series_structural_model_connection [Text file (CSV format)]
 Connection data between the time series data and the structural model.
-
-Form | Format | Path
--- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/static_data/012_{data_name}_{structural_model_name}.csv`
-database | table | `012_{data_name}_{structural_model_name}`
+- Path: `/root/datadrive/static_data/012_time_series_structural_model_connections/{data_name}_{structural_model_name}.csv`
 
 *Example*
 
@@ -210,62 +209,65 @@ data_id | fe_elem_id | r1 | r2 | r3
 2 | 10 | 0 | 0 | -1
 3 | 11 | 0 | 0 | 1
 
+- `fe_elem_id` depends on structural model component (e.g. `fe_node_id`) according to the time series data.
 - `r1`, `r2`, and `r3` are optional.
 
-### [020] instance_metadata
-Metadata according to model instances.
+### 020_instance_metadata [RDBMS]
+Metadata of the model instances.
 
-Form | Format | Path
--- | -- | --
-textfile | CSV | `/root/datadrive/{project_name}/static_data/020.csv`
-database | table | `020`
+Columns | Type | Desclipsion
+--- | --- | ---
+instance_name | VARCHAR(255) | The name of the model instance. (PRIMARY KEY)
+model_name | VARCHAR(255) | A name of the model.
 
 *Example*
 
 instance_name | model_name
--- | --
-tank_test | point_sensor
-tank_test | point_sensor
-tank_test | ifem_matlab
+--- | ---
+tank_sensor_a | point_sensor
+tank_sensor_b | point_sensor
+analysis_a | iFEM
 
+### 021_instance_inputs [RDBMS]
+Metadata of the inputs to the model instance.
 
-### [021] instance_inputs
-Time series metadata which is the input to the instance.
-
-Form | Format | Path
--- | -- | --
-textfile | CSV | `/root/datadrive/{project_name}/static_data/021.csv`
-database | table | `021`
-
-*Example*
-
-instance_name | data_name
--- | --
-tank_test | rosette_strain_x
-tank_test | ifem_strain_x
-
-### [022] instance_outputs
-Time series metadata which is the output from the instance.
-
-Form | Format | Path
--- | -- | --
-textfile | CSV | `/root/datadrive/{project_name}/static_data/022.csv`
-database | table | `022`
+Columns | Type | Desclipsion
+--- | --- | ---
+id | INT | Unique ID. (PRIMARY KEY)
+instance_name | VARCHAR(255) | A name of the model instance.
+data_name | VARCHAR(255) | A name of the time series data, inputting to the model instance.
 
 *Example*
 
 instance_name | data_name
--- | --
-tank_test | rosette_strain_x
-tank_test | ifem_strain_x
+--- | ---
+analysis_a | rosette_strain
+analysis_a | acceleration
 
-### [030] sensor_metadata
-Metadata according to sensors.
+### 022_instance_outputs [RDBMS]
+Metadata of the outputs from the model instance.
 
-Form | Format | Path
--- | -- | --
-textfile | CSV | `/root/datadrive/{project_name}/static_data/030.csv`
-database | table | `030`
+Columns | Type | Desclipsion
+--- | --- | ---
+id | INT | Unique ID. (PRIMARY KEY)
+instance_name | VARCHAR(255) | A name of the model instance.
+data_name | VARCHAR(255) | A name of the time series data, outputting from the model instance.
+
+*Example*
+
+instance_name | data_name
+--- | ---
+analysis_a | analysed_stress
+analysis_a | analysed_displacement
+
+### 030_sensor_metadata [RDBMS]
+Metadata of the sensors.
+
+Columns | Type | Desclipsion
+--- | --- | ---
+sensor_name | VARCHAR(255) | The name of the sensor. (PRIMARY KEY)
+locational | BOOLEAN | A flag if the sensor is locational.
+directional | BOOLEAN | A flag if the sensor is directional.
 
 *Example*
 
@@ -275,13 +277,9 @@ rosette | True | False
 accelerometer | True | True
 
 
-### [031] sensor
+### 031_sensor [Text file (CSV format)]
 Entities of sensors.
-
-Form | Format | Path
--- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/static_data/031_{sensor_name}.csv`
-database | table | `031_{sensor_name}`
+- Path: `/root/datadrive/static_data/031_sensors/{sensor_name}.csv`
 
 *Example*
 
@@ -293,28 +291,25 @@ sensor_id | x | y | z | direction_x | direction_y | direction_z
 - `x`, `y`, and `z` are optional. They are valid with the locational sensor.
 - `direction_x`, `direction_y`, and `direction_z` are optional. They are valid with the directional sensor.
 
-### [032] sensor_structural_models
-Structural model metadata according to sensors.
+### 032_sensors_structural_models [RDBMS]
+Correspondence between the sensors and the structural models.
 
-Form | Format | Path
--- | -- | --
-text file | CSV | `/root/datadrive/{project_name}/static_data/032.csv`
-database | table | `032`
+Columns | Type | Desclipsion
+--- | --- | ---
+id | INT | Unique ID. (PRIMARY KEY)
+sensor_name | VARCHAR(255) | A name of the sensor.
+structural_model_name | VARCHAR(255) | A name of the structural model according to the sensor.
+component_name | VARCHAR(255) | A name of the structural model component.
 
 *Example*
-sensor_name | structural_model_name | model_component_type | r1 | r2 | r3 
+
+sensor_name | structural_model_name | component_name
 -- | -- | -- | -- | -- | --
-test_sensor | model_ship | fe_elem | 0 | 0 | 1
+test_sensor | model_ship | fe_elem
 
-- `r1`, `r2`, and `r3` are optional.
-
-### [033] sensor_structural_model_connection
+### 033_sensor_structural_model_connections [Text file (CSV format)]
 Connection data between the sensor and the structural model.
-
-Form | Format | Path
--- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/static_data/033_{sensor_name}_{structural_model_name}.csv`
-database | table | `033_{sensor_name}_{structural_model_name}`
+- Path: `/root/datadrive/static_data/033_sensor_structural_model_connections/{sensor_name}_{structural_model_name}.csv`
 
 *Example*
 
@@ -324,15 +319,16 @@ sensor_id | fe_elem_id | r1 | r2 | r3
 2 | 10 | 0 | 0 | -1
 3 | 11 | 0 | 0 | 1
 
+- `fe_elem_id` depends on structural model component (e.g. `fe_node_id`) according to the time series data.
 - `r1`, `r2`, and `r3` are optional.
 
-### [040] structural_model_metadata
-Metadata according to structural models.
+### 040_structural_model_metadata [RDBMS]
+Metadata of the structural models.
 
-Form | Format | Path
--- | -- | --
-textfile | CSV | `/root/datadrive/{project_name}/static_data/040.csv`
-database | table | `040`
+Columns | Type | Desclipsion
+--- | --- | ---
+structural_model_name | VARCHAR(255) | The name of the structural model. (PRIMARY KEY)
+model_type | VARCHAR(255) | A type of the model.
 
 *Example*
 
@@ -340,30 +336,25 @@ structural_model_name | model_type
 -- | --
 beam | fe
 
-### [041] structural_model
+### 041_structural_models [Text file (CSV format)]
 Entities of structural models. (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
-
-Form | Format | Path
--- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/static_data/041_{structural_model_name}_{model_component_type}.csv`
-database | table | `041_{structural_model_name}_{model_component_type}`
+- Path: `/root/datadrive/static_data/041_structural_models/{structural_model_name}_{component_name}.csv`
 
 #### point_cloud
-*Example*
 
-**041_{structural_model_name}_point_cloud**
+*Example*
 
 point_id | x | y | z | ...
 -- | -- | -- | -- | --
 1 | 0 | 0 | 0 | ...
 2 | 1 | 0 | 0 | ...
 3 | 0 | 1 | 0 | ...
-4 | 1 | 1 | 0 | ...
 
 #### eigen
+eigenvalue
+
 *Example*
 
-**041_{structural_model_name}_eigenvalue**
 mode | eigenvalue
 -- | -- 
 vartical_1 | 4.278427
@@ -371,7 +362,10 @@ vartical_2 | 8.957994
 vartical_3 | 13.98767
 ... | ...
 
-**041_{structural_model_name}\_eigen_vector_{mode}**
+eigen_vector_{mode}
+
+*Example*
+
 fe_elem_id | strain_x | strain_y 
 -- | -- | --
 1 | -0.00018 | 0.00016
@@ -380,9 +374,9 @@ fe_elem_id | strain_x | strain_y
 ... | ... | ... 
 
 #### fe
-*Example*
+fe_node
 
-**041_{structural_model_name}_fe_node**
+*Example*
 
 fe_node_id | x | y | z | ...
 -- | -- | -- | -- | --
@@ -391,13 +385,17 @@ fe_node_id | x | y | z | ...
 3 | 0 | 1 | 0 | ...
 4 | 1 | 1 | 0 | ...
 
-**041_{structural_model_name}_fe_elem**
+fe_elem
+
+*Example*
 
 fe_elem_id | elem_type | node_num | r3 | youngs_modulus | poissons_ratio | density | yield_stress | ...
 -- | -- | -- | -- | -- | -- | -- | -- | --
 1 | iQS4 | 4 | 0 | 206000 | 0.3 | 7.85e-9 | 315 | ...
 
-**041_{structural_model_name}_fe_connection**
+fe_connection
+
+*Example*
 
 fe_connection_id | fe_node_id | fe_elem_id | thickness
 -- | -- | -- | --
@@ -406,7 +404,9 @@ fe_connection_id | fe_node_id | fe_elem_id | thickness
 3 | 3 | 1 | 0.1
 4 | 4 | 1 | 0.1
 
-**041_{structural_model_name}_fe_constraint**
+fe_constraint
+
+*Example*
 
 fe_constraint_id | fe_node_id | coord_sys | component | constraint 
 -- | -- | -- | -- | -- 
@@ -425,38 +425,35 @@ fe_constraint_id | fe_node_id | coord_sys | component | constraint
 
 
 #### graph
-*Example*
+graph_node
 
-**041_{structural_model_name}_graph_node**
+*Example*
 
 graph_node_id | x | y | z | ...
 -- | -- | -- | -- | --
 1 | 0 | 0 | 0 | ...
 2 | 1 | 0 | 0 | ...
 
-**041_{structural_model_name}_graph_edge**
+graph_edge
+
+*Example*
 
 graph_edge_id | connection1 | connection2 | ...
 -- | -- | -- | -- 
 1 | 1 | 2 | ...
 
+
 ## Dynamic Data
 
-### time_series_data
-Time series data which is results of i-SAS Sub-packages.
-
-Form | Format | Path
--- | -- | --
-textfile | csv | `/root/datadrive/{project_name}/dynamic_data/{data_name}.csv`
-database | table | `{data_name}`
+### time_series_data [TSDBMS]
+Time series data which is the results of i-SAS Sub-packages.
 
 *Example*
 
-time | {data_name}_s | {data_name}_e | data_id |...
--- | -- | -- | -- | --
-yyyyMMdd_HHmmss | yyyyMMdd_HHmmss | yyyyMMdd_HHmmss | 100 | ...
-yyyyMMdd_HHmmss | yyyyMMdd_HHmmss | yyyyMMdd_HHmmss | 101 | ...
+time | service_name | batch_timestamp | data_id |...
+--- | --- | --- | --- | ---
+yyyyMMdd_HHmmss | measurement | yyyyMMdd_HHmmss | 100 | ...
+yyyyMMdd_HHmmss | measurement | yyyyMMdd_HHmmss | 101 | ...
 
 - `time` is a measurement or analysis time
-- `{data_name}_s` is the first timestamp of sensor data used in analysis
-- `{data_name}_e` is the last timestamp of sensor data used in analysis
+- `service_name` and `batch_timestamp` are tags.
