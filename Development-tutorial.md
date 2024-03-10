@@ -1,4 +1,7 @@
-# 1. Develop sub packages
+# 1. Environment building
+See [here](https://github.com/i-SAS/i-SAS_documentation/wiki/Usage-tutorial#1-environment-building)
+
+# 2. Develop Subpackages
 ## 1.1 Choose sub package template
 <u>**Classification of sub packages**</u>
 
