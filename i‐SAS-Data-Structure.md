@@ -1,5 +1,8 @@
 # Overview
 
+i-SAS manages various data in the system, that is imported and exported in the i-SAS program.
+Note that some data must be created by the developer before the program can be executed.
+
 ## Range of i-SAS Data
 ### Definition
 
@@ -147,6 +150,7 @@ Configuration data about the one service.
 ## Static Data
 ### 000_time_series_dependencies [RDBMS]
 Dependencies among the time series data.
+The data is basically generated automatically by the program.
 
 Columns | Type | Desclipsion
 --- | --- | ---
@@ -214,6 +218,7 @@ data_id | fe_elem_id | r1 | r2 | r3
 
 ### 020_instance_metadata [RDBMS]
 Metadata of the model instances.
+The data is basically generated automatically by the program.
 
 Columns | Type | Desclipsion
 --- | --- | ---
@@ -230,6 +235,7 @@ analysis_a | iFEM
 
 ### 021_instance_inputs [RDBMS]
 Metadata of the inputs to the model instance.
+The data is basically generated automatically by the program.
 
 Columns | Type | Desclipsion
 --- | --- | ---
@@ -246,6 +252,7 @@ analysis_a | acceleration
 
 ### 022_instance_outputs [RDBMS]
 Metadata of the outputs from the model instance.
+The data is basically generated automatically by the program.
 
 Columns | Type | Desclipsion
 --- | --- | ---
