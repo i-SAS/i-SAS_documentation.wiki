@@ -9,14 +9,12 @@
 # Manuals
 - Technology Stack
 - [Development](https://github.com/i-SAS/i-SAS_documentation/wiki/Developement)
-- Usage
 - [i-SAS Data Structure](https://github.com/i-SAS/i-SAS_documentation/wiki/i-SAS-Data-Structure)
 - [Data classes in Python](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Classes-in-Python)
 
 ## Tutorials
-- [Building Environment](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment)
+- [Usage tutorial](https://github.com/i-SAS/i-SAS_documentation/wiki/Usage-tutorial)
 - [Development tutorial](https://github.com/i-SAS/i-SAS_documentation/wiki/Development-tutorial)
-- Usage tutorial
 
 # Figures
 - [Class Diagram](https://whimsical.com/9tAkwDHgTVGgFjyuFr64Uj)
