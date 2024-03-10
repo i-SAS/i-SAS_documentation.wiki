@@ -1,4 +1,4 @@
-# 1. Install Tools
+# 1. Environment building
 
 Both developers and users of i-SAS need to install the following tools.
 
