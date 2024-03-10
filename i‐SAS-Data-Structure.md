@@ -123,6 +123,9 @@ Datadrive (in the Docker container)
        └─ ...
 ```
 
+## Entity-relationship Diagram
+### RDBMS of static data (WIP)
+
 # Details
 
 ## Config
