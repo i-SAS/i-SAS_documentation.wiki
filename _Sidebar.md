@@ -11,7 +11,7 @@
 * [Development](https://github.com/i-SAS/i-SAS_documentation/wiki/Developement)
 * Usage
 * [i-SAS Data Structure](https://github.com/i-SAS/i-SAS_documentation/wiki/i-SAS-Data-Structure)
-* [Data Structure on Python](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python)
+* [Data classes in Python](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Classes-in-Python)
 
 ## Tutorials
 * [Development tutorial](https://github.com/i-SAS/i-SAS_documentation/wiki/Development-tutorial)
