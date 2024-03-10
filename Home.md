@@ -3,31 +3,3 @@
 Welcome to the i-SAS_documentation wiki!
 
 i-SAS (integrated-Structural Analysis System) is a system to connect sensing, structural analysis to visualization seamlessly. The objectives of i-SAS are estimating state quantities of a structure in present and future based on sensors installed on, and providing information contributing to design, operation, and maintenance.
-
-## Introduction
-- [What is i-SAS?](https://github.com/i-SAS/i-SAS_documentation/wiki/What-is-i-SAS%3F)
-- [i-SAS Organization](https://github.com/i-SAS/i-SAS_documentation/wiki/i-SAS-Organization)
-- How to Join
-
-## API Documentation
-- [Documentation](https://i-sas.github.io/i-SAS_documentation/)
-
-## Manuals
-- [Building Environment](https://github.com/i-SAS/i-SAS_documentation/wiki/Building-Environment) 
-- [Development](https://github.com/i-SAS/i-SAS_documentation/wiki/Developement)
-- Usage
-- [Data Structure on Database](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Database)
-- [Data Structure on Python](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure-on-Python)
-
-## Tutorials
-- [Development tutorial](https://github.com/i-SAS/i-SAS_documentation/wiki/Development-tutorial)
-- Usage tutorial
-
-## Figures
-- [Class Diagram](https://whimsical.com/9tAkwDHgTVGgFjyuFr64Uj)
-- System Diagram
-  - [peoject-TestBench System Diagram](https://miro.com/app/board/o9J_lLSJvXg=/)
-- [ERD](https://miro.com/app/board/o9J_lLR9kdU=/)
-
-## Repositories
-- [Repositories](https://github.com/i-SAS/i-SAS_documentation/wiki/Repositories)
