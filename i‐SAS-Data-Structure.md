@@ -64,7 +64,7 @@ Text files (CSV format)
 
 ### Dynamic data
 TSDBMS (InfluxDB, can be exported in the text files (csv format))
-- **time_series**:  Time series data which is the results of i-SAS Sub-packages.
+- **time_series**:  Time series data which is the results of i-SAS Subpackages.
 
 ## Directory structure
 
@@ -446,7 +446,7 @@ graph_edge_id | connection1 | connection2 | ...
 ## Dynamic Data
 
 ### time_series_data [TSDBMS]
-Time series data which is the results of i-SAS Sub-packages.
+Time series data which is the results of i-SAS Subpackages.
 
 *Example*
 
