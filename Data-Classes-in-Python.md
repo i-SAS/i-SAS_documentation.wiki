@@ -1,3 +1,8 @@
+# Overview
+
+Static data and dynamic data are managed data classes in Python.
+They are inputs and outputs of i-SAS Subpackages.
+
 # Static data
 
 Static data is data that is set at once before running the call process.
