@@ -52,6 +52,7 @@ RDBMS (PostgreSQL / Sqlite)
 - **000_time_series_dependencies**: Dependencies among the time series data.
 - **010_time_series_metadata**: Metadata of the time series data.
 - **011_time_series_structural_models**: Correspondence between the time series data and the structural models.
+- **013_time_series_sensors**: Correspondence between the time series data and the sensors.
 - **020_instance_metadata**: Metadata of the model instances.
 - **021_instance_inputs**: Metadata of the inputs to the model instance.
 - **022_instance_outputs**: Metadata of the outputs from the model instance.
@@ -108,6 +109,7 @@ Datadrive (in the Docker container)
  │     ├─ 000_time_series_dependencies.csv
  │     ├─ 010_time_series_metadata.csv
  │     ├─ 011_time_series_structural_models.csv
+ │     ├─ 013_time_series_sensors.csv
  │     ├─ 020_instance_metadata.csv
  │     ├─ 021_instance_inputs.csv
  │     ├─ 022_instance_outputs.csv
@@ -124,7 +126,72 @@ Datadrive (in the Docker container)
 ```
 
 ## Entity-relationship Diagram
-### RDBMS of static data (WIP)
+### RDBMS of static data
+```mermaid
+erDiagram
+    t000["000_time_series_dependencies"] {
+        INT id PK
+        VARCHAR(255) service_name
+        TIMESTAMP batch_timestamp
+        VARCHAR(255) import_data_name
+        VARCHAR(255) import_service_name
+        TIMESTAMP import_batch_timestamp
+    }
+    t010["010_time_series_metadata"] {
+        VARCHAR(255) data_name PK
+        VARCHAR(255) sensor_name
+        VARCHAR(255) coord_sys
+    }
+    t011["011_time_series_structural_models"] {
+        INT id PK
+        VARCHAR(255) data_name FK
+        VARCHAR(255) structural_model_name FK
+        VARCHAR(255) component_name
+    }
+    t013["013_time_series_sensors"]{
+        INT id PK
+        VARCHAR(255) data_name FK
+        VARCHAR(255) sensor FK
+    }
+    t020["020_instance_metadata"]{
+        VARCHAR(255) instance_name PK
+        VARCHAR(255) model_name
+    }
+    t021["021_instance_inputs"]{
+        INT id PK
+        VARCHAR(255) instance_name FK
+        VARCHAR(255) data_name
+    }
+    t022["022_instance_outputs"]{
+        INT id PK
+        VARCHAR(255) instance_name FK
+        VARCHAR(255) data_name
+    }
+    t030["030_sensor_metadata"]{
+        VARCHAR(255) sensor_name PK
+        BOOLEAN locational
+        BOOLEAN directional
+    }
+    t032["032_sensors_structural_models"]{
+        INT id PK
+        VARCHAR(255) sensor_name FK
+        VARCHAR(255) structural_model_name FK
+        VARCHAR(255) component_name
+    }
+    t040["040_structural_model_metadata"]{
+        VARCHAR(255) structural_model_name PK
+        VARCHAR(255) model_type
+    }
+
+    t010 ||--o{ t011 : contains
+    t010 ||--o| t013 : contains
+    t020 ||--o{ t021 : contains
+    t020 ||--o{ t022 : contains
+    t030 ||--o{ t032 : contains
+    t030 ||--o{ t013 : allows
+    t040 ||--o{ t011 : allows
+    t040 ||--o{ t032 : allows
+```
 
 # Details
 
@@ -155,14 +222,14 @@ Configuration data about the one service.
 Dependencies among the time series data.
 The data is basically generated automatically by the program.
 
-Columns | Type | Desclipsion
---- | --- | ---
-id | INT | Unique ID. (PRIMARY KEY)
-service_name | VARCHAR(255) | The name of the service.
-batch_timestamp | TIMESTAMP | The timestamp of the batch.
-import_data_name | VARCHAR(255) | A name of the time series data imported to process the batch.
-import_service_name | VARCHAR(255) | A name of other service imported to process the batch.
-import_batch_timestamp | TIMESTAMP | A timestamp of other batch imported to process the batch.
+Key | Desclipsion
+--- | ---
+id | Unique ID.
+service_name | The name of the service.
+batch_timestamp | The timestamp of the batch.
+import_data_name | A name of the time series data imported to process the batch.
+import_service_name | A name of other service imported to process the batch.
+import_batch_timestamp | A timestamp of other batch imported to process the batch.
 
 *Example*
 
@@ -174,11 +241,11 @@ id | service_name | batch_timestamp | import_data_name | import_service_name | i
 ### 010_time_series_metadata [RDBMS]
 Metadata of the time series data.
 
-Columns | Type | Desclipsion
---- | --- | ---
-data_name | VARCHAR(255) | The name of the time series data. (PRIMARY KEY)
-sensor_name | VARCHAR(255) | A name of the sensor measuring the time series data.
-coord_sys | VARCHAR(255) | A name of the coordinate system of the time series data.
+Key | Desclipsion
+--- | ---
+data_name | The name of the time series data.
+sensor_name | A name of the sensor measuring the time series data.
+coord_sys | A name of the coordinate system of the time series data.
 
 *Example*
 
@@ -190,12 +257,12 @@ acceleration | accelerometer | global
 ### 011_time_series_structural_models [RDBMS]
 Correspondence between the time series data and the structural models.
 
-Columns | Type | Desclipsion
---- | --- | ---
-id | INT | Unique ID. (PRIMARY KEY)
-data_name | VARCHAR(255) | A name of the time series data.
-structural_model_name | VARCHAR(255) | A name of the structural model according to the time series data.
-component_name | VARCHAR(255) | A name of the strcutural model component.
+Key | Desclipsion
+--- | ---
+id | Unique ID.
+data_name | A name of the time series data.
+structural_model_name | A name of the structural model according to the time series data.
+component_name | A name of the strcutural model component.
 
 *Example*
 
@@ -219,14 +286,30 @@ data_id | fe_elem_id | r1 | r2 | r3
 - `fe_elem_id` depends on structural model component (e.g. `fe_node_id`) according to the time series data.
 - `r1`, `r2`, and `r3` are optional.
 
+### 013_time_series_sensors [RDBMS]
+Correspondence between the time series data and the sensors.
+
+Key | Type | Desclipsion
+--- | ---
+id | Unique ID. (PRIMARY KEY)
+data_name | A name of the time series data.
+sensor | A name of the sensor according to the time series data.
+
+*Example*
+
+id | data_name | sensor
+--- | --- | ---
+1 | rosette_strain | rosette
+2 | acceleration | accelerometer
+
 ### 020_instance_metadata [RDBMS]
 Metadata of the model instances.
 The data is basically generated automatically by the program.
 
-Columns | Type | Desclipsion
---- | --- | ---
-instance_name | VARCHAR(255) | The name of the model instance. (PRIMARY KEY)
-model_name | VARCHAR(255) | A name of the model.
+Key | Desclipsion
+--- | ---
+instance_name | The name of the model instance.
+model_name | A name of the model.
 
 *Example*
 
@@ -240,11 +323,11 @@ analysis_a | iFEM
 Metadata of the inputs to the model instance.
 The data is basically generated automatically by the program.
 
-Columns | Type | Desclipsion
+Key | Desclipsion
 --- | --- | ---
-id | INT | Unique ID. (PRIMARY KEY)
-instance_name | VARCHAR(255) | A name of the model instance.
-data_name | VARCHAR(255) | A name of the time series data, inputting to the model instance.
+id | Unique ID.
+instance_name | A name of the model instance.
+data_name | A name of the time series data, inputting to the model instance.
 
 *Example*
 
@@ -257,11 +340,11 @@ analysis_a | acceleration
 Metadata of the outputs from the model instance.
 The data is basically generated automatically by the program.
 
-Columns | Type | Desclipsion
---- | --- | ---
-id | INT | Unique ID. (PRIMARY KEY)
-instance_name | VARCHAR(255) | A name of the model instance.
-data_name | VARCHAR(255) | A name of the time series data, outputting from the model instance.
+Key | Desclipsion
+--- | ---
+id | Unique ID.
+instance_name | A name of the model instance.
+data_name | A name of the time series data, outputting from the model instance.
 
 *Example*
 
@@ -273,11 +356,11 @@ analysis_a | analysed_displacement
 ### 030_sensor_metadata [RDBMS]
 Metadata of the sensors.
 
-Columns | Type | Desclipsion
---- | --- | ---
-sensor_name | VARCHAR(255) | The name of the sensor. (PRIMARY KEY)
-locational | BOOLEAN | A flag if the sensor is locational.
-directional | BOOLEAN | A flag if the sensor is directional.
+Key | Desclipsion
+--- | ---
+sensor_name | The name of the sensor.
+locational | A flag if the sensor is locational.
+directional | A flag if the sensor is directional.
 
 *Example*
 
@@ -304,12 +387,12 @@ sensor_id | x | y | z | direction_x | direction_y | direction_z
 ### 032_sensors_structural_models [RDBMS]
 Correspondence between the sensors and the structural models.
 
-Columns | Type | Desclipsion
---- | --- | ---
-id | INT | Unique ID. (PRIMARY KEY)
-sensor_name | VARCHAR(255) | A name of the sensor.
-structural_model_name | VARCHAR(255) | A name of the structural model according to the sensor.
-component_name | VARCHAR(255) | A name of the structural model component.
+Key | Desclipsion
+--- | ---
+id | Unique ID.
+sensor_name | A name of the sensor.
+structural_model_name | A name of the structural model according to the sensor.
+component_name | A name of the structural model component.
 
 *Example*
 
@@ -335,10 +418,10 @@ sensor_id | fe_elem_id | r1 | r2 | r3
 ### 040_structural_model_metadata [RDBMS]
 Metadata of the structural models.
 
-Columns | Type | Desclipsion
---- | --- | ---
-structural_model_name | VARCHAR(255) | The name of the structural model. (PRIMARY KEY)
-model_type | VARCHAR(255) | A type of the model.
+Key | Desclipsion
+--- | ---
+structural_model_name | The name of the structural model. (PRIMARY KEY)
+model_type | A type of the model.
 
 *Example*
 
