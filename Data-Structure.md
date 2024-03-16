@@ -120,7 +120,7 @@ Datadrive (in the Docker container)
     ├─ init_db/  # initial data files to be uploaded to TSDBMS
     │  ├─ {data_name}.csv
     │  └─ ...
-    └─ time_series/  # exported data
+    └─ exported_time_series/  # exported data
        ├─ {data_name}.csv
        └─ ...
 ```
