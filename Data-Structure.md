@@ -49,7 +49,9 @@ Text files (YAML format)
 
 ### Static data
 RDBMS (PostgreSQL / Sqlite)
-- **000_time_series_dependencies**: Dependencies among the time series data.
+- **000_time_series_batch_metadata**: Metadata of the batch of the time series data.
+- **001_time_series_batch_dependencies**: Dependencies among the batch of the time series data.
+- **002_time_series_batch_dependencies_time_series**: Correspondence between the dependencies and the time series data.
 - **010_time_series_metadata**: Metadata of the time series data.
 - **011_time_series_structural_models**: Correspondence between the time series data and the structural models.
 - **013_time_series_sensors**: Correspondence between the time series data and the sensors.
@@ -106,7 +108,9 @@ Datadrive (in the Docker container)
  │  ├─ external_files/
  │  │  └─ ...
  │  └─ init_db/  # initial data files to be uploaded to RDBMS
- │     ├─ 000_time_series_dependencies.csv
+ │     ├─ 000_time_series_batch_metadata.csv
+ │     ├─ 001_time_series_batch_dependencies.csv
+ │     ├─ 002_time_series_batch_dependencies_time_series.csv
  │     ├─ 010_time_series_metadata.csv
  │     ├─ 011_time_series_structural_models.csv
  │     ├─ 013_time_series_sensors.csv
@@ -129,7 +133,7 @@ Datadrive (in the Docker container)
 ### RDBMS of static data
 ```mermaid
 erDiagram
-    t000["000_time_series_batch"] {
+    t000["000_time_series_batch_metadata"] {
         INT id PK
         VARCHAR(255) service_name
         TIMESTAMP batch_timestamp
@@ -142,7 +146,7 @@ erDiagram
     t002["002_time_series_batch_dependencies_time_series"] {
         INT id PK
         INT dependency_id FK
-        VARCHAR(255) dependent_data_name
+        VARCHAR(255) dependent_data_name FK
     }
     t010["010_time_series_metadata"] {
         VARCHAR(255) data_name PK
