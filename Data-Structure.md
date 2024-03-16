@@ -133,7 +133,7 @@ erDiagram
         INT id PK
         VARCHAR(255) service_name
         TIMESTAMP batch_timestamp
-        VARCHAR(255) import_data_name
+        VARCHAR(255) import_data_name FK
         VARCHAR(255) import_service_name
         TIMESTAMP import_batch_timestamp
     }
@@ -188,6 +188,7 @@ erDiagram
     t020 ||--o{ t021 : contains
     t020 ||--o{ t022 : contains
     t030 ||--o{ t032 : contains
+    t010 ||--o{ t000 : allows    
     t010 ||--o{ t021 : allows
     t022 ||--|| t010 : belongs
     t030 ||--o{ t013 : allows
