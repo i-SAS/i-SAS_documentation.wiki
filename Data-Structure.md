@@ -139,7 +139,7 @@ erDiagram
         INT batch_id FK
         INT dependent_batch_id FK
     }
-    t002["002_time_series_batch_dependencies"] {
+    t002["002_time_series_batch_dependencies_time_series"] {
         INT id PK
         INT dependency_id FK
         VARCHAR(255) dependent_data_name
@@ -190,12 +190,13 @@ erDiagram
     }
 
     t000 ||--o{ t001 : "contains, allows"
+    t001 ||--o{ t002 : contains
     t010 ||--o{ t011 : contains
     t010 ||--o| t013 : contains
     t020 ||--o{ t021 : contains
     t020 ||--o{ t022 : contains
     t030 ||--o{ t032 : contains
-    t010 ||--o{ t000 : allows    
+    t010 ||--o{ t002 : allows    
     t010 ||--o{ t021 : allows
     t022 ||--|| t010 : belongs
     t030 ||--o{ t013 : allows
