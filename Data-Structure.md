@@ -160,12 +160,12 @@ erDiagram
     t021["021_instance_inputs"]{
         INT id PK
         VARCHAR(255) instance_name FK
-        VARCHAR(255) data_name
+        VARCHAR(255) data_name FK
     }
     t022["022_instance_outputs"]{
         INT id PK
         VARCHAR(255) instance_name FK
-        VARCHAR(255) data_name
+        VARCHAR(255) data_name FK
     }
     t030["030_sensor_metadata"]{
         VARCHAR(255) sensor_name PK
@@ -188,6 +188,8 @@ erDiagram
     t020 ||--o{ t021 : contains
     t020 ||--o{ t022 : contains
     t030 ||--o{ t032 : contains
+    t010 ||--o{ t021 : allows
+    t022 ||--|| t010 : belongs
     t030 ||--o{ t013 : allows
     t040 ||--o{ t011 : allows
     t040 ||--o{ t032 : allows
