@@ -129,17 +129,23 @@ Datadrive (in the Docker container)
 ### RDBMS of static data
 ```mermaid
 erDiagram
-    t000["000_time_series_dependencies"] {
+    t000["000_time_series_batch"] {
         INT id PK
         VARCHAR(255) service_name
         TIMESTAMP batch_timestamp
-        VARCHAR(255) import_data_name FK
-        VARCHAR(255) import_service_name
-        TIMESTAMP import_batch_timestamp
+    }
+    t001["001_time_series_batch_dependencies"] {
+        INT id PK
+        INT batch_id FK
+        INT dependent_batch_id FK
+    }
+    t002["002_time_series_batch_dependencies"] {
+        INT id PK
+        INT dependency_id FK
+        VARCHAR(255) dependent_data_name
     }
     t010["010_time_series_metadata"] {
         VARCHAR(255) data_name PK
-        VARCHAR(255) sensor_name
         VARCHAR(255) coord_sys
     }
     t011["011_time_series_structural_models"] {
@@ -151,7 +157,7 @@ erDiagram
     t013["013_time_series_sensors"]{
         INT id PK
         VARCHAR(255) data_name FK
-        VARCHAR(255) sensor FK
+        VARCHAR(255) sensor_name FK
     }
     t020["020_instance_metadata"]{
         VARCHAR(255) instance_name PK
@@ -183,6 +189,7 @@ erDiagram
         VARCHAR(255) model_type
     }
 
+    t000 ||--o{ t001 : "contains, allows"
     t010 ||--o{ t011 : contains
     t010 ||--o| t013 : contains
     t020 ||--o{ t021 : contains
@@ -247,7 +254,6 @@ Metadata of the time series data.
 Key | Desclipsion
 --- | ---
 data_name | The name of the time series data.
-sensor_name | A name of the sensor measuring the time series data.
 coord_sys | A name of the coordinate system of the time series data.
 
 *Example*
@@ -296,7 +302,7 @@ Key | Type | Desclipsion
 --- | ---
 id | Unique ID. (PRIMARY KEY)
 data_name | A name of the time series data.
-sensor | A name of the sensor according to the time series data.
+sensor_name | A name of the sensor according to the time series data.
 
 *Example*
 
