@@ -8,7 +8,7 @@
 
 # Manuals
 - Technology Stack
-- i-SAS Process
+- [Process](https://github.com/i-SAS/i-SAS_documentation/wiki/Process)
 - [Data Structure](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Structure)
 - [Data classes in Python](https://github.com/i-SAS/i-SAS_documentation/wiki/Data-Classes-in-Python)
 
