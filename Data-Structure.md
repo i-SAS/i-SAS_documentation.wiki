@@ -48,10 +48,10 @@ Text files (YAML format)
 - **service config**: Configuration data about the one service.
 
 ### Static data
-RDBMS (PostgreSQL / Sqlite)
-- **000_time_series_batch_metadata**: Metadata of the batch of the time series data.
-- **001_time_series_batch_dependencies**: Dependencies among the batch of the time series data.
-- **002_time_series_batch_dependencies_time_series**: Correspondence between the dependencies and the time series data.
+RDBMS (PostgreSQL)
+- **000_service_metadata**: Metadata of the service.
+- **001_time_series_batch_metadata**: Metadata of the batch of the time series data.
+- **002_time_series_batch_dependencies**: Dependencies among the batch of the time series data.
 - **010_time_series_metadata**: Metadata of the time series data.
 - **011_time_series_structural_models**: Correspondence between the time series data and the structural models.
 - **013_time_series_sensors**: Correspondence between the time series data and the sensors.
@@ -108,9 +108,9 @@ Datadrive (in the Docker container)
  │  ├─ external_files/
  │  │  └─ ...
  │  └─ init_db/  # initial data files to be uploaded to RDBMS
- │     ├─ 000_time_series_batch_metadata.csv
- │     ├─ 001_time_series_batch_dependencies.csv
- │     ├─ 002_time_series_batch_dependencies_time_series.csv
+ │     ├─ 000_service_metadata.csv
+ │     ├─ 001_time_series_batch_metadata.csv
+ │     ├─ 002_time_series_batch_dependencies.csv
  │     ├─ 010_time_series_metadata.csv
  │     ├─ 011_time_series_structural_models.csv
  │     ├─ 013_time_series_sensors.csv
@@ -133,20 +133,18 @@ Datadrive (in the Docker container)
 ### RDBMS of static data
 ```mermaid
 erDiagram
-    t000["000_time_series_batch_metadata"] {
+    t000["000_service_metadata"] {
+        VARCHAR(255) service_name PK
+    }
+    t001["001_time_series_batch_metadata"] {
         INT id PK
-        VARCHAR(255) service_name
+        VARCHAR(255) service_name FK
         TIMESTAMP batch_timestamp
     }
-    t001["001_time_series_batch_dependencies"] {
+    t002["002_time_series_batch_dependencies"] {
         INT id PK
         INT batch_id FK
         INT dependent_batch_id FK
-    }
-    t002["002_time_series_batch_dependencies_time_series"] {
-        INT id PK
-        INT dependency_id FK
-        VARCHAR(255) dependent_data_name FK
     }
     t010["010_time_series_metadata"] {
         VARCHAR(255) data_name PK
@@ -166,6 +164,7 @@ erDiagram
     t020["020_instance_metadata"]{
         VARCHAR(255) instance_name PK
         VARCHAR(255) model_name
+        VARCHAR(255) service_name FK
     }
     t021["021_instance_inputs"]{
         INT id PK
@@ -193,14 +192,14 @@ erDiagram
         VARCHAR(255) model_type
     }
 
-    t000 ||--o{ t001 : "contains, allows"
-    t001 ||--o{ t002 : contains
+    t000 ||--|{ t001 : allows
+    t001 ||--o{ t002 : "contains, allows"
+    t000 ||--|{ t020 : allows
     t010 ||--o{ t011 : contains
     t010 ||--o| t013 : contains
     t020 ||--o{ t021 : contains
     t020 ||--o{ t022 : contains
     t030 ||--o{ t032 : contains
-    t010 ||--o{ t002 : allows    
     t010 ||--o{ t021 : allows
     t022 ||--|| t010 : belongs
     t030 ||--o{ t013 : allows
@@ -233,25 +232,51 @@ Configuration data about the one service.
 ```
 
 ## Static Data
-### 000_time_series_dependencies [RDBMS]
-Dependencies among the time series data.
-The data is basically generated automatically by the program.
+### 000_service_metadata [RDBMS]
+Metadata of the service.
+
+Key | Desclipsion
+--- | ---
+service_name | The name of the service.
+
+*Example*
+
+service_name |
+--- |
+measurement |
+analysis |
+
+
+### 001_time_series_batch_metadata [RDBMS]
+Metadata of the batch of the time series data.
 
 Key | Desclipsion
 --- | ---
 id | Unique ID.
-service_name | The name of the service.
+service_name | A name of the service calculating the batch.
 batch_timestamp | The timestamp of the batch.
-import_data_name | A name of the time series data imported to process the batch.
-import_service_name | A name of other service imported to process the batch.
-import_batch_timestamp | A timestamp of other batch imported to process the batch.
+
+id | service_name | batch_timestamp
+--- | --- | ---
+1 | measurement | xx
+2 | analysis | xx
+3 | analysis | xx
+
+### 002_time_series_batch_dependencies]
+Dependencies among the time series data.
+
+Key | Desclipsion
+--- | ---
+id | Unique ID.
+batch_id | ID of the target batch.
+dependent_batch_id | ID of a batch the target batch depending on.
 
 *Example*
 
-id | service_name | batch_timestamp | import_data_name | import_service_name | import_batch_timestamp
---- | --- | --- | --- | --- | ---
-1 | analysis | xx | measurement_strain | measurement | xx
-2 | analysis | xx | measurement_displacement | measurement | xx
+id | batch_id | dependent_batch_id
+--- | --- | ---
+1 | 2 | 1
+2 | 3 | 1
 
 ### 010_time_series_metadata [RDBMS]
 Metadata of the time series data.
@@ -318,7 +343,6 @@ id | data_name | sensor
 
 ### 020_instance_metadata [RDBMS]
 Metadata of the model instances.
-The data is basically generated automatically by the program.
 
 Key | Desclipsion
 --- | ---
@@ -335,7 +359,6 @@ analysis_a | iFEM
 
 ### 021_instance_inputs [RDBMS]
 Metadata of the inputs to the model instance.
-The data is basically generated automatically by the program.
 
 Key | Desclipsion
 --- | --- | ---
@@ -352,7 +375,6 @@ analysis_a | acceleration
 
 ### 022_instance_outputs [RDBMS]
 Metadata of the outputs from the model instance.
-The data is basically generated automatically by the program.
 
 Key | Desclipsion
 --- | ---
