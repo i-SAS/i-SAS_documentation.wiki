@@ -50,6 +50,6 @@ sequenceDiagram
     Interface -->> User: dynamic_data
 ```
 
-## Projcet Sequence (WIP)
+## Project Sequence (WIP)
 ```mermaid
 ```
