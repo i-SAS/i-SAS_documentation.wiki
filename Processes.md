@@ -31,7 +31,7 @@ sequenceDiagram
     Interface -->> User: dynamic_data
 ```
 
-## Project Sequence (WIP)
+## Project Sequence
 ```mermaid
 sequenceDiagram
     actor User
