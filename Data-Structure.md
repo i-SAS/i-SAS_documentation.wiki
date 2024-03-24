@@ -526,12 +526,12 @@ fe_connection
 
 *Example*
 
-fe_connection_id | fe_node_id | fe_elem_id | thickness
+fe_connection_id | fe_node_id | fe_elem_id | fe_node_order | thickness
 -- | -- | -- | --
-1 | 1 | 1 | 0.1
-2 | 2 | 1 | 0.1
-3 | 3 | 1 | 0.1
-4 | 4 | 1 | 0.1
+1 | 1 | 1 | 1 | 0.1
+2 | 2 | 1 | 2 | 0.1
+3 | 3 | 1 | 3 | 0.1
+4 | 4 | 1 | 4 | 0.1
 
 fe_constraint
 
