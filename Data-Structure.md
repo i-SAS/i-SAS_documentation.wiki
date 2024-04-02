@@ -265,7 +265,7 @@ id | service_name | batch_timestamp
 2 | analysis | xx
 3 | analysis | xx
 
-### 002_time_series_batch_dependencies]
+### 002_time_series_batch_dependencies [RDBMS]
 Dependencies among the time series data.
 
 Key | Desclipsion
@@ -331,7 +331,7 @@ data_id | fe_elem_id | r1 | r2 | r3
 ### 013_time_series_sensors [RDBMS]
 Correspondence between the time series data and the sensors.
 
-Key | Type | Desclipsion
+Key | Desclipsion
 --- | ---
 id | Unique ID. (PRIMARY KEY)
 data_name | A name of the time series data.
@@ -364,7 +364,7 @@ analysis_a | iFEM
 Metadata of the inputs to the model instance.
 
 Key | Desclipsion
---- | --- | ---
+--- | ---
 id | Unique ID.
 instance_name | A name of the model instance.
 data_name | A name of the time series data, inputting to the model instance.
@@ -436,7 +436,7 @@ component_name | A name of the structural model component.
 *Example*
 
 sensor_name | structural_model_name | component_name
--- | -- | -- | -- | -- | --
+-- | -- | --
 test_sensor | model_ship | fe_elem
 
 ### 033_sensor_structural_model_connections [Text file (CSV format)]
