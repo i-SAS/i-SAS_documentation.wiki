@@ -50,8 +50,6 @@ Text files (YAML format)
 ### Static data
 RDBMS (PostgreSQL)
 - **000_service_metadata**: Metadata of the service.
-- **001_time_series_batch_metadata**: Metadata of the batch of the time series data.
-- **002_time_series_batch_dependencies**: Dependencies among the batch of the time series data.
 - **010_time_series_metadata**: Metadata of the time series data.
 - **011_time_series_structural_models**: Correspondence between the time series data and the structural models.
 - **013_time_series_sensors**: Correspondence between the time series data and the sensors.
@@ -69,6 +67,10 @@ Text files (CSV format)
 - **041_structural_models**: Entities of structural models. (e.g. fe_node, fe_elem, graph_node, graph_edge, eigen_value, eigen_vector...)
 
 ### Dynamic data
+RDBMS (PostgreSQL)
+- **001_time_series_batch_metadata**: Metadata of the batch of the time series data.
+- **002_time_series_batch_dependencies**: Dependencies among the batch of the time series data.
+
 TSDBMS (InfluxDB, can be exported in the text files (csv format))
 - **time_series**:  Time series data which is the results of i-SAS Subpackages.
 
