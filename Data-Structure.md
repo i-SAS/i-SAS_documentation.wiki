@@ -255,15 +255,15 @@ Metadata of the batch of the time series data.
 
 Key | Desclipsion
 --- | ---
-id | Unique ID.
+id | Unique ID. {service_name}_{batch_timestamp}
 service_name | A name of the service calculating the batch.
 batch_timestamp | The timestamp of the batch.
 
 id | service_name | batch_timestamp
 --- | --- | ---
-1 | measurement | xx
-2 | analysis | xx
-3 | analysis | xx
+measurement_xx | measurement | xx
+analysis_yy | analysis | yy
+analysis_zz | analysis | zz
 
 ### 002_time_series_batch_dependencies [RDBMS]
 Dependencies among the time series data.
@@ -278,8 +278,8 @@ dependent_batch_id | ID of a batch the target batch depending on.
 
 id | batch_id | dependent_batch_id
 --- | --- | ---
-1 | 2 | 1
-2 | 3 | 1
+1 | analysis_yy | measurement_xx
+2 | analysis_zz | measurement_xx
 
 ### 010_time_series_metadata [RDBMS]
 Metadata of the time series data.
