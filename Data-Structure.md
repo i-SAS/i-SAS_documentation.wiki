@@ -140,14 +140,14 @@ erDiagram
         VARCHAR(255) service_name PK
     }
     t001["001_time_series_batch_metadata"] {
-        INT id PK
+        VARCHAR(255) id PK
         VARCHAR(255) service_name FK
         TIMESTAMP batch_timestamp
     }
     t002["002_time_series_batch_dependencies"] {
         INT id PK
-        INT batch_id FK
-        INT dependent_batch_id FK
+        VARCHAR(255) batch_id FK
+        VARCHAR(255) dependent_batch_id FK
     }
     t010["010_time_series_metadata"] {
         VARCHAR(255) data_name PK
