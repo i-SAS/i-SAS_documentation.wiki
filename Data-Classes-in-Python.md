@@ -247,7 +247,7 @@ Attributes | Type | Description
 id | int \| None |  The ID of the relationship.
 
 
-# Dynamic data (time series data)
+# Dynamic data
 
 Dynamic data is data that is updated in the call process.
 
@@ -259,10 +259,24 @@ Data　class has attributes including other dataclass as below.
 
 The overview of each data　class is followings.
 
-1. **TimeSeriesData**: 
-2. **TimeSeriesBatchMetadata**: 
+1. **DynamicData**:
+2. **TimeSeriesData**: 
+3. **TimeSeriesBatchMetadata**: 
 
-## 1. TimeSeriesData
+## 1. DynamicData
+
+### Attributes
+
+Attributes | Type | Description
+--- | --- | ---
+
+
+## 2. TimeSeriesData
+### Attributes
+
+Attributes | Type | Description
+--- | --- | ---
+
 
 Example (columns is data_id).
 
@@ -273,4 +287,9 @@ time(UNIX time) | 1 | 2 | 3 | 4 | 5 | ...
 . | 0 | 0 | 0 | 0 | 0 | ...
 ... | ... | ... | ... | ... | ... | ...
 
-## 2. TimeSeriesBatchMetadata
+## 3. TimeSeriesBatchMetadata
+### Attributes
+
+Attributes | Type | Description
+--- | --- | ---
+
