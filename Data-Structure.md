@@ -92,8 +92,9 @@ flowchart TD
     db1 --> c3'
     db2 --> c3'
     c3' --> dashboard1'
-    db1 -.data transfer at port.-> db3
-    db2 -.data transfer at port.-> db4
+    Onboard -.Transfer data at port.-> Offboard
+%%    db1 -.Transfer at port.-> db3
+%%    db2 -.Transfer at port.-> db4
     db3 --> c5
     c5 --> db3
     db3 --> c6
