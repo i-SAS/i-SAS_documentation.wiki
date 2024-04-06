@@ -259,33 +259,45 @@ Data　class has attributes including other dataclass as below.
 
 The overview of each data　class is followings.
 
-1. **DynamicData**:
-2. **TimeSeriesData**: 
-3. **TimeSeriesBatchMetadata**: 
+1. **DynamicData**: Top dataclass for dynamic data, whose attributes including all dataclass of dynamic data.
+2. **TimeSeriesData**: Entities about time-series data.
+3. **TimeSeriesBatchMetadata**: Metadata of the batch of time-series data.
 
 ## 1. DynamicData
+Top dataclass for dynamic data, whose attributes including all dataclass of dynamic data.
 
 ### Attributes
 
 Attributes | Type | Description
 --- | --- | ---
-
+time_series_data | dict[str, TimeSeriesData] | Entities about time-series data. The key is data name.
+time_series_batch_metadata | dict[str, TimeSeriesBatchMetadata] | Metadata of the batch of time-series data. The key is batch ID.
 
 ## 2. TimeSeriesData
+Entities about time-series data.
+
 ### Attributes
 
 Attributes | Type | Description
 --- | --- | ---
+fields | pd.DataFrame | Entities about time-series data.
+tags | pd.DataFrame | Tags according to the time-series record. `batch_id`, `service_name` and `batch_timestamp`.
 
 
-Example (columns is data_id).
+Example of fields.
 
-time(UNIX time) | 1 | 2 | 3 | 4 | 5 | ...
-:-- | :-- |:-- | :-- |:-- |:-- | --
-. | 1 | 1 | 1 | 1 | 1 | ...
-. | 2 | 0 | 0 | 0 | 0 | ...
-. | 0 | 0 | 0 | 0 | 0 | ...
-... | ... | ... | ... | ... | ... | ...
+time(UNIX time) | batch_id | service_name | batch_timestamp | 1 | 2 | 3 | 4 | 5 | ...
+:-- | --- | --- | --- | :-- |:-- | :-- |:-- |:-- | --
+. | mesurement_xx | measurement | xx | 1 | 1 | 1 | 1 | 1 | ...
+. | mesurement_xx | measurement | xx |  2 | 0 | 0 | 0 | 0 | ...
+. | mesurement_xx | measurement | xx |  0 | 0 | 0 | 0 | 0 | ...
+... | ... | ... | ... | ... | ... | ... | ... | ... | ...
+
+- batch_id
+- service_name
+- batch_timestamp
+- The otehr columns is data_id.
+- The index is timestamp.
 
 ## 3. TimeSeriesBatchMetadata
 ### Attributes
