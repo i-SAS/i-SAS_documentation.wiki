@@ -80,3 +80,46 @@ Execute the following command in the container,　and access the localhost URL o
 ```
 jupyter notebook --ip=0.0.0.0 --allow-root --no-browser --port=8888
 ```
+
+# 3. Configs
+Text files (YAML format)
+- **project config**: Configuration data about the whole project.
+- **service config**: Configuration data about the one service.
+
+Project repository
+```
+/i-SAS_project-{project_name}  # Managed on GitHub
+ ├─ development/
+ │  ├─ cfg/
+ │  │  └─ service.yml
+ │  └─ ...
+ └─ system/
+    ├─ project_base/
+    │  ├─ cfg/
+    │  │  └─project.yml
+    │  └─ ...
+    └─ ...
+```
+
+
+## Config
+
+### project config [Text file (YAML format)]
+Configuration data about the whole project.
+- Path: `{project_repository}/system/project_base/cfg/project.yml`
+
+*Example*
+
+```yaml
+
+```
+
+### service config [Text file (YAML format)]
+Configuration data about the one service.
+- Path: `{project_repository}/development/cfg/service.yml`
+
+*Example*
+
+```yaml
+
+```
