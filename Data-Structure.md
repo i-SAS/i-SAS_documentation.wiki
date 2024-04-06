@@ -29,10 +29,10 @@ We assume using properly three data systems for the actual DT project.
 Realtime Data System is used in real-time streaming between containers.
 It specializes in immediate one-way data communication, and the data is deleted every iteration.
 
-#### 2. On-board Data System (Optional)
+#### 2. Onboard Data System (Optional)
 If the on-boarding environment is under an unstable network, On-board Data System retains sensing and calculated data in short to medium term.
 
-#### 3. Off-board Data System
+#### 3. Offboard Data System
 Off-board Data System retains sensing and calculated data of multiple systems in long term.
 This data system can be utilized to share data among systems, analyze past data.
 It is assumed that data is transferred from on-board data systems to off-board data systems in a stable communication environment such as a wired environment.
@@ -42,22 +42,31 @@ It is assumed that data is transferred from on-board data systems to off-board d
 flowchart TD
     subgraph Onboard
         sensor([Sensor])
-        subgraph Onboard server for realtime streaming
+        camera([Caemra])
+        vms[VMS]
+        subgraph sub1 [Onboard server with Realtime Data System]
           c1[Measurement container]
           c2[Analysis container]
           c3[Visualization container]
           dashboard1([Dashboard for onboard])
         end
-        db1[(Onboard database)]
+        subgraph sub2 [Onboard server with Onbaord Data System]
+          c3'[Visualization container]
+          dashboard1'([Dashboard for onboard])
+        end
         subgraph Onboard server for offline
           c4[Analysis container]
 　　　　　　　　　　　　　　　　end
-        camera([Caemra])
-        vms[VMS]  
+        subgraph Onboard Data System
+          db2[(Onboard data strage)]
+          db1[(Onboard database)]
+        end  
     end
     subgraph Offboard
-        db2[(Offboard database)]
-        db3[(Offboard data strage)]
+        subgraph Offboard Data System
+          db3[(Offboard database)]
+          db4[(Offboard data strage)]
+        end
         subgraph Offboard server
           c5[Analysis container]
 　　　　　　　　　　　　　　　　end
@@ -67,23 +76,28 @@ flowchart TD
 　　　　　　　　　　　　　　　　end
     end
 
+    sub1 -.switch.- sub2
     sensor ==> c1
     c1 ==> c2
     c2 ==> c3
     c3 ==> dashboard1
     c1 --> db1
     db1 --> c4
+    db2 --> c4
     c4 --> db1
-    db1 --> c3
     camera ==> vms
     vms ==> c2
     vms ==> c3
-    db1 -.data transfer at port.-> db2
-    vms -.data transfer at port.-> db3
-    db2 --> c5
-    c5 --> db2
-    db2 --> c6
+    vms --> db2
+    db1 --> c3'
+    db2 --> c3'
+    c3' --> dashboard1'
+    db1 -.data transfer at port.-> db3
+    db2 -.data transfer at port.-> db4
+    db3 --> c5
+    c5 --> db3
     db3 --> c6
+    db4 --> c6
     c6 --> dashboard2
 ```
 
