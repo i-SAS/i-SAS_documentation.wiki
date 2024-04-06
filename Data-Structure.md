@@ -2,7 +2,7 @@
 
 i-SAS manages various data in the system, that is imported and exported by the i-SAS program.
 
-Note that some data must be created by the developer before the program can be executed.
+Note that some data must be created by the developer before executing the program.
 
 ## Range of i-SAS Data
 ### Definition
