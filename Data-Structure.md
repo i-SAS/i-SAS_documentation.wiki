@@ -51,26 +51,28 @@ flowchart TD
           dashboard1([Dashboard for onboard])
         end
         subgraph sub2 [Onboard server with Onbaord Data System]
+          direction TB
           c3'[Visualization container]
           dashboard1'([Dashboard for onboard])
         end
-        subgraph Onboard server for offline
+        subgraph sub3 [Onboard server for offline]
           c4[Analysis container]
 　　　　　　　　　　　　　　　　end
-        subgraph Onboard Data System
+        subgraph sub4 [Onboard Data System]
           db2[(Onboard data strage)]
           db1[(Onboard database)]
         end  
     end
     subgraph Offboard
-        subgraph Offboard Data System
+        subgraph sub5 [Offboard Data System]
           db3[(Offboard database)]
           db4[(Offboard data strage)]
         end
-        subgraph Offboard server
+        subgraph sub6 [Offboard server]
           c5[Analysis container]
 　　　　　　　　　　　　　　　　end
-        subgraph Offboard server
+        subgraph sub7 [Offboard server]
+          direction TB
           c6[Visualization container]
           dashboard2([Dashboard for offboard])
 　　　　　　　　　　　　　　　　end
@@ -86,19 +88,17 @@ flowchart TD
     db2 --> c4
     c4 --> db1
     camera ==> vms
-    vms ==> c2
-    vms ==> c3
+    vms ==> sub1
     vms --> db2
-    db1 --> c3'
-    db2 --> c3'
+    sub4 --> sub2
     c3' --> dashboard1'
     Onboard -.Transfer data at port.-> Offboard
 %%    db1 -.Transfer at port.-> db3
 %%    db2 -.Transfer at port.-> db4
     db3 --> c5
+    db4 --> c5
     c5 --> db3
-    db3 --> c6
-    db4 --> c6
+    sub5 --> sub7
     c6 --> dashboard2
 ```
 
