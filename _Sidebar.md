@@ -20,7 +20,6 @@
 - [Class Diagram](https://whimsical.com/9tAkwDHgTVGgFjyuFr64Uj)
 - System Diagram
   - [peoject-TestBench](https://miro.com/app/board/o9J_lLSJvXg=/)
-- [ERD](https://miro.com/app/board/o9J_lLR9kdU=/)
 
 # Repositories
 - [Repository links](https://github.com/i-SAS/i-SAS_documentation/wiki/Repositories)
