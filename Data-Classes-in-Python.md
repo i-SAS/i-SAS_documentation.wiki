@@ -256,12 +256,14 @@ Data　class has attributes including other dataclass as below.
 - DynamicData
   - TimeSeriesData
   - TimeSeriesBatchMetadata
+    - TimeSeriesBatchDependencies
 
 The overview of each data　class is followings.
 
 1. **DynamicData**: Top dataclass for dynamic data, whose attributes including all dataclass of dynamic data.
 2. **TimeSeriesData**: Entities about time-series data.
-3. **TimeSeriesBatchMetadata**: Metadata of the batch of time-series data.
+3. **TimeSeriesBatchMetadata**: Metadata of the batch of the time-series data.
+4. **TimeSeriesBatchDependencies**: Metadata of the dependencies of the time-series batch.
 
 ## 1. DynamicData
 Top dataclass for dynamic data, whose attributes including all dataclass of dynamic data.
@@ -293,15 +295,30 @@ time(UNIX time) | batch_id | service_name | batch_timestamp | 1 | 2 | 3 | 4 | 5 
 . | mesurement_xx | measurement | xx |  0 | 0 | 0 | 0 | 0 | ...
 ... | ... | ... | ... | ... | ... | ... | ... | ... | ...
 
-- batch_id
-- service_name
-- batch_timestamp
+- batch_id: The ID of the batch.
+- service_name: A name of the service.
+- batch_timestamp: A timestamp of the batch started.
 - The otehr columns is data_id.
 - The index is timestamp.
 
+
 ## 3. TimeSeriesBatchMetadata
+Metadata of the batch of the time-series data.
+
 ### Attributes
 
 Attributes | Type | Description
 --- | --- | ---
+service_name | str | A name of the service in whitch the batch calculated.
+batch_timestamp | np.datetime64 | A timestamp of the batch started.
+dependencies | dict[int, TimeSeriesBatchDependencies] | Metadata of the dependencies of the time-series batch. The key is ID of the dependent batch.
 
+
+## 4. TimeSeriesBatchDependencies
+Metadata of the dependencies of the time-series batch.
+
+### Attributes
+
+Attributes | Type | Description
+--- | --- | ---
+id | int \| None |  The ID of the relationship.
