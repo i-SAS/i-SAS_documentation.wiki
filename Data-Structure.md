@@ -311,38 +311,6 @@ service_name |
 measurement |
 analysis |
 
-
-### 001_time_series_batch_metadata [RDBMS]
-Metadata of the batch of the time series data.
-
-Key | Desclipsion
---- | ---
-id | Unique ID. {service_name}_{batch_timestamp}
-service_name | A name of the service calculating the batch.
-batch_timestamp | The timestamp of the batch.
-
-id | service_name | batch_timestamp
---- | --- | ---
-measurement_xx | measurement | xx
-analysis_yy | analysis | yy
-analysis_zz | analysis | zz
-
-### 002_time_series_batch_dependencies [RDBMS]
-Dependencies among the time series data.
-
-Key | Desclipsion
---- | ---
-id | Unique ID.
-batch_id | ID of the target batch.
-dependent_batch_id | ID of a batch the target batch depending on.
-
-*Example*
-
-id | batch_id | dependent_batch_id
---- | --- | ---
-1 | analysis_yy | measurement_xx
-2 | analysis_zz | measurement_xx
-
 ### 010_time_series_metadata [RDBMS]
 Metadata of the time series data.
 
@@ -638,6 +606,36 @@ graph_edge_id | connection1 | connection2 | ...
 
 
 ## Dynamic Data
+### 001_time_series_batch_metadata [RDBMS]
+Metadata of the batch of the time series data.
+
+Key | Desclipsion
+--- | ---
+id | Unique ID. {service_name}_{batch_timestamp}
+service_name | A name of the service calculating the batch.
+batch_timestamp | The timestamp of the batch.
+
+id | service_name | batch_timestamp
+--- | --- | ---
+measurement_xx | measurement | xx
+analysis_yy | analysis | yy
+analysis_zz | analysis | zz
+
+### 002_time_series_batch_dependencies [RDBMS]
+Dependencies among the time series data.
+
+Key | Desclipsion
+--- | ---
+id | Unique ID.
+batch_id | ID of the target batch.
+dependent_batch_id | ID of a batch the target batch depending on.
+
+*Example*
+
+id | batch_id | dependent_batch_id
+--- | --- | ---
+1 | analysis_yy | measurement_xx
+2 | analysis_zz | measurement_xx
 
 ### time_series_data [TSDBMS]
 Time series data which is the results of i-SAS Subpackages.
