@@ -3,113 +3,101 @@
 Static data and dynamic data are managed data classes in Python.
 They are inputs and outputs of i-SAS Subpackages.
 
+These data classes are reversible to i-SAS Data.
+
 # Static data
 
 Static data is data that is set at once before running the call process.
 
-There are four static data in i-SAS.
-1. **time_series_metadata**: Metadata according to time series data.
-2. **instance_metadata**: Metadata according to model instances.
-3. **sensors**: Entities and metadata about sensors. 
-4. **structural_models**: Entities and metadata about structural models. 
+Data　class has attributes including other dataclass as below.
 
-## 1. time_series_metadata
+- StaticData
+  - ServiceMetadata
+  - TimeSeriesMetadata
+    - StructuralModelInfo
+    - SensorInfo
+  - InstanceMetadata
+    - InstanceInputMetadata
+    - InstanceOutputMetadata
+  - Sensor
+    - StructuralModelInfo
+  - StructuralModel
 
-### time_series_metadata (dict)
+The overview of each data　class is followings.
 
-key | value type | description
-:-- | :-- | :--
-data name (str) | dict | Metadata of the time series data.
-... | ... | ...
+1. **StaticData**: Top dataclass for static data, whose attributes including all dataclass of static data.
+2. **ServiceMetadata**: Metadata according to service (container).
+3. **TimeSeriesMetadata**: Metadata according to time series data.
+4. **InstanceMetadata**: Metadata according to model instances.
+5. **Sensor**: Entities and metadata about sensors. 
+6. **StructuralModel**: Entities and metadata about structural models. 
+7. **StructuralModelInfo**: Metadata of the relationship to the strcutrual model.
+8. **SensorInfo**: Metadata of the relationship to the sensor.
+9. **InstanceInputMetadata**: Metadata of inputs to the instance.
+10. **InstanceOutputMetadata**: Metadata of outputs to the instance.
 
-### time_series_metadata[data_name] (dict)
+## 1. StaticData
+Top dataclass for static data, whose attributes including all dataclass of static data.
 
-key | value type | description
-:-- | :-- | :--
-'metadata' | dict | Metadata of the time series data.
-'connections' | dict (optional) | Connection data between the time series data and structural models.
+### Attributes
 
-### time_series_metadata[data_name]['metadata'] (dict)
-
-key | value type | description
-:-- | :-- | :--
-'sensor_name' | str (optional) | A name of the sensor by which the time series data was measured.
-'coord_sys' | str | A name of the coordinate system in which the time series data was defined.
-'structural_model_names' | List[str] (optional) | A list of the names of the structural models in which the time series data was calculated. 
-'model_component_types' | List[str] (optional) | A list of the component types of the structural model according to the time series data. The order is according to 'structural_model_names'.
-'r1s' | List[float] (optional) | A list of the r1 parameter of the structural model according to the time series data. The order is according to 'structural_model_names'.
-'r2s' | List[float] (optional) | A list of the r2 parameter of the structural model according to the time series data. The order is according to 'structural_model_names'.
-'r3s' | List[float] (optional) | A list of the r3 parameter of the structural model according to the time series data. The order is according to 'structural_model_names'.
-
-### time_series_metadata[data_name]['connections'] (dict)
-
-key | value type | description
-:-- | :-- | :--
-structural model name (str) | pandas.DataFrame | Connection data between the time series data and the structural model.
-... | ... | ...
-
-### time_series_metadata[data_name]['connections'][structural_model_name] (pandas.DataFrame)
-
-Example.
-
-data id | fe_elem_id | r1 | r2 | r3
-:-- | :-- | :-- | :-- | :--
-1 | 1641 | 0.0 | 0.0 | -1.0 
-2 | 1721 | 0.0 | 0.0 | -1.0
-3 | 1801 | 0.0 | 0.0 | 1.0
-4 | 1881 | 0.0 | 0.0 | 1.0
-... | ... | ... | ... | ...
+Attributes | Type | Description
+--- | --- | --- 
+service_metadata | dict[str, ServiceMetadata] | Metadata according to service. The key is service name.
+time_series_metadata | dict[str, TimeSeriesMetadata] | Metadata according to time series data. The key is data name.
+instance_metadata | dict[str, InstanceMetadata] | Metadata according to model instances. The key is instance name.
+sensors | dict[str, Sensor] | Entities and metadata about sensors. The key is sensor name.
+structural_models | dict[str, StructuralModel] | Entities and metadata about structural models. The key is structural model name.
 
 
-## 2. instance_metadata
+## 2. ServiceMetadata
+Metadata according to service (container).
 
-### instance_metadata (dict)
+### Attributes
 
-key | value type | description
-:-- | :-- | :--
-instance name (str) | dict | Metadata according to the model instance.
-... | ... | ...
+Attributes | Type | Description
+--- | --- | --- 
 
-### instance_metadata[instance_name] (dict)
 
-key | value type | description
-:-- | :-- | :--
-'model_name' | str | A name of the model from which the instance was constructed.
-'input_data_names' | List[str] | A list of time series data names which is one of the inputs to the instance.
-'output_data_names' | List[str] | A list of time series data names which is one of the outputs from the instance.
+## 3. TimeSeriesMetadata
+Metadata according to time series data.
 
-## 3. sensors
+### Attributes
 
-### sensors (dict)
+Attributes | Type | Description
+--- | --- | --- 
+coord_sys | str \| None | A name of the coordinate system in which the time series data was defined.
+sensor_info | dict[str, SensorInfo] | Metadata of the relationship to the sensor. The key is sensor name.
+structural_model_info | dict[str, StructuralModelInfo] | Metadata of the relationship to the strcutrual model. The key is structural model name.
 
-key | value type | description
-:-- | :-- | :--
-sensor name (str) | dict | Entities, and metadata of the sensor.
-... | ... | ... |
 
-### sensors[sensor_name] (dict)
+## 4. InstanceMetadata
+Metadata according to model instances.
 
-key | value type | description
-:-- | :-- | :--
-'metadata' | dict | Metadata of the sensor.
-'sensor' | pandas.DataFrame | An entity of the sensor.
-'connections' | dict (optional) | Connection data between the sensor and structural models.
+### Attributes
 
-### sensors[sensor_name]['metadata'] (dict)
+Attributes | Type | Description
+--- | --- | ---
+model_name | str | A name of the model from which the instance was constructed.
+service_name | str | A name of the service in which the instance was constructed.
+input_metadata | dict[str, InstanceInputMetadata] | Metadata of inputs to the instance. The key is input data name.
+output_metadata | dict[str, InstanceOutputMetadata] | Metadata of outputs to the instance. The key is output data name.
 
-key | value type | description
-:-- | :-- | :--
-'locational' | bool | A flag if the sensor is locational.
-'directional' | bool | A flag if the sensor is directional.
-'structural_model_names' | List[str] (optional) | A list of the names of the structural models in which the sensor data was related. 
-'model_component_types' | List[str] (optional) | A list of the component types of the structural model according to sensor data. The order is according to 'structural_model_names'.
-'r1s' | List[float] (optional) | A list of the r1 parameter of the structural model according to the sensor data. The order is according to 'structural_model_names'.
-'r2s' | List[float] (optional) | A list of the r2 parameter of the structural model according to the sensor data. The order is according to 'structural_model_names'.
-'r3s' | List[float] (optional) | A list of the r3 parameter of the structural model according to the sensor data. The order is according to 'structural_model_names'.
 
-### sensors[sensor_name]['sensor'] (pandas.DataFrame)
+## 5. Sensor
+Entities and metadata about sensors. 
 
-Example (direction_x-z is optional).
+### Attributes
+
+Attributes | Type | Description
+--- | --- | ---
+locational | bool | A flag if the sensor is locational.
+directional | bool | A flag if the sensor is directional.
+structural_model_info | dict[str, StructuralModelInfo] | Metadata of the relationship to the strcutrual model. The key is structural model name.
+data | pd.DataFrame \| None | An entity of the sensor.
+
+
+Example of data.
 
 sensor_id | x | y | z | direction_x | direction_y | direction_z
 :-- | :-- | :-- | :-- | :-- | :-- | :--
@@ -118,54 +106,31 @@ sensor_id | x | y | z | direction_x | direction_y | direction_z
 3 | 2 | 0 | 0 | 1 | 0 | 0
 ... | ... | ... | ... | ... | ... | ...
 
-### sensors[sensor_name]['connections'] (dict)
-
-key | value type | description
-:-- | :-- | :--
-structural model name (str) | pandas.DataFrame | Connection data between the sensor and the structural model.
-... | ... | ...
-
-### sensors[sensor_name]['connections'][structural_model_name] (pandas.DataFrame)
-
-Example.
-
-sensor_id | fe_elem_id | r1 | r2 | r3
-:-- | :-- | :-- | :-- | :--
-1 | 1641 | 0.0 | 0.0 | -1.0
-2 | 1721 | 0.0 | 0.0 | -1.0
-3 | 1801 | 0.0 | 0.0 | 1.0
-4 | 1881 | 0.0 | 0.0 | 1.0
-... | ... | ... | ... | ...
-
-## 4. structural_models
-
-### structural_models (dict)
-
-key | value type | description
-:-- | :-- | :--
-structural model name (str) | dict | Entities, and metadata of the structural model.
-... | ... | ...
-
-### structural_models[structural_model_name] (dict)
-
-key | value type | description
-:-- | :-- | :--
-'metadata' | dict | Metadata of the structural model.
-'fe_node' | pandas.DataFrame (optional) | Node data of the finite element model.
-'fe_elem' | pandas.DataFrame (optional) | Element data of the finite element model.
-'fe_connection' | pandas.DataFrame (optional) | Connection data between nodes and elements of the finite element model.
-'fe_constraint' | pandas.DataFrame (optional) | Constraint data of the finite element model.
-
-### structural_models[structural_model_name]['metadata'] (dict)
-
-key | value type | description
-:-- | :-- | :--
-'model_type' | str | A type of structural model.
+- sensor_id: The ID of the sensor point.
+- x, y, z (optional): The location of the sensor.
+- direction_x, direction_y, direction_z: The direction of the sensor.
 
 
-### structural_models[structural_model_name]['fe_node'] (pandas.DataFrame)
+## 6. StructuralModel
+Entities and metadata about structural models. 
 
-Example.
+### Attributes of PointCloud
+
+Attributes | Type | Description
+--- | --- | ---
+point_cloud | pd.DataFrame \| None | Point data of the point cloud model.
+
+### Attributes of FiniteElementModel
+
+Attributes | Type | Description
+--- | --- | ---
+fe_node | pd.DataFrame \| None | Node data of the finite element model.
+fe_elem | pd.DataFrame \| None | Element data of the finite element model.
+fe_connection | pd.DataFrame \| None | Connection data between nodes and elements of the finite element model.
+fe_constraint | pd.DataFrame \| None | Constraint data of the finite element model.
+
+
+Example of fe_node.
 
 fe_node_id | x | y | z | ...
 :-- | :-- | :-- | :-- | --
@@ -176,9 +141,7 @@ fe_node_id | x | y | z | ...
 ... | ... | ... | ... | ...
 
 
-### structural_models[structural_model_name]['fe_elem'] (pandas.DataFrame)
-
-Example.
+Example of fe_element.
 
 fe_elem_id | elem_type | node_num | r3 | youngs_modulus | poissons_ratio | density | yield_stress | ...
 :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | --
@@ -187,7 +150,8 @@ fe_elem_id | elem_type | node_num | r3 | youngs_modulus | poissons_ratio | densi
 
 ### structural_models[structural_model_name]['fe_connection'] (pandas.DataFrame)
 
-Example.
+
+Example of fe_connection.
 
 fe_connection_id | fe_node_id | fe_elem_id | thickness
 :-- | :-- | :-- | :--
@@ -198,9 +162,7 @@ fe_connection_id | fe_node_id | fe_elem_id | thickness
 ... | ... | ... | ...
 
 
-### structural_models[structural_model_name]['fe_constraint'] (pandas.DataFrame)
-
-Example.
+Example of fe_constraint.
 
 fe_constraint_id | fe_node_id | coord_sys | component | constraint
 :-- | :-- | :-- | :-- | :--
@@ -218,19 +180,89 @@ fe_constraint_id | fe_node_id | coord_sys | component | constraint
 12 | 2 | global | rotation_z | 0
 ... | ... | ... | ... | ...
 
+
+### Attributes of GraphModel
+
+Attributes | Type | Description
+--- | --- | ---
+graph_node | pd.DataFrame \| None | Node data of the graph model.
+graph_edge | pd.DataFrame \| None | Edge data of the graph model.
+
+
+## 7. StructuralModelInfo
+Metadata of the relationship to the strcutrual model.
+
+### Attributes
+
+Attributes | Type | Description
+--- | --- | ---
+id | int \| None | The ID of the relationship.
+component_name | str \| None | The component types of the structural model according to the time series data. 
+connection | pd.DataFrame \| None | Connection data between the data and structural models.
+
+Example of connection.
+
+data id | fe_elem_id | r1 | r2 | r3
+:-- | :-- | :-- | :-- | :--
+1 | 1641 | 0.0 | 0.0 | -1.0 
+2 | 1721 | 0.0 | 0.0 | -1.0
+3 | 1801 | 0.0 | 0.0 | 1.0
+4 | 1881 | 0.0 | 0.0 | 1.0
+... | ... | ... | ... | ...
+
+- data id: The ID of the data point.
+- fe_elem_id: The ID of the strucrural model point acoording to the data point.
+- r1 (optional): r1 parameter of the structural model according to the time series data.
+- r2 (optional): r2 parameter of the structural model according to the time series data.
+- r3 (optional): r3 parameter of the structural model according to the time series data.
+
+
+## 8. SensorInfo
+Metadata of the relationship to the sensor.
+
+### Attributes
+
+Attributes | Type | Description
+--- | --- | ---
+id | int \| None |  The ID of the relationship.
+
+
+## 9. InstanceInputMetadata
+Metadata of inputs to the instance.
+
+### Attributes
+
+Attributes | Type | Description
+--- | --- | ---
+id | int \| None |  The ID of the relationship.
+
+
+## 10. **InstanceOutputMetadata
+Metadata of outputs to the instance.
+
+### Attributes
+
+Attributes | Type | Description
+--- | --- | ---
+id | int \| None |  The ID of the relationship.
+
+
 # Dynamic data (time series data)
 
 Dynamic data is data that is updated in the call process.
 
-## time_series
+Data　class has attributes including other dataclass as below.
 
-### data (dict)
+- DynamicData
+  - TimeSeriesData
+  - TimeSeriesBatchMetadata
 
-key | value type | description
-:-- | :-- | :--
-data_name　(str) | pandas.DataFrame | Time series data.
+The overview of each data　class is followings.
 
-### data[data_name] (pandas.DataFrame)
+1. **TimeSeriesData**: 
+2. **TimeSeriesBatchMetadata**: 
+
+## 1. TimeSeriesData
 
 Example (columns is data_id).
 
@@ -240,3 +272,5 @@ time(UNIX time) | 1 | 2 | 3 | 4 | 5 | ...
 . | 2 | 0 | 0 | 0 | 0 | ...
 . | 0 | 0 | 0 | 0 | 0 | ...
 ... | ... | ... | ... | ... | ... | ...
+
+## 2. TimeSeriesBatchMetadata
