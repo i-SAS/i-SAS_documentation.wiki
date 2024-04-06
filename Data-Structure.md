@@ -137,6 +137,8 @@ TSDBMS (InfluxDB, can be exported in the text files (csv format))
 Datadrive (in the Docker container)
 ```
 /root/datadrive/  # Managed on data strage
+ ├─ external_files/
+ │  └─ ...
  ├─ static_data/
  │  ├─ 012_time_series_structural_model_connections/
  │  │  ├─ {data_name}_{structural_model_name}.csv
@@ -149,8 +151,6 @@ Datadrive (in the Docker container)
  │  │  └─ ...
  │  ├─ 041_structural_models/
  │  │  ├─ {structural_model_name}_{component_name}.csv
- │  │  └─ ...
- │  ├─ external_files/
  │  │  └─ ...
  │  └─ init_rdb/  # initial data files to be uploaded to RDBMS
  │     ├─ 000_service_metadata.csv
