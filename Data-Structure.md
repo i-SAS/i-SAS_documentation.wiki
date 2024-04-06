@@ -37,8 +37,55 @@ Off-board Data System retains sensing and calculated data of multiple systems in
 This data system can be utilized to share data among systems, analyze past data.
 It is assumed that data is transferred from on-board data systems to off-board data systems in a stable communication environment such as a wired environment.
 
-### Data Flow Diagram (TBU)
-![image](https://user-images.githubusercontent.com/15242380/191055742-f15f1b75-5dc7-485a-86ca-ed1658a4bb1a.png)
+### Data Flow Diagram
+```mermaid
+flowchart TD
+    subgraph Onboard
+        sensor([Sensor])
+        subgraph Onboard server for realtime streaming
+          c1[Measurement container]
+          c2[Analysis container]
+          c3[Visualization container]
+          dashboard1([Dashboard for onboard])
+        end
+        db1[(Onboard database)]
+        subgraph Onboard server for offline
+          c4[Analysis container]
+　　　　　　　　　　　　　　　　end
+        camera([Caemra])
+        vms[VMS]  
+    end
+    subgraph Offboard
+        db2[(Offboard database)]
+        db3[(Offboard data strage)]
+        subgraph Offboard server
+          c5[Analysis container]
+　　　　　　　　　　　　　　　　end
+        subgraph Offboard server
+          c6[Visualization container]
+          dashboard2([Dashboard for offboard])
+　　　　　　　　　　　　　　　　end
+    end
+
+    sensor ==> c1
+    c1 ==> c2
+    c2 ==> c3
+    c3 ==> dashboard1
+    c1 --> db1
+    db1 --> c4
+    c4 --> db1
+    db1 --> c3
+    camera ==> vms
+    vms ==> c2
+    vms ==> c3
+    db1 -.data transfer at port.-> db2
+    vms -.data transfer at port.-> db3
+    db2 --> c5
+    c5 --> db2
+    db2 --> c6
+    db3 --> c6
+    c6 --> dashboard2
+```
 
 ## Data Category
 
