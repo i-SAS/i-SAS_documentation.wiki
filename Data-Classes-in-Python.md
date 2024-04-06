@@ -310,7 +310,7 @@ Metadata of the batch of the time-series data.
 Attributes | Type | Description
 --- | --- | ---
 service_name | str | A name of the service in whitch the batch calculated.
-batch_timestamp | np.datetime64 | A timestamp of the batch started.
+batch_timestamp | datetime | A timestamp of the batch started.
 dependencies | dict[int, TimeSeriesBatchDependencies] | Metadata of the dependencies of the time-series batch. The key is ID of the dependent batch.
 
 
