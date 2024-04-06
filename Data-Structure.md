@@ -137,7 +137,7 @@ TSDBMS (InfluxDB, can be exported in the text files (csv format))
 Datadrive (in the Docker container)
 ```
 /root/datadrive/  # Managed on data strage
- ├─ external_files/
+ ├─ external_data/
  │  └─ ...
  ├─ static_data/
  │  ├─ 012_time_series_structural_model_connections/
