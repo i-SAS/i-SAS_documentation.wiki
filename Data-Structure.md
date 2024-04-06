@@ -13,9 +13,9 @@ Examples of "i-SAS Data"
 - Measured value by the sensor
 - Structural models such as finite element models
 - Time series data of calculated results
-- Package configuration file
 
 Example of NOT "i-SAS Data"
+- Package configuration file
 - Source code
 - Python package management file
 - Documentation file
@@ -105,11 +105,6 @@ flowchart TD
 
 ## Data Category
 
-### Configs
-Text files (YAML format)
-- **project config**: Configuration data about the whole project.
-- **service config**: Configuration data about the one service.
-
 ### Static data
 RDBMS (PostgreSQL)
 - **000_service_metadata**: Metadata of the service.
@@ -138,21 +133,6 @@ TSDBMS (InfluxDB, can be exported in the text files (csv format))
 - **time_series**:  Time series data which is the results of i-SAS Subpackages.
 
 ## Directory structure
-
-Project repository
-```
-/i-SAS_project-{project_name}  # Managed on GitHub
- ├─ development/
- │  ├─ cfg/
- │  │  └─ service.yml
- │  └─ ...
- └─ system/
-    ├─ project_base/
-    │  ├─ cfg/
-    │  │  └─project.yml
-    │  └─ ...
-    └─ ...
-```
 
 Datadrive (in the Docker container)
 ```
@@ -274,29 +254,6 @@ erDiagram
 ```
 
 # Details
-
-## Config
-
-### project config [Text file (YAML format)]
-Configuration data about the whole project.
-- Path: `{project_repository}/system/project_base/cfg/project.yml`
-
-*Example*
-
-```yaml
-
-```
-
-### service config [Text file (YAML format)]
-Configuration data about the one service.
-- Path: `{project_repository}/development/cfg/service.yml`
-
-*Example*
-
-```yaml
-
-```
-
 ## Static Data
 ### 000_service_metadata [RDBMS]
 Metadata of the service.
