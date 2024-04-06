@@ -161,7 +161,7 @@ Datadrive (in the Docker container)
  │     ├─ 021_instance_inputs.csv
  │     ├─ 022_instance_outputs.csv
  │     ├─ 030_sensor_metadata.csv
- │     ├─ 032_sensor_structural_models.csv
+ │     ├─ 032_sensors_structural_models.csv
  │     └─ 040_structural_model_metadata.csv
  └─ dynamic_data/
     ├─ init_rdb/  # initial data files to be uploaded to RDBMS
