@@ -33,11 +33,11 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     actor User
+    participant Strage
     box rgb(80,80,80) DB
         participant rdb as Relational DB
         participant tsdb as Time-Series DB / ShareDrive
     end
-    participant Strage
     create participant run.py
     User ->> run.py: Run script
     create participant Service
