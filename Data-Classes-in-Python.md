@@ -283,12 +283,12 @@ Entities about time-series data.
 Attributes | Type | Description
 --- | --- | ---
 fields | pd.DataFrame | Entities about time-series data.
-tags | pd.DataFrame | Tags according to the time-series record. `batch_id`, `service_name` and `batch_timestamp`.
+tags | pd.DataFrame | Tags according to the time-series record. `batch_id`, `service_name` and `batch_datetime`.
 
 
 Example of fields.
 
-time(UNIX time) | batch_id | service_name | batch_timestamp | 1 | 2 | 3 | 4 | 5 | ...
+time(UNIX time) | batch_id | service_name | batch_datetime | 1 | 2 | 3 | 4 | 5 | ...
 :-- | --- | --- | --- | :-- |:-- | :-- |:-- |:-- | --
 . | mesurement_xx | measurement | xx | 1 | 1 | 1 | 1 | 1 | ...
 . | mesurement_xx | measurement | xx |  2 | 0 | 0 | 0 | 0 | ...
@@ -297,9 +297,9 @@ time(UNIX time) | batch_id | service_name | batch_timestamp | 1 | 2 | 3 | 4 | 5 
 
 - batch_id: The ID of the batch.
 - service_name: A name of the service.
-- batch_timestamp: A timestamp of the batch started.
+- batch_datetime: A datetime of the batch started.
 - The otehr columns is data_id.
-- The index is timestamp.
+- The index is datetime.
 
 
 ## 3. TimeSeriesBatchMetadata
@@ -310,7 +310,7 @@ Metadata of the batch of the time-series data.
 Attributes | Type | Description
 --- | --- | ---
 service_name | str | A name of the service in whitch the batch calculated.
-batch_timestamp | datetime | A timestamp of the batch started.
+batch_datetime | datetime | A datetime of the batch started.
 dependencies | dict[int, TimeSeriesBatchDependencies] | Metadata of the dependencies of the time-series batch. The key is ID of the dependent batch.
 
 
