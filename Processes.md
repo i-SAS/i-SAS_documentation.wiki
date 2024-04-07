@@ -39,38 +39,39 @@ sequenceDiagram
     end
     participant datadrive
     create participant run.py
-    User ->> run.py: run
+    User ->> run.py: Run script
     create participant Service
-    run.py ->> Service: init
+    run.py ->> Service: Initialize Service
     create participant Interface
-    Service ->> Interface: init
-    Interface ->> rdb: pull_data
-    rdb -->> Interface: static_data
-    Interface ->> datadrive: import
-    datadrive -->> Interface: static_data
-    opt Preprocess exists in cfg
+    Service ->> Interface: Initialize Interface
+    opt DOWNLOAD_DATA
+        Strage ->> Interface: Download data
+    end
+    opt INIT_DB
+        Interface ->> rdb: Initialize Relational DB
+        Interface ->> tsdb: Initialize Time-Series DB
+    end
+    rdb ->> Interface: Import static_data
+    opt PREPROCESS exists in cfg
         create participant preprocess
-        Interface ->> preprocess: run
+        Interface ->> preprocess: Run preprocess
         destroy preprocess
-        preprocess -->> Interface: static_data
+        preprocess ->> Interface: Return static_data
     end
     loop Every subpackage
         create participant Subpackage
-        Interface ->> Subpackage: init
-        Interface ->> Subpackage: set_model
-        Interface -->> Subpackage: static_data
-        Interface ->> Interface: update_static_data
+        Interface ->> Subpackage: Initialize Subpackage
+        Interface ->> Subpackage: Set model with static_data
+        Subpackage ->> Interface: Update static_data
     end
-    Interface ->> rdb: push_data
-    Interface -->> rdb: static_data
-    run.py ->> Service: call
-    Service ->> Interface: call
-    Interface ->> tsdb: pull_data
-    tsdb -->> Interface: dynamic_data
+    Interface ->> rdb: Export static_data
+    run.py ->> Service: Call Service
+    Service ->> Interface: Call Interface
+    Interface ->> tsdb: Import dynamic_data
     loop Every subpackage
-        Interface ->> Subpackage: call
-        Subpackage -->> Interface: dynamic_data
+        Interface ->> Subpackage: Call Subpackage with dynamic_data
+        Subpackage ->> Interface: Return result
+        Interface ->> Interface: Update dynamic_data from result
     end
-    Interface ->> tsdb: push_data
-    Interface -->> tsdb: dynamic_data
+    Interface ->> tsdb: Export dynamic_data
 ```
