@@ -185,7 +185,7 @@ erDiagram
     t001["001_time_series_batch_metadata"] {
         VARCHAR(255) id PK
         VARCHAR(255) service_name FK
-        TIMESTAMP batch_timestamp
+        TIMESTAMP batch_datetime
     }
     t002["002_time_series_batch_dependencies"] {
         INT id PK
@@ -569,11 +569,11 @@ Metadata of the batch of the time series data.
 
 Key | Desclipsion
 --- | ---
-id | Unique ID. {service_name}_{batch_timestamp}
+id | Unique ID. {service_name}_{batch_datetime}
 service_name | A name of the service calculating the batch.
-batch_timestamp | The timestamp of the batch.
+batch_datetime | The datetime of the batch.
 
-id | service_name | batch_timestamp
+id | service_name | batch_datetime
 --- | --- | ---
 measurement_xx | measurement | xx
 analysis_yy | analysis | yy
@@ -600,10 +600,10 @@ Time series data which is the results of i-SAS Subpackages.
 
 *Example*
 
-time | batch_id | service_name | batch_timestamp | data_id |...
+time | batch_id | service_name | batch_datetime | data_id |...
 --- | --- | --- | --- | --- | ---
 yyyyMMdd_HHmmss | measurement_yyyyMMdd_HHmmss | measurement | yyyyMMdd_HHmmss | 100 | ...
 yyyyMMdd_HHmmss | measurement_yyyyMMdd_HHmmss |  measurement | yyyyMMdd_HHmmss | 101 | ...
 
 - `time` is a measurement or analysis time
-- `batch_id`, `service_name` and `batch_timestamp` are tags.
+- `batch_id`, `service_name` and `batch_datetime` are tags.
