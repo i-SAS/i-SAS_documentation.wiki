@@ -69,7 +69,7 @@ sequenceDiagram
     end
     run.py ->> Service: Call Service
     Service ->> Interface: Call Interface
-    Interface ->> tsdb: Import dynamic_data
+    tsdb ->> Interface: Import dynamic_data
     loop Every subpackage
         Interface ->> Subpackage: Call Subpackage with dynamic_data
         Subpackage ->> Interface: Return result
