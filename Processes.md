@@ -64,7 +64,9 @@ sequenceDiagram
         Interface ->> Subpackage: Set model with static_data
         Subpackage ->> Interface: Update static_data
     end
-    Interface ->> rdb: Export static_data
+    opt USE_DB
+        Interface ->> rdb: Export static_data
+    end
     run.py ->> Service: Call Service
     Service ->> Interface: Call Interface
     Interface ->> tsdb: Import dynamic_data
@@ -73,5 +75,7 @@ sequenceDiagram
         Subpackage ->> Interface: Return result
         Interface ->> Interface: Update dynamic_data from result
     end
-    Interface ->> tsdb: Export dynamic_data
+    opt USE_DB
+        Interface ->> tsdb: Export dynamic_data
+    end
 ```
