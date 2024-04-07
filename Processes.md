@@ -37,7 +37,7 @@ sequenceDiagram
         participant rdb as Relational DB
         participant tsdb as Time-Series DB / ShareDrive
     end
-    participant datadrive
+    participant Strage
     create participant run.py
     User ->> run.py: Run script
     create participant Service
