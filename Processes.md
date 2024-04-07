@@ -5,30 +5,28 @@ sequenceDiagram
     actor User
     participant datadrive
     create participant Interface
-    User ->> Interface: init
-    User -->> Interface: static_data
-    Interface ->> datadrive: import
-    datadrive -->> Interface: static_data
-    opt Preprocess exists in cfg
+    User ->> Interface: Initialize Interface with static_data
+    datadrive ->> Interface: Import static_data
+    opt PREPEOCESS exists in cfg
         create participant preprocess
-        Interface ->> preprocess: run
+        Interface ->> preprocess: Run preprocess
         destroy preprocess
-        preprocess -->> Interface: static_data
+        preprocess ->> Interface: Return static_data
     end
     loop Every subpackage
         create participant Subpackage
-        Interface ->> Subpackage: init
-        Interface ->> Subpackage: set_model
-        Interface -->> Subpackage: static_data
-        Interface ->> Interface: update_static_data
+        Interface ->> Subpackage: Initialize Subpackage
+        Interface ->> Subpackage: Set model with static_data
+        Subpackage ->> Interface: Update static_data
     end
-    User ->> Interface: call
-    User -->> Interface: dynamic_data
+    User ->> Interface: Call Intarface with dynamic_data
+    datadrive ->> Interface: Import dynamic_data
     loop Every subpackage
-        Interface ->> Subpackage: call
-        Subpackage -->> Interface: dynamic_data
+        Interface ->> Subpackage: Call Subpackage with dynamic_data
+        Subpackage ->> Interface: Return result
+        Interface ->> Interface: Update dynamic_data from result
     end
-    Interface -->> User: dynamic_data
+    Interface ->> User: Return dynamic_data
 ```
 
 ## Project Sequence
